@@ -362,7 +362,7 @@
         </div>
       </div>
 
-      <button class="login-btn" onclick="handleLogin()">Sign In to Admin Builder →</button>
+      <button type="button" class="login-btn" id="loginBtn" onclick="handleLogin()">Sign In to Admin Builder →</button>
       <div id="loginErr"></div>
 
       <a class="back-link" href="https://thekrnexus.com">← Back to TheKRNexus Website</a>
@@ -384,7 +384,7 @@
         <div class="top-actions">
           <a href="https://apply.thekrnexus.com/apply/kk" target="_blank">Open Form ↗</a>
           <a href="https://thekrnexus.com" target="_blank">Website</a>
-          <button class="logout-btn" onclick="handleLogout()">Logout</button>
+          <button type="button" class="logout-btn" onclick="handleLogout()">Logout</button>
         </div>
       </div>
     </div>
@@ -471,8 +471,8 @@
         </div>
 
         <div class="btn-row">
-          <button class="btn-save" onclick="saveCampaign()">Save &amp; Generate Short Link ✨</button>
-          <button class="btn-reset" onclick="resetForm()">Reset Fields</button>
+          <button type="button" class="btn-save" onclick="saveCampaign()">Save &amp; Generate Short Link ✨</button>
+          <button type="button" class="btn-reset" onclick="resetForm()">Reset Fields</button>
         </div>
         <div id="saveMsg"></div>
       </div>
@@ -489,8 +489,6 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy8SCWOtmxmHeIwtRB0Rsx-O_9uXBDA7Stf1tqyzuGR_0kcaZ1M-hpMciMOerKLEn0/exec";
-    const ADMIN_USER = "krnexus";
-    const ADMIN_PASS = "KR@2027";
 
     let selectedPrimary = "#0a1f44";
     let selectedAccent = "#f59e0b";
@@ -503,19 +501,21 @@
     }
 
     function handleLogin() {
-      const u = document.getElementById("loginUser").value.trim();
-      const p = document.getElementById("loginPass").value;
+      const u = (document.getElementById("loginUser").value || "").trim().toLowerCase();
+      const p = (document.getElementById("loginPass").value || "").trim();
       const err = document.getElementById("loginErr");
-      if (u === ADMIN_USER && p === ADMIN_PASS) {
-        sessionStorage.setItem("kr_admin_auth", "1");
+
+      if (u === "krnexus" && p === "KR@2027") {
+        err.textContent = "";
+        try { sessionStorage.setItem("kr_admin_auth", "1"); } catch (e) {}
         showAdmin();
       } else {
-        err.textContent = "Invalid User ID or Password!";
+        err.textContent = "Galat User ID ya Password! (krnexus / KR@2027)";
       }
     }
 
     function handleLogout() {
-      sessionStorage.removeItem("kr_admin_auth");
+      try { sessionStorage.removeItem("kr_admin_auth"); } catch (e) {}
       document.getElementById("adminPanel").style.display = "none";
       document.getElementById("loginScreen").style.display = "flex";
     }
@@ -526,7 +526,13 @@
       renderSavedLinks();
     }
 
-    if (sessionStorage.getItem("kr_admin_auth") === "1") showAdmin();
+    document.getElementById("loginPass").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") handleLogin();
+    });
+
+    try {
+      if (sessionStorage.getItem("kr_admin_auth") === "1") showAdmin();
+    } catch (e) {}
 
     function selectTheme(primary, accent, btn) {
       selectedPrimary = primary;
@@ -594,11 +600,5 @@
           body: JSON.stringify(payload)
         });
 
-        let saved = JSON.parse(localStorage.getItem("kr_saved_campaigns") || "[]");
-        saved = saved.filter(x => x.id !== id);
-        saved.unshift({ id, brand: payload.brand || id.toUpperCase() });
-        localStorage.setItem("kr_saved_campaigns", JSON.stringify(saved));
-        renderSavedLinks();
-
-        msg.style.color = "#4ade80";
-        ms
+        try {
+          let saved = JSON.parse(localStorage.
