@@ -1,8 +1,6 @@
 {
-  "cleanUrls": true,
   "rewrites": [
-    { "source": "/apply", "destination": "/index.html" },
-    { "source": "/apply.html", "destination": "/index.html" },
+    { "source": "/apply/:id", "destination": "/index.html" },
     { "source": "/admin", "destination": "/adminfinal.html" }
   ]
 }
