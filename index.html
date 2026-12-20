@@ -8,7 +8,7 @@
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: #f1f5f9; margin: 0; padding: 16px; color: #0a1f44; }
     .container {
-      max-width: 500px;
+      max-width: 520px;
       margin: 16px auto;
       background: #fff;
       border-radius: 16px;
@@ -17,7 +17,6 @@
       border-top: 5px solid #f59e0b;
     }
     header { text-align: center; margin-bottom: 16px; }
-    .logo { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: none; margin: 0 auto 8px; }
     .badge {
       display: inline-block;
       background: #0a1f44;
@@ -72,7 +71,8 @@
     }
 
     /* Form Fields */
-    label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; color: #0a1f44; }
+    .field-group { margin-top: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #0a1f44; }
     input, select, textarea {
       width: 100%;
       padding: 11px 12px;
@@ -80,6 +80,7 @@
       border-radius: 8px;
       font-size: 14px;
       outline: none;
+      background: #fff;
     }
     input:focus, select:focus, textarea:focus { border-color: #0a1f44; }
     button {
@@ -96,6 +97,7 @@
     }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     #status { margin-top: 12px; text-align: center; font-size: 13px; font-weight: 600; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -107,7 +109,7 @@
     </header>
 
     <div class="brief-box">
-      <!-- Loading State (pehle yeh dikhega) -->
+      <!-- Loading State -->
       <div id="brief-loader" class="loader-wrap">
         <div class="spinner"></div>
         <div style="font-weight: 600; color: #0a1f44; font-size: 14px;">Loading campaign details...</div>
@@ -117,8 +119,8 @@
         <div class="skeleton-line" style="width: 70%;"></div>
       </div>
 
-      <!-- Asli Campaign Brief (data aane par yeh dikhega) -->
-      <div id="brief-content" style="display: none;">
+      <!-- Loaded Campaign Brief -->
+      <div id="brief-content" class="hidden">
         <h3>Campaign Brief</h3>
         <p><strong>Brand:</strong> <span id="b-brand">Creator Collaboration</span></p>
         <p><strong>Criteria:</strong> <span id="b-criteria">Genuine active creators</span></p>
@@ -129,25 +131,76 @@
     </div>
 
     <form id="applyForm">
-      <label for="fullName">Full Name *</label>
-      <input type="text" id="fullName" required placeholder="Enter your full name">
+      <!-- 1. Name -->
+      <div class="field-group" id="wrap-name">
+        <label for="fullName">Full Name *</label>
+        <input type="text" id="fullName" required placeholder="Enter your full name">
+      </div>
 
-      <label for="instagram">Instagram Profile Link *</label>
-      <input type="url" id="instagram" required placeholder="https://instagram.com/yourusername">
+      <!-- 2. Profile Link -->
+      <div class="field-group" id="wrap-instagram">
+        <label for="instagram">Instagram Profile Link *</label>
+        <input type="url" id="instagram" required placeholder="https://instagram.com/yourusername">
+      </div>
 
-      <label for="followers">Followers Count *</label>
-      <input type="text" id="followers" required placeholder="e.g. 25000">
+      <!-- 3. Followers Count -->
+      <div class="field-group" id="wrap-followers">
+        <label for="followers">Followers Count *</label>
+        <input type="text" id="followers" required placeholder="e.g. 25000">
+      </div>
 
-      <label for="gender">Gender *</label>
-      <select id="gender" required>
-        <option value="">Select gender</option>
-        <option value="Male">Male</option>
-        <option value="Female">Female</option>
-        <option value="Other">Other</option>
-      </select>
+      <!-- 4. Gender -->
+      <div class="field-group" id="wrap-gender">
+        <label for="gender">Gender *</label>
+        <select id="gender" required>
+          <option value="">Select gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
 
-      <label for="phone">WhatsApp Number *</label>
-      <input type="tel" id="phone" required placeholder="Enter WhatsApp number">
+      <!-- 5. State -->
+      <div class="field-group" id="wrap-state">
+        <label for="state">State *</label>
+        <input type="text" id="state" required placeholder="e.g. Bihar, Maharashtra, Delhi">
+      </div>
+
+      <!-- 6. City -->
+      <div class="field-group" id="wrap-city">
+        <label for="city">City *</label>
+        <input type="text" id="city" required placeholder="Enter your city">
+      </div>
+
+      <!-- 7. Pincode -->
+      <div class="field-group" id="wrap-pincode">
+        <label for="pincode">Pincode *</label>
+        <input type="text" id="pincode" required placeholder="e.g. 110001">
+      </div>
+
+      <!-- 8. Full Address -->
+      <div class="field-group" id="wrap-address">
+        <label for="address">Full Address *</label>
+        <textarea id="address" rows="2" required placeholder="House/Flat No., Street, Area, Landmark"></textarea>
+      </div>
+
+      <!-- 9. Contact Number -->
+      <div class="field-group" id="wrap-contact">
+        <label for="contact">Contact Number *</label>
+        <input type="tel" id="contact" required placeholder="Enter calling number">
+      </div>
+
+      <!-- 10. WhatsApp Number -->
+      <div class="field-group" id="wrap-whatsapp">
+        <label for="whatsapp">WhatsApp Number *</label>
+        <input type="tel" id="whatsapp" required placeholder="Enter WhatsApp number">
+      </div>
+
+      <!-- 11. Manager Name -->
+      <div class="field-group" id="wrap-manager">
+        <label for="manager">Manager Name</label>
+        <input type="text" id="manager" placeholder="Enter manager name (if any)">
+      </div>
 
       <button type="submit" id="submitBtn">Submit Application</button>
       <div id="status"></div>
@@ -155,7 +208,6 @@
   </div>
 
   <script>
-    // Apna Google Apps Script Web App URL
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy8SCWOtmxmHeIwtRB0Rsx-O_9uXBDA7Stf1tqyzuGR_0kcaZ1M-hpMciMOerKLEn0/exec";
 
     // Clean URL (/apply/xxxxx) aur ?id=xxxxx dono se ID nikalna
@@ -163,13 +215,32 @@
     const pathParts = window.location.pathname.split('/').filter(Boolean);
     const campaignId = urlParams.get('id') || (pathParts[0] === 'apply' ? pathParts[1] : pathParts[0]) || '';
 
+    // Admin Panel Show/Hide helper (hidden field ka required bhi hata deta hai)
+    function setFieldVisibility(wrapId, inputId, value) {
+      const wrap = document.getElementById(wrapId);
+      const input = document.getElementById(inputId);
+      if (!wrap || !input || value === undefined || value === null || value === '') return;
+
+      const str = String(value).toLowerCase().trim();
+      const shouldHide = (value === false || value === 0 || str === 'false' || str === 'off' || str === 'no' || str === 'hide' || str === '0');
+      const shouldShow = (value === true || value === 1 || str === 'true' || str === 'on' || str === 'yes' || str === 'show' || str === '1');
+
+      if (shouldHide) {
+        wrap.classList.add('hidden');
+        input.removeAttribute('required');
+      } else if (shouldShow) {
+        wrap.classList.remove('hidden');
+        if (inputId !== 'manager') input.setAttribute('required', 'required');
+      }
+    }
+
     async function loadCampaignBrief() {
       const loader = document.getElementById('brief-loader');
       const content = document.getElementById('brief-content');
 
       if (!campaignId) {
-        loader.style.display = 'none';
-        content.style.display = 'block';
+        loader.classList.add('hidden');
+        content.classList.remove('hidden');
         return;
       }
 
@@ -177,19 +248,35 @@
         const res = await fetch(`${SCRIPT_URL}?id=${encodeURIComponent(campaignId)}`);
         const data = await res.json();
 
-        if (data && (data.brand || data.title)) {
-          document.getElementById('campaign-title').textContent = data.title || data.brand;
-          document.getElementById('b-brand').textContent = data.brand || 'Creator Collaboration';
-          document.getElementById('b-criteria').textContent = data.criteria || 'Genuine active creators';
-          document.getElementById('b-deliverables').textContent = data.deliverables || 'As shared on WhatsApp';
-          document.getElementById('b-payout').textContent = data.payout || 'Discussed upon selection';
+        if (data) {
+          if (data.title || data.brand) {
+            document.getElementById('campaign-title').textContent = data.title || data.brand;
+          }
+          if (data.brand) document.getElementById('b-brand').textContent = data.brand;
+          if (data.criteria) document.getElementById('b-criteria').textContent = data.criteria;
+          if (data.deliverables) document.getElementById('b-deliverables').textContent = data.deliverables;
+          if (data.payout) document.getElementById('b-payout').textContent = data.payout;
           if (data.note) document.getElementById('b-note').textContent = data.note;
+
+          // Admin Panel toggles (supports both data.fields and flat keys)
+          const f = data.fields || data.showFields || data;
+          setFieldVisibility('wrap-name', 'fullName', f.name ?? f.fullName ?? f.showName);
+          setFieldVisibility('wrap-instagram', 'instagram', f.instagram ?? f.profileLink ?? f.showInstagram);
+          setFieldVisibility('wrap-followers', 'followers', f.followers ?? f.followersCount ?? f.showFollowers);
+          setFieldVisibility('wrap-gender', 'gender', f.gender ?? f.showGender);
+          setFieldVisibility('wrap-state', 'state', f.state ?? f.showState);
+          setFieldVisibility('wrap-city', 'city', f.city ?? f.showCity);
+          setFieldVisibility('wrap-pincode', 'pincode', f.pincode ?? f.showPincode);
+          setFieldVisibility('wrap-address', 'address', f.address ?? f.fullAddress ?? f.showAddress);
+          setFieldVisibility('wrap-contact', 'contact', f.contact ?? f.contactNumber ?? f.showContact);
+          setFieldVisibility('wrap-whatsapp', 'whatsapp', f.whatsapp ?? f.phone ?? f.whatsappNumber ?? f.showWhatsapp);
+          setFieldVisibility('wrap-manager', 'manager', f.manager ?? f.managerName ?? f.showManager);
         }
       } catch (err) {
         console.log('Brief load fallback:', err);
       } finally {
-        loader.style.display = 'none';
-        content.style.display = 'block';
+        loader.classList.add('hidden');
+        content.classList.remove('hidden');
       }
     }
 
@@ -209,7 +296,13 @@
         instagram: document.getElementById('instagram').value.trim(),
         followers: document.getElementById('followers').value.trim(),
         gender: document.getElementById('gender').value,
-        phone: document.getElementById('phone').value.trim()
+        state: document.getElementById('state').value.trim(),
+        city: document.getElementById('city').value.trim(),
+        pincode: document.getElementById('pincode').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        contact: document.getElementById('contact').value.trim(),
+        whatsapp: document.getElementById('whatsapp').value.trim(),
+        manager: document.getElementById('manager').value.trim()
       };
 
       try {
