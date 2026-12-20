@@ -1,604 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TheKRNexus - Admin Portal</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-
-    /* ================= LOGIN SCREEN ================= */
-    #loginScreen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #fff8eb 0%, #f8fafc 45%, #edf4ff 100%);
-    }
-    .login-card {
-      width: 100%;
-      max-width: 400px;
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 34px 26px 28px;
-      box-shadow: 0 18px 50px rgba(10, 31, 68, 0.08);
-      border: 1px solid #eef2f7;
-      text-align: center;
-    }
-    .login-logo {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #f59e0b;
-      padding: 2px;
-      background: #fff;
-      margin-bottom: 14px;
-    }
-    .login-card h1 {
-      font-size: 24px;
-      font-weight: 800;
-      color: #0a1f44;
-      margin-bottom: 6px;
-    }
-    .login-sub {
-      font-size: 13.5px;
-      color: #64748b;
-      margin-bottom: 24px;
-    }
-    .l-group { text-align: left; margin-bottom: 16px; }
-    .l-group label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      color: #0a1f44;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-    .pw-wrap { position: relative; }
-    .l-group input {
-      width: 100%;
-      padding: 13px 14px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 14.5px;
-      color: #0f172a;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .l-group input:focus {
-      border-color: #d97706;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
-    }
-    .pw-toggle {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: #0a1f44;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .login-btn {
-      width: 100%;
-      margin-top: 8px;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(90deg, #0a1f44 0%, #1d3557 52%, #d97706 100%);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(10, 31, 68, 0.2);
-    }
-    #loginErr {
-      margin-top: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #dc2626;
-      min-height: 18px;
-    }
-    .back-link {
-      display: inline-block;
-      margin-top: 14px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #b45309;
-      text-decoration: none;
-    }
-    .login-foot {
-      margin-top: 14px;
-      font-size: 11.5px;
-      color: #94a3b8;
-    }
-
-    /* ================= DARK ADMIN BUILDER ================= */
-    #adminPanel {
-      display: none;
-      min-height: 100vh;
-      background: #0b1120;
-      color: #e2e8f0;
-      padding-bottom: 40px;
-    }
-    .admin-topbar {
-      background: #0f172a;
-      border-bottom: 1px solid #1e293b;
-      padding: 12px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-    .admin-topbar-inner {
-      max-width: 560px;
-      margin: 0 auto;
-    }
-    .top-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .top-brand img {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #f59e0b;
-      background: #fff;
-    }
-    .top-brand .name { font-size: 15px; font-weight: 800; color: #fff; }
-    .top-brand .sub { font-size: 11.5px; color: #94a3b8; }
-    .top-actions { display: flex; gap: 8px; }
-    .top-actions a, .top-actions button {
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #e2e8f0;
-      cursor: pointer;
-    }
-    .top-actions .logout-btn {
-      background: rgba(220, 38, 38, 0.15);
-      border-color: rgba(220, 38, 38, 0.4);
-      color: #fca5a5;
-    }
-
-    .admin-wrap {
-      max-width: 560px;
-      margin: 18px auto 0;
-      padding: 0 14px;
-    }
-    .a-card {
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 16px;
-      padding: 20px 18px;
-      margin-bottom: 18px;
-    }
-    .a-card h2 {
-      font-size: 17px;
-      font-weight: 800;
-      color: #fbbf24;
-      margin-bottom: 4px;
-    }
-    .a-desc {
-      font-size: 12.5px;
-      color: #94a3b8;
-      margin-bottom: 18px;
-      line-height: 1.45;
-    }
-    .a-group { margin-bottom: 14px; }
-    .a-group label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: #cbd5e1;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .a-group input[type="text"],
-    .a-group input[type="url"],
-    .a-group select,
-    .a-group textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #f8fafc;
-      font-size: 13.5px;
-      outline: none;
-    }
-    .a-group input:focus, .a-group select:focus, .a-group textarea:focus {
-      border-color: #f59e0b;
-    }
-
-    /* Color Theme Presets */
-    .themes-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 6px;
-    }
-    .theme-btn {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid #334155;
-      background: #1e293b;
-      color: #e2e8f0;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .theme-btn.active {
-      border-color: #fbbf24;
-      background: rgba(245, 158, 11, 0.12);
-      color: #fbbf24;
-    }
-
-    /* Field Toggles */
-    .toggle-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .t-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 12px;
-      border-radius: 10px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #f1f5f9;
-      cursor: pointer;
-    }
-    .t-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: #f59e0b;
-      cursor: pointer;
-    }
-
-    /* Action Buttons */
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .btn-save {
-      flex: 2;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #1d4ed8 0%, #f59e0b 100%);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-reset {
-      flex: 1;
-      padding: 13px;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      background: #1e293b;
-      color: #cbd5e1;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    #saveMsg {
-      margin-top: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    /* Saved Links */
-    .saved-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .saved-head h3 { font-size: 15px; font-weight: 800; color: #fbbf24; }
-    .saved-item {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 13px;
-      margin-bottom: 10px;
-    }
-    .saved-brand { font-size: 13.5px; font-weight: 800; color: #fff; }
-    .saved-slug { font-size: 12px; color: #fbbf24; margin: 3px 0 8px; word-break: break-all; }
-    .saved-actions { display: flex; gap: 8px; }
-    .saved-actions button {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: none;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-copy { background: #3b82f6; color: #fff; }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .btn-edit { background: #334155; color: #f8fafc; }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>TheKRNexus - Admin Portal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#fff8eb,#f8fafc 45%,#edf4ff)}
+.login-card{width:100%;max-width:400px;background:#fff;border-radius:22px;padding:34px 26px 28px;box-shadow:0 18px 50px rgba(10,31,68,.08);border:1px solid #eef2f7;text-align:center}
+.login-logo{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #f59e0b;padding:2px;background:#fff;margin-bottom:14px}
+.login-card h1{font-size:24px;font-weight:800;color:#0a1f44;margin-bottom:6px}
+.login-sub{font-size:13.5px;color:#64748b;margin-bottom:24px}
+.l-group{text-align:left;margin-bottom:16px}
+.l-group label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;color:#0a1f44;margin-bottom:6px;text-transform:uppercase}
+.pw-wrap{position:relative}
+.l-group input{width:100%;padding:13px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:14.5px;color:#0f172a;outline:none}
+.l-group input:focus{border-color:#d97706;box-shadow:0 0 0 3px rgba(245,158,11,.16)}
+.pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:#0a1f44;font-size:12.5px;font-weight:700;cursor:pointer}
+.login-btn{width:100%;margin-top:8px;padding:14px;border:none;border-radius:12px;background:linear-gradient(90deg,#0a1f44,#1d3557 52%,#d97706);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(10,31,68,.2)}
+#loginErr{margin-top:10px;font-size:13px;font-weight:700;color:#dc2626;min-height:18px}
+.back-link{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:#b45309;text-decoration:none}
+.login-foot{margin-top:14px;font-size:11.5px;color:#94a3b8}
+#adminPanel{display:none;min-height:100vh;background:#0b1120;color:#e2e8f0;padding-bottom:40px}
+.admin-topbar{background:#0f172a;border-bottom:1px solid #1e293b;padding:12px 16px;position:sticky;top:0;z-index:30}
+.admin-topbar-inner,.admin-wrap{max-width:560px;margin:0 auto}
+.top-brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top-brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #f59e0b;background:#fff}
+.top-brand .name{font-size:15px;font-weight:800;color:#fff}
+.top-brand .sub{font-size:11.5px;color:#94a3b8}
+.top-actions{display:flex;gap:8px}
+.top-actions a,.top-actions button{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;border:1px solid #334155;background:#1e293b;color:#e2e8f0;cursor:pointer}
+.top-actions .logout-btn{background:rgba(220,38,38,.15);border-color:rgba(220,38,38,.4);color:#fca5a5}
+.admin-wrap{margin-top:18px;padding:0 14px}
+.a-card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:20px 18px;margin-bottom:18px}
+.a-card h2{font-size:17px;font-weight:800;color:#fbbf24;margin-bottom:4px}
+.a-desc{font-size:12.5px;color:#94a3b8;margin-bottom:18px;line-height:1.45}
+.a-group{margin-bottom:14px}
+.a-group label{display:block;font-size:11px;font-weight:800;letter-spacing:.5px;color:#cbd5e1;text-transform:uppercase;margin-bottom:6px}
+.a-group input[type=text],.a-group input[type=url],.a-group select,.a-group textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:13.5px;outline:none}
+.a-group input:focus,.a-group select:focus,.a-group textarea:focus{border-color:#f59e0b}
+.themes-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.theme-btn{padding:10px 12px;border-radius:10px;border:1.5px solid #334155;background:#1e293b;color:#e2e8f0;font-size:12.5px;font-weight:700;cursor:pointer}
+.theme-btn.active{border-color:#fbbf24;background:rgba(245,158,11,.12);color:#fbbf24}
+.toggle-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.t-row{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-radius:10px;background:#1e293b;border:1px solid #334155;font-size:13.5px;font-weight:600;color:#f1f5f9;cursor:pointer}
+.t-row input[type=checkbox]{width:18px;height:18px;accent-color:#f59e0b;cursor:pointer}
+.btn-row{display:flex;gap:10px;margin-top:18px}
+.btn-save{flex:2;padding:13px;border:none;border-radius:10px;background:linear-gradient(90deg,#1d4ed8,#f59e0b);color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+.btn-reset{flex:1;padding:13px;border:1px solid #334155;border-radius:10px;background:#1e293b;color:#cbd5e1;font-size:13px;font-weight:700;cursor:pointer}
+#saveMsg{margin-top:12px;font-size:13px;font-weight:700;text-align:center}
+.saved-head h3{font-size:15px;font-weight:800;color:#fbbf24;margin-bottom:12px}
+.saved-item{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:13px;margin-bottom:10px}
+.saved-brand{font-size:13.5px;font-weight:800;color:#fff}
+.saved-slug{font-size:12px;color:#fbbf24;margin:3px 0 8px;word-break:break-all}
+.saved-actions{display:flex;gap:8px}
+.saved-actions button{padding:6px 12px;border-radius:8px;border:none;font-size:12px;font-weight:700;cursor:pointer}
+.btn-copy{background:#3b82f6;color:#fff}.btn-wa{background:#16a34a;color:#fff}.btn-edit{background:#334155;color:#f8fafc}
+</style>
 </head>
 <body>
 
-  <!-- ================= LOGIN SCREEN ================= -->
-  <div id="loginScreen">
-    <div class="login-card">
-      <img class="login-logo" src="https://apply.thekrnexus.com/logo%20thekrnexus.jpeg" alt="TheKRNexus Logo" />
-      <h1>Admin Portal</h1>
-      <p class="login-sub">Sign in to manage campaigns &amp; Google Sheet links</p>
-
-      <div class="l-group">
-        <label>User ID</label>
-        <input type="text" id="loginUser" placeholder="Enter admin user ID" autocomplete="username" />
-      </div>
-
-      <div class="l-group">
-        <label>Password</label>
-        <div class="pw-wrap">
-          <input type="password" id="loginPass" placeholder="Enter password" autocomplete="current-password" />
-          <button type="button" class="pw-toggle" onclick="togglePw()">Show</button>
-        </div>
-      </div>
-
-      <button type="button" class="login-btn" id="loginBtn" onclick="handleLogin()">Sign In to Admin Builder →</button>
-      <div id="loginErr"></div>
-
-      <a class="back-link" href="https://thekrnexus.com">← Back to TheKRNexus Website</a>
-      <div class="login-foot">🔒 Protected with Admin Verification</div>
-    </div>
+<div id="loginScreen">
+  <div class="login-card">
+    <img class="login-logo" src="https://apply.thekrnexus.com/logo%20thekrnexus.jpeg" alt="Logo"/>
+    <h1>Admin Portal</h1>
+    <p class="login-sub">Sign in to manage campaigns &amp; Google Sheet links</p>
+    <div class="l-group"><label>User ID</label><input type="text" id="loginUser" placeholder="Enter admin user ID" autocomplete="username"/></div>
+    <div class="l-group"><label>Password</label><div class="pw-wrap"><input type="password" id="loginPass" placeholder="Enter password" autocomplete="current-password"/><button type="button" class="pw-toggle" onclick="togglePw()">Show</button></div></div>
+    <button type="button" class="login-btn" onclick="handleLogin()">Sign In to Admin Builder →</button>
+    <div id="loginErr"></div>
+    <a class="back-link" href="https://thekrnexus.com">← Back to TheKRNexus Website</a>
+    <div class="login-foot">🔒 Protected with Admin Verification</div>
   </div>
+</div>
 
-  <!-- ================= DARK ADMIN BUILDER ================= -->
-  <div id="adminPanel">
-    <div class="admin-topbar">
-      <div class="admin-topbar-inner">
-        <div class="top-brand">
-          <img src="https://apply.thekrnexus.com/logo%20thekrnexus.jpeg" alt="Logo" />
-          <div>
-            <div class="name">TheKRNexus Admin</div>
-            <div class="sub">Campaign &amp; Form Link Builder</div>
-          </div>
-        </div>
-        <div class="top-actions">
-          <a href="https://apply.thekrnexus.com/apply/kk" target="_blank">Open Form ↗</a>
-          <a href="https://thekrnexus.com" target="_blank">Website</a>
-          <button type="button" class="logout-btn" onclick="handleLogout()">Logout</button>
-        </div>
-      </div>
+<div id="adminPanel">
+  <div class="admin-topbar"><div class="admin-topbar-inner">
+    <div class="top-brand"><img src="https://apply.thekrnexus.com/logo%20thekrnexus.jpeg" alt="Logo"/><div><div class="name">TheKRNexus Admin</div><div class="sub">Campaign &amp; Form Link Builder</div></div></div>
+    <div class="top-actions"><a href="https://apply.thekrnexus.com/apply/test" target="_blank">Open Form ↗</a><a href="https://thekrnexus.com" target="_blank">Website</a><button type="button" class="logout-btn" onclick="handleLogout()">Logout</button></div>
+  </div></div>
+
+  <div class="admin-wrap">
+    <div class="a-card">
+      <h2>⚡ Create Campaign &amp; Short Link</h2>
+      <p class="a-desc">Configure campaign details, pick a colour theme &amp; font, toggle fields, and generate a shareable creator link.</p>
+      <div class="a-group"><label>Short Link Slug (ID) *</label><input type="text" id="cid" placeholder="e.g. nivea-story"/></div>
+      <div class="a-group"><label>Campaign / Brand Name *</label><input type="text" id="brand" placeholder="FASHION & LIFESTYLE BRAND"/></div>
+      <div class="a-group"><label>Niche / Criteria</label><input type="text" id="criteria" placeholder="Fashion, Lifestyle & Beauty"/></div>
+      <div class="a-group"><label>Deliverable</label><input type="text" id="deliverables" placeholder="1 Instagram Story Only"/></div>
+      <div class="a-group"><label>Payout &amp; Timeline</label><input type="text" id="payout" placeholder="e.g. ₹2000 within 7 days"/></div>
+      <div class="a-group"><label>Important Note Banner</label><textarea id="note" rows="2" placeholder="Note: Only 1 Instagram Story is required."></textarea></div>
+      <div class="a-group"><label>Logo URL (blank = default)</label><input type="url" id="logo" placeholder="https://apply.thekrnexus.com/logo%20thekrnexus.jpeg"/></div>
+      <div class="a-group"><label>Font Style</label><select id="font"><option value="Poppins">Poppins (Modern)</option><option value="Inter">Inter (Clean)</option><option value="Roboto">Roboto (Classic)</option><option value="Montserrat">Montserrat (Bold)</option><option value="Playfair Display">Playfair Display (Luxury)</option></select></div>
+      <div class="a-group"><label>Form Color Theme</label><div class="themes-grid">
+        <button type="button" class="theme-btn active" onclick="selectTheme('#0a1f44','#f59e0b',this)">Royal Gold</button>
+        <button type="button" class="theme-btn" onclick="selectTheme('#1e293b','#fb7185',this)">Sunset Coral</button>
+        <button type="button" class="theme-btn" onclick="selectTheme('#064e3b','#10b981',this)">Emerald</button>
+        <button type="button" class="theme-btn" onclick="selectTheme('#3b0764','#a855f7',this)">Royal Purple</button>
+      </div></div>
+      <div class="a-group"><label>Toggle Form Fields</label><div class="toggle-list">
+        <label class="t-row"><span>👤 Name</span><input type="checkbox" id="f_name" checked></label>
+        <label class="t-row"><span>🔗 Profile Link</span><input type="checkbox" id="f_instagram" checked></label>
+        <label class="t-row"><span>📊 Followers Count</span><input type="checkbox" id="f_followers" checked></label>
+        <label class="t-row"><span>⚧️ Gender</span><input type="checkbox" id="f_gender" checked></label>
+        <label class="t-row"><span>🏛️ State</span><input type="checkbox" id="f_state" checked></label>
+        <label class="t-row"><span>📍 City</span><input type="checkbox" id="f_city" checked></label>
+        <label class="t-row"><span>📮 Pincode</span><input type="checkbox" id="f_pincode" checked></label>
+        <label class="t-row"><span>🏠 Full Address</span><input type="checkbox" id="f_address" checked></label>
+        <label class="t-row"><span>📞 Contact Number</span><input type="checkbox" id="f_contact" checked></label>
+        <label class="t-row"><span>💬 WhatsApp Number</span><input type="checkbox" id="f_whatsapp" checked></label>
+        <label class="t-row"><span>💼 Manager Name</span><input type="checkbox" id="f_manager" checked></label>
+        <label class="t-row"><span>👁️ Last Campaign Views</span><input type="checkbox" id="f_views" checked></label>
+        <label class="t-row"><span>❤️ Last Campaign Likes</span><input type="checkbox" id="f_likes" checked></label>
+        <label class="t-row"><span>🔁 Last Campaign Shares</span><input type="checkbox" id="f_shares" checked></label>
+      </div></div>
+      <div class="btn-row"><button type="button" class="btn-save" onclick="saveCampaign()">Save &amp; Generate Short Link ✨</button><button type="button" class="btn-reset" onclick="resetForm()">Reset</button></div>
+      <div id="saveMsg"></div>
     </div>
-
-    <div class="admin-wrap">
-      <div class="a-card">
-        <h2>⚡ Create Campaign &amp; Short Link</h2>
-        <p class="a-desc">Configure campaign details, pick a colour theme &amp; font, toggle fields, and generate a shareable creator link.</p>
-
-        <div class="a-group">
-          <label>Short Link Slug (ID) *</label>
-          <input type="text" id="cid" placeholder="e.g. nivea-story" />
-        </div>
-
-        <div class="a-group">
-          <label>Campaign / Brand Name *</label>
-          <input type="text" id="brand" placeholder="FASHION & LIFESTYLE BRAND" />
-        </div>
-
-        <div class="a-group">
-          <label>Niche / Criteria</label>
-          <input type="text" id="criteria" placeholder="Fashion, Lifestyle & Beauty" />
-        </div>
-
-        <div class="a-group">
-          <label>Deliverable</label>
-          <input type="text" id="deliverables" placeholder="1 Instagram Story Only" />
-        </div>
-
-        <div class="a-group">
-          <label>Payout &amp; Timeline</label>
-          <input type="text" id="payout" placeholder="e.g. ₹2000 within 7 days" />
-        </div>
-
-        <div class="a-group">
-          <label>Important Note Banner</label>
-          <textarea id="note" rows="2" placeholder="Note: Only 1 Instagram Story is required. No Reel needed."></textarea>
-        </div>
-
-        <div class="a-group">
-          <label>Logo URL (blank = default logo)</label>
-          <input type="url" id="logo" placeholder="https://apply.thekrnexus.com/logo%20thekrnexus.jpeg" />
-        </div>
-
-        <div class="a-group">
-          <label>Font Style</label>
-          <select id="font">
-            <option value="Poppins">Poppins (Modern)</option>
-            <option value="Inter">Inter (Clean)</option>
-            <option value="Roboto">Roboto (Classic)</option>
-            <option value="Montserrat">Montserrat (Bold)</option>
-            <option value="Playfair Display">Playfair Display (Luxury)</option>
-          </select>
-        </div>
-
-        <div class="a-group">
-          <label>Form Color Theme</label>
-          <div class="themes-grid">
-            <button type="button" class="theme-btn active" onclick="selectTheme('#0a1f44','#f59e0b',this)">Royal Gold</button>
-            <button type="button" class="theme-btn" onclick="selectTheme('#1e293b','#fb7185',this)">Sunset Coral</button>
-            <button type="button" class="theme-btn" onclick="selectTheme('#064e3b','#10b981',this)">Emerald</button>
-            <button type="button" class="theme-btn" onclick="selectTheme('#3b0764','#a855f7',this)">Royal Purple</button>
-          </div>
-        </div>
-
-        <div class="a-group">
-          <label>Toggle Form Fields</label>
-          <div class="toggle-list">
-            <label class="t-row"><span>👤 Name</span><input type="checkbox" id="f_name" checked></label>
-            <label class="t-row"><span>🔗 Profile Link</span><input type="checkbox" id="f_instagram" checked></label>
-            <label class="t-row"><span>📊 Followers Count</span><input type="checkbox" id="f_followers" checked></label>
-            <label class="t-row"><span>⚧️ Gender</span><input type="checkbox" id="f_gender" checked></label>
-            <label class="t-row"><span>🏛️ State</span><input type="checkbox" id="f_state" checked></label>
-            <label class="t-row"><span>📍 City</span><input type="checkbox" id="f_city" checked></label>
-            <label class="t-row"><span>📮 Pincode</span><input type="checkbox" id="f_pincode" checked></label>
-            <label class="t-row"><span>🏠 Full Address</span><input type="checkbox" id="f_address" checked></label>
-            <label class="t-row"><span>📞 Contact Number</span><input type="checkbox" id="f_contact" checked></label>
-            <label class="t-row"><span>💬 WhatsApp Number</span><input type="checkbox" id="f_whatsapp" checked></label>
-            <label class="t-row"><span>💼 Manager Name</span><input type="checkbox" id="f_manager" checked></label>
-            <label class="t-row"><span>👁️ Last Campaign Views</span><input type="checkbox" id="f_views" checked></label>
-            <label class="t-row"><span>❤️ Last Campaign Likes</span><input type="checkbox" id="f_likes" checked></label>
-            <label class="t-row"><span>🔁 Last Campaign Shares</span><input type="checkbox" id="f_shares" checked></label>
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button type="button" class="btn-save" onclick="saveCampaign()">Save &amp; Generate Short Link ✨</button>
-          <button type="button" class="btn-reset" onclick="resetForm()">Reset Fields</button>
-        </div>
-        <div id="saveMsg"></div>
-      </div>
-
-      <!-- Saved Short Links -->
-      <div class="a-card">
-        <div class="saved-head">
-          <h3>📁 Saved Short Links</h3>
-        </div>
-        <div id="savedList"></div>
-      </div>
-    </div>
+    <div class="a-card"><div class="saved-head"><h3>📁 Saved Short Links</h3></div><div id="savedList"></div></div>
   </div>
+</div>
 
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy8SCWOtmxmHeIwtRB0Rsx-O_9uXBDA7Stf1tqyzuGR_0kcaZ1M-hpMciMOerKLEn0/exec";
-
-    let selectedPrimary = "#0a1f44";
-    let selectedAccent = "#f59e0b";
-
-    function togglePw() {
-      const inp = document.getElementById("loginPass");
-      const btn = document.querySelector(".pw-toggle");
-      if (inp.type === "password") { inp.type = "text"; btn.textContent = "Hide"; }
-      else { inp.type = "password"; btn.textContent = "Show"; }
-    }
-
-    function handleLogin() {
-      const u = (document.getElementById("loginUser").value || "").trim().toLowerCase();
-      const p = (document.getElementById("loginPass").value || "").trim();
-      const err = document.getElementById("loginErr");
-
-      if (u === "krnexus" && p === "KR@2027") {
-        err.textContent = "";
-        try { sessionStorage.setItem("kr_admin_auth", "1"); } catch (e) {}
-        showAdmin();
-      } else {
-        err.textContent = "Galat User ID ya Password! (krnexus / KR@2027)";
-      }
-    }
-
-    function handleLogout() {
-      try { sessionStorage.removeItem("kr_admin_auth"); } catch (e) {}
-      document.getElementById("adminPanel").style.display = "none";
-      document.getElementById("loginScreen").style.display = "flex";
-    }
-
-    function showAdmin() {
-      document.getElementById("loginScreen").style.display = "none";
-      document.getElementById("adminPanel").style.display = "block";
-      renderSavedLinks();
-    }
-
-    document.getElementById("loginPass").addEventListener("keydown", function (e) {
-      if (e.key === "Enter") handleLogin();
-    });
-
-    try {
-      if (sessionStorage.getItem("kr_admin_auth") === "1") showAdmin();
-    } catch (e) {}
-
-    function selectTheme(primary, accent, btn) {
-      selectedPrimary = primary;
-      selectedAccent = accent;
-      document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-    }
-
-    function resetForm() {
-      document.getElementById("cid").value = "";
-      document.getElementById("brand").value = "";
-      document.getElementById("criteria").value = "";
-      document.getElementById("deliverables").value = "";
-      document.getElementById("payout").value = "";
-      document.getElementById("note").value = "";
-      document.getElementById("logo").value = "";
-      document.getElementById("font").value = "Poppins";
-      document.querySelectorAll(".toggle-list input").forEach(c => c.checked = true);
-      document.getElementById("saveMsg").textContent = "";
-    }
-
-    async function saveCampaign() {
-      const id = document.getElementById("cid").value.trim().toLowerCase().replace(/\s+/g, "-");
-      const msg = document.getElementById("saveMsg");
-      if (!id) { msg.style.color = "#f87171"; msg.textContent = "Please enter Short Link Slug (ID)!"; return; }
-
-      msg.style.color = "#fbbf24";
-      msg.textContent = "Saving campaign...";
-
-      const payload = {
-        action: "saveCampaign",
-        id: id,
-        brand: document.getElementById("brand").value.trim(),
-        criteria: document.getElementById("criteria").value.trim(),
-        deliverables: document.getElementById("deliverables").value.trim(),
-        payout: document.getElementById("payout").value.trim(),
-        note: document.getElementById("note").value.trim(),
-        logo: document.getElementById("logo").value.trim() || "https://apply.thekrnexus.com/logo%20thekrnexus.jpeg",
-        font: document.getElementById("font").value,
-        primaryColor: selectedPrimary,
-        accentColor: selectedAccent,
-        fields: {
-          name: document.getElementById("f_name").checked,
-          instagram: document.getElementById("f_instagram").checked,
-          followers: document.getElementById("f_followers").checked,
-          gender: document.getElementById("f_gender").checked,
-          state: document.getElementById("f_state").checked,
-          city: document.getElementById("f_city").checked,
-          pincode: document.getElementById("f_pincode").checked,
-          address: document.getElementById("f_address").checked,
-          contact: document.getElementById("f_contact").checked,
-          whatsapp: document.getElementById("f_whatsapp").checked,
-          manager: document.getElementById("f_manager").checked,
-          views: document.getElementById("f_views").checked,
-          likes: document.getElementById("f_likes").checked,
-          shares: document.getElementById("f_shares").checked
-        }
-      };
-
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
-        try {
-          let saved = JSON.parse(localS
+<script>
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyy8SCWOtmxmHeIwtRB0Rsx-O_9uXBDA7Stf1tqyzuGR_0kcaZ1M-hpMciMOerKLEn0/exec";
+let selectedPrimary="#0a1f44",selectedAccent="#f59e0b";
+function togglePw(){const i=document.getElementById("loginPass"),b=document.querySelector(".pw-toggle");i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Show":"Hide";}
+function showAdmin(){document.getElementById("loginScreen").style.display="none";document.getElementById("adminPanel").style.display="block";renderSavedLinks();}
+function handleLogin(){const u=(document.getElementById("loginUser").value||"").trim().toLowerCase(),p=(document.getElementById("loginPass").value||"").trim(),e=document.getElementById("loginErr");if(u==="krnexus"&&p==="KR@2027"){e.textContent="";try{sessionStorage.setItem("kr_admin_auth","1");}catch(x){}showAdmin();}else{e.textContent="Galat User ID ya Password! (krnexus / KR@2027)";}}
+function handleLogout(){try{sessionStorage.removeItem("kr_admin_auth");}catch(x){}document.getElementById("adminPanel").style.display="none";document.getElementById("loginScreen").style.display="flex";}
+document.getElementById("loginPass").addEventListener("keydown",e=>{if(e.key==="Enter")handleLogin();});
+try{if(sessionStorage.getItem("kr_admin_auth")==="1")showAdmin();}catch(x){}
+function selectTheme(p,a,b){selectedPrimary=p;selectedAccent=a;document.querySelectorAll(".theme-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");}
+function resetForm(){["cid","brand","criteria","deliverables","payout","note","logo"].forEach(k=>document.getElementById(k).value="");document.getElementById("font").value="Poppins";document.querySelectorAll(".toggle-list input").forEach(c=>c.checked=true);document.getElementById("saveMsg").textContent="";}
+async function saveCampaign(){
+  const id=document.getElementById("cid").value.trim().toLowerCase().replace(/\s+/g,"-"),m=document.getElementById("saveMsg");
+  if(!id){m.style.color="#f87171";m.textContent="Please enter Short Link Slug (ID)!";return;}
+  m.style.color="#fbbf24";m.textContent="Saving campaign...";
+  const payload={action:"saveCampaign",id,brand:document.getElementById("brand").value.trim(),criteria:document.getElementById("criteria").value.trim(),deliverables:document.getElementById("deliverables").value.trim(),payout:document.getElementById("payout").value.trim(),note:document.getElementById("note").value.trim(),logo:document.getElementById("logo").value.trim()||"https://apply.thekrnexus.com/logo%20thekrnexus.jpeg",font:document.getElementById("font").value,primaryColor:selectedPrimary,accentColor:selectedAccent,fields:{name:f_name.checked,instagram:f_instagram.checked,followers:f_followers.checked,gender:f_gender.checked,state:f_state.checked,city:f_city.checked,pincode:f_pincode.checked,address:f_address.checked,contact:f_contact.checked,whatsapp:f_whatsapp.checked,manager:f_manager.checked,views:f_views.checked,likes:f_likes.checked,shares:f_shares.checked}};
+  try{
+    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    try{let s=JSON.parse(localStorage.getItem("kr_saved_campaigns")||"[]").filter(x=>x.id!==id);s.unshift({id,brand:payload.brand||id.toUpperCase()});localStorage.setItem("kr_saved_campaigns",JSON.stringify(s));}catch(x){}
+    renderSavedLinks();m.style.color="#4ade80";m.textContent=`Saved! Live Link: https://apply.thekrnexus.com/apply/${id}`;
+  }catch(x){m.style.color="#f87171";m.textContent="Save failed. Please try again.";}
+}
+function renderSavedLinks(){
+  const b=document.getElementById("savedList");let s=[];try{s=JSON.parse(localStorage.getItem("kr_saved_campaigns")||"[]");}catch(x){}
+  if(!s.length){b.innerHTML='<div style="font-size:12.5px;color:#94a3b8;">No saved campaigns yet.</div>';return;}
+  b.innerHTML=s.map(i=>{const u=`https://apply.thekrnexus.com/apply/${i.id}`,w=encodeURIComponent(`Hi! Apply for ${i.brand} campaign here:\n${u}`);return `<div class="saved-item"><div class="saved-brand">${i.brand}</div><div class="saved-slug">${u}</div><div class="saved-actions"><button type="button" class="btn-copy" onclick="navigator.clipboard.writeText('${u}');alert('Copied!')">Copy</button><button type="button" class="btn-wa" onclick="window.open('https://wa.me/?text=${w}','_blank')">WhatsApp</button><button type="button" class="btn-edit" onclick="document.getElementById('cid').value='${i.id}';window.scrollTo({top:0,behavior:'smooth'})">Edit</button></div></div>`;}).join("");
+}
+</script>
+</body>
+</html>
