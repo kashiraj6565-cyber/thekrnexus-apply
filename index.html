@@ -268,7 +268,7 @@ body{
   padding:14px;
   border:none;
   border-radius:12px;
-  background:linear-gradient(90deg,#0a1f44 0%,#16325c 50%,#b45309 100%);
+  background:linear-gradient(90deg,var(--primary) 0%,var(--accent) 100%);
   color:#fff;
   font-size:15px;
   font-weight:800;
@@ -578,7 +578,7 @@ body{
     <div class="follow-pill">
       <span>Follow:</span>
       <a class="social-dot dot-ig" href="https://instagram.com/thekrnexus.co" target="_blank" title="Instagram">IG</a>
-      <a class="social-dot dot-wa" href="https://thekrnexus.com" target="_blank" title="WhatsApp">WA</a>
+      <a class="social-dot dot-wa" href="https://wa.me/917209400146" target="_blank" title="WhatsApp">WA</a>
       <a class="social-dot dot-web" href="https://thekrnexus.com" target="_blank" title="Website">🌐</a>
     </div>
     <div class="foot-copy">Powered by <strong>TheKRNexus Marketing Agency</strong> • An Influencer Marketing Agency</div>
@@ -633,7 +633,10 @@ async function loadCampaign(){
       if(data.brand) document.getElementById("cBrand").textContent="📢 CURRENT CAMPAIGN: "+data.brand;
       if(data.logo) document.getElementById("topLogo").src=data.logo;
       if(data.primaryColor) document.documentElement.style.setProperty("--primary",data.primaryColor);
-      if(data.accentColor) document.documentElement.style.setProperty("--accent",data.accentColor);
+      if(data.accentColor){
+        document.documentElement.style.setProperty("--accent",data.accentColor);
+        document.documentElement.style.setProperty("--accent-light",data.accentColor);
+      }
       if(data.font) document.documentElement.style.setProperty("--font",`'${data.font}',system-ui,sans-serif`);
       if(data.criteria) document.getElementById("mCriteria").textContent=data.criteria;
       if(data.followersReq) document.getElementById("mFollowers").textContent=data.followersReq;
@@ -653,7 +656,4 @@ async function loadCampaign(){
             if(data.fields[k]===false){
               g.style.display="none";
               const inp=g.querySelector("input,select,textarea");
-              if(inp) inp.required=false;
-            }else if(data.fields[k]===true){
-              g.style.display="block";
-      
+              if(inp) i
