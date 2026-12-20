@@ -17,6 +17,17 @@
       border-top: 5px solid #f59e0b;
     }
     header { text-align: center; margin-bottom: 16px; }
+    .logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 4px 12px rgba(10,31,68,0.12);
+      display: none;
+      margin: 0 auto 12px;
+      background: #fff;
+    }
     .badge {
       display: inline-block;
       background: #0a1f44;
@@ -103,6 +114,7 @@
 <body>
   <div class="container">
     <header>
+      <img id="brand-logo" class="logo" src="" alt="Brand Logo">
       <div class="badge">THEKRNEXUS COLLABORATION</div>
       <h1 id="campaign-title">Creator Collaboration</h1>
       <p class="sub">Fill in your details below to apply</p>
@@ -215,6 +227,28 @@
     const pathParts = window.location.pathname.split('/').filter(Boolean);
     const campaignId = urlParams.get('id') || (pathParts[0] === 'apply' ? pathParts[1] : pathParts[0]) || '';
 
+    // Google Drive share link ko direct image link mein convert karta hai
+    function formatLogoUrl(rawUrl) {
+      if (!rawUrl) return '';
+      const url = String(rawUrl).trim();
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i) || url.match(/id=([a-zA-Z0-9_-]{20,})/i);
+      if (driveMatch && url.includes('drive.google.com')) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w300`;
+      }
+      return url;
+    }
+
+    // Logo display helper
+    function applyLogo(data) {
+      const rawLogo = data.logo || data.logoUrl || data.brandLogo || data.image || data.img || data.icon;
+      const finalUrl = formatLogoUrl(rawLogo);
+      if (!finalUrl) return;
+      const img = document.getElementById('brand-logo');
+      img.onload = function() { img.style.display = 'block'; };
+      img.onerror = function() { img.style.display = 'none'; };
+      img.src = finalUrl;
+    }
+
     // Admin Panel Show/Hide helper (hidden field ka required bhi hata deta hai)
     function setFieldVisibility(wrapId, inputId, value) {
       const wrap = document.getElementById(wrapId);
@@ -249,6 +283,7 @@
         const data = await res.json();
 
         if (data) {
+          applyLogo(data);
           if (data.title || data.brand) {
             document.getElementById('campaign-title').textContent = data.title || data.brand;
           }
