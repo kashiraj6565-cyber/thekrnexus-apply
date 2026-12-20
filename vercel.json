@@ -1,8 +1,40 @@
 {
-  "rewrites": [
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/admin.html", "destination": "/admin.html" },
-    { "source": "/apply/:id", "destination": "/index.html" },
-    { "source": "/apply/:id/", "destination": "/index.html" }
-  ]
+  "general": {
+    "brand": "FASHION & LIFESTYLE BRAND",
+    "criteria": "Fashion, Lifestyle & Beauty",
+    "followersReq": "10000+ Creators",
+    "location": "Pan India 🇮🇳",
+    "deliverables": "1 Instagram Story Only (Video clip provided by brand)",
+    "payout": "",
+    "note": "📌 Note: Only 1 Instagram Story is required. No Reel needed.",
+    "font": "Inter",
+    "primaryColor": "#0a1f44",
+    "accentColor": "#d97706",
+    "logo": "https://apply.thekrnexus.com/logo%20thekrnexus.jpeg",
+    "fields": {
+      "name": true, "instagram": true, "followers": true, "gender": true,
+      "state": true, "city": true, "address": true, "contact": true,
+      "whatsapp": true, "manager": true, "email": false, "handle": false,
+      "commercials": false, "views": true, "likes": true, "shares": true, "avgviews": false
+    }
+  },
+  "ffg": {
+    "brand": "FFG CAMPAIGN",
+    "criteria": "Fashion & Lifestyle",
+    "followersReq": "5000+ Creators",
+    "location": "Pan India 🇮🇳",
+    "deliverables": "1 Instagram Reel + 1 Story",
+    "payout": "₹500 - ₹1000",
+    "note": "📌 Note: High engagement profiles preferred.",
+    "font": "Poppins",
+    "primaryColor": "#0a1f44",
+    "accentColor": "#f59e0b",
+    "logo": "https://apply.thekrnexus.com/logo%20thekrnexus.jpeg",
+    "fields": {
+      "name": true, "instagram": true, "followers": true, "gender": true,
+      "state": true, "city": true, "address": true, "contact": true,
+      "whatsapp": true, "manager": true, "email": true, "handle": false,
+      "commercials": false, "views": true, "likes": true, "shares": true, "avgviews": false
+    }
+  }
 }
