@@ -179,6 +179,27 @@
 }
 .theme-btn.active{border-color:#fbbf24;background:rgba(245,158,11,.14);color:#fbbf24}
 
+/* Custom Color Pickers */
+.color-pick-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cp-box{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 10px;
+  border-radius:10px;
+  background:#1e293b;
+  border:1px solid #334155;
+}
+.cp-box span{font-size:12px;font-weight:600;color:#cbd5e1}
+.cp-box input[type=color]{
+  width:34px;
+  height:28px;
+  border:none;
+  border-radius:6px;
+  background:none;
+  cursor:pointer;
+}
+
 .toggle-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .t-row{
   display:flex;
@@ -289,22 +310,35 @@
   <div class="admin-wrap">
     <div class="a-card">
       <h2>⚡ Create Campaign &amp; Short Link</h2>
-      <p class="a-desc">Configure campaign details, choose a custom Google Sheet URL (or leave blank to use your Master Sheet), and generate a shareable creator link.</p>
+      <p class="a-desc">Configure campaign details, pick a font &amp; colour theme, choose a custom Google Sheet URL (or leave blank to use your Master Sheet), and generate a shareable creator link.</p>
 
       <div class="a-group"><label>Short Link Slug (ID) *</label><input type="text" id="cid" placeholder="e.g. nivea-story"/></div>
       <div class="a-group"><label>Campaign / Brand Name *</label><input type="text" id="brand" placeholder="FASHION & LIFESTYLE BRAND"/></div>
       <div class="a-group"><label>Niche</label><input type="text" id="criteria" placeholder="Fashion, Lifestyle & Beauty"/></div>
-      <div class="a-group"><label>Followers Requirement</label><input type="text" id="followersReq" placeholder="10K+ Creators"/></div>
+      <div class="a-group"><label>Followers Requirement</label><input type="text" id="followersReq" placeholder="10000+ Creators"/></div>
       <div class="a-group"><label>Location</label><input type="text" id="location" placeholder="Pan India"/></div>
       <div class="a-group"><label>Deliverable</label><input type="text" id="deliverables" placeholder="1 Instagram Story Only (Video clip provided by brand)"/></div>
       <div class="a-group"><label>Important Note Banner</label><textarea id="note" rows="2" placeholder="Note: Only 1 Instagram Story is required. No Reel needed."></textarea></div>
-      <div class="a-group"><label>Agency WhatsApp (With Country Code)</label><input type="text" id="agencyWa" placeholder="917209400148"/></div>
+      <div class="a-group"><label>Agency WhatsApp (With Country Code)</label><input type="text" id="agencyWa" placeholder="917209400146"/></div>
       <div class="a-group">
         <label>Google Sheet Web App URL (Per Campaign)</label>
         <input type="url" id="sheetUrl" placeholder="Paste Apps Script URL (blank = Master Sheet)"/>
         <div class="a-hint">Leave empty to save creator applications to your default Master Sheet.</div>
       </div>
 
+      <!-- Font Style Selector -->
+      <div class="a-group">
+        <label>Form Font Style</label>
+        <select id="fontStyle">
+          <option value="Inter">Inter (Clean Default)</option>
+          <option value="Poppins">Poppins (Modern)</option>
+          <option value="Montserrat">Montserrat (Bold)</option>
+          <option value="Roboto">Roboto (Classic)</option>
+          <option value="Playfair Display">Playfair Display (Luxury)</option>
+        </select>
+      </div>
+
+      <!-- Color Theme + Custom Pickers -->
       <div class="a-group">
         <label>Form Color Theme</label>
         <div class="themes-grid">
@@ -312,6 +346,16 @@
           <button type="button" class="theme-btn" onclick="selectTheme('#1e293b','#fb7185',this)">Sunset Coral</button>
           <button type="button" class="theme-btn" onclick="selectTheme('#064e3b','#10b981',this)">Emerald</button>
           <button type="button" class="theme-btn" onclick="selectTheme('#3b0764','#a855f7',this)">Royal Purple</button>
+        </div>
+        <div class="color-pick-row">
+          <div class="cp-box">
+            <span>Primary Color</span>
+            <input type="color" id="primaryPicker" value="#0a1f44" oninput="syncCustomColor()"/>
+          </div>
+          <div class="cp-box">
+            <span>Accent Color</span>
+            <input type="color" id="accentPicker" value="#f59e0b" oninput="syncCustomColor()"/>
+          </div>
         </div>
       </div>
 
@@ -391,11 +435,22 @@ try{if(sessionStorage.getItem("kr_admin_auth")==="1")showAdmin();}catch(x){}
 
 function selectTheme(p,a,b){
   selectedPrimary=p;selectedAccent=a;
+  document.getElementById("primaryPicker").value=p;
+  document.getElementById("accentPicker").value=a;
   document.querySelectorAll(".theme-btn").forEach(x=>x.classList.remove("active"));
   b.classList.add("active");
 }
+function syncCustomColor(){
+  selectedPrimary=document.getElementById("primaryPicker").value;
+  selectedAccent=document.getElementById("accentPicker").value;
+  document.querySelectorAll(".theme-btn").forEach(x=>x.classList.remove("active"));
+}
 function resetForm(){
   ["cid","brand","criteria","followersReq","location","deliverables","note","agencyWa","sheetUrl"].forEach(k=>document.getElementById(k).value="");
+  document.getElementById("fontStyle").value="Inter";
+  document.getElementById("primaryPicker").value="#0a1f44";
+  document.getElementById("accentPicker").value="#f59e0b";
+  selectedPrimary="#0a1f44";selectedAccent="#f59e0b";
   document.getElementById("saveMsg").textContent="";
 }
 
@@ -416,6 +471,7 @@ async function saveCampaign(){
     note:document.getElementById("note").value.trim(),
     agencyWa:document.getElementById("agencyWa").value.trim(),
     sheetUrl,
+    font:document.getElementById("fontStyle").value,
     primaryColor:selectedPrimary,
     accentColor:selectedAccent,
     fields:{
@@ -455,13 +511,4 @@ function renderSavedLinks(){
       <div class="saved-slug">${u}</div>
       <div class="saved-sheet">📄 ${sh}</div>
       <div class="saved-actions">
-        <button type="button" class="btn-copy" onclick="navigator.clipboard.writeText('${u}');alert('Copied!')">Copy</button>
-        <button type="button" class="btn-wa" onclick="window.open('https://wa.me/?text=${w}','_blank')">WhatsApp</button>
-        <button type="button" class="btn-edit" onclick="document.getElementById('cid').value='${i.id}';window.scrollTo({top:0,behavior:'smooth'})">Edit</button>
-      </div>
-    </div>`;
-  }).join("");
-}
-</script>
-</body>
-</html>
+        <button type="button" class="btn-copy" onclick="navigator.clipboard.w
