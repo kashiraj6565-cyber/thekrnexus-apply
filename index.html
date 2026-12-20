@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TheKRNexus - Creator Collaboration</title>
   <style>
+    :root {
+      --primary: #0a1f44;
+      --accent: #f59e0b;
+    }
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: #f1f5f9; margin: 0; padding: 16px; color: #0a1f44; }
+    body { background: #f1f5f9; margin: 0; padding: 16px; color: var(--primary); }
     .container {
       max-width: 520px;
       margin: 16px auto;
@@ -14,47 +18,47 @@
       border-radius: 16px;
       padding: 24px;
       box-shadow: 0 6px 20px rgba(10,31,68,0.08);
-      border-top: 5px solid #f59e0b;
+      border-top: 5px solid var(--accent);
     }
     header { text-align: center; margin-bottom: 16px; }
     .logo {
-      width: 76px;
-      height: 76px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid #f59e0b;
+      border: 2.5px solid var(--accent);
       box-shadow: 0 4px 12px rgba(10,31,68,0.12);
-      display: none;
+      display: block;
       margin: 0 auto 12px;
       background: #fff;
     }
     .badge {
       display: inline-block;
-      background: #0a1f44;
-      color: #f59e0b;
+      background: var(--primary);
+      color: var(--accent);
       font-size: 11px;
       font-weight: 700;
       padding: 5px 14px;
       border-radius: 99px;
       letter-spacing: 0.5px;
     }
-    h1 { margin: 10px 0 4px; font-size: 22px; color: #0a1f44; }
+    h1 { margin: 10px 0 4px; font-size: 22px; color: var(--primary); }
     .sub { font-size: 13px; color: #64748b; margin: 0; }
 
     /* Campaign Brief Box */
     .brief-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-left: 4px solid #0a1f44;
+      border-left: 4px solid var(--primary);
       border-radius: 10px;
       padding: 14px 16px;
       margin: 18px 0;
       font-size: 13px;
       line-height: 1.6;
     }
-    .brief-box h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: #0a1f44; }
+    .brief-box h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--primary); }
     .brief-box p { margin: 4px 0; color: #334155; }
-    .brief-box strong { color: #0a1f44; }
+    .brief-box strong { color: var(--primary); }
 
     /* Loading Spinner & Skeleton */
     .loader-wrap { text-align: center; padding: 14px 8px; }
@@ -62,7 +66,7 @@
       width: 34px;
       height: 34px;
       border: 3px solid #e2e8f0;
-      border-top: 3px solid #0a1f44;
+      border-top: 3px solid var(--primary);
       border-radius: 50%;
       margin: 0 auto 10px;
       animation: spin 0.8s linear infinite;
@@ -83,7 +87,7 @@
 
     /* Form Fields */
     .field-group { margin-top: 14px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #0a1f44; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--primary); }
     input, select, textarea {
       width: 100%;
       padding: 11px 12px;
@@ -93,13 +97,13 @@
       outline: none;
       background: #fff;
     }
-    input:focus, select:focus, textarea:focus { border-color: #0a1f44; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
     button {
       width: 100%;
       margin-top: 20px;
       padding: 13px;
-      background: #0a1f44;
-      color: #f59e0b;
+      background: var(--primary);
+      color: var(--accent);
       border: none;
       border-radius: 10px;
       font-size: 15px;
@@ -114,7 +118,7 @@
 <body>
   <div class="container">
     <header>
-      <img id="brand-logo" class="logo" src="" alt="Brand Logo">
+      <img id="brand-logo" class="logo" src="/logo%20thekrnexus.jpeg" alt="The KR Nexus">
       <div class="badge">THEKRNEXUS COLLABORATION</div>
       <h1 id="campaign-title">Creator Collaboration</h1>
       <p class="sub">Fill in your details below to apply</p>
@@ -124,7 +128,7 @@
       <!-- Loading State -->
       <div id="brief-loader" class="loader-wrap">
         <div class="spinner"></div>
-        <div style="font-weight: 600; color: #0a1f44; font-size: 14px;">Loading campaign details...</div>
+        <div style="font-weight: 600; color: var(--primary); font-size: 14px;">Loading campaign details...</div>
         <div style="font-size: 12px; color: #64748b; margin-bottom: 12px;">Fetching brief, please wait...</div>
         <div class="skeleton-line" style="width: 80%;"></div>
         <div class="skeleton-line" style="width: 60%;"></div>
@@ -221,6 +225,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy8SCWOtmxmHeIwtRB0Rsx-O_9uXBDA7Stf1tqyzuGR_0kcaZ1M-hpMciMOerKLEn0/exec";
+    const DEFAULT_LOGO = "/logo%20thekrnexus.jpeg";
 
     // Clean URL (/apply/xxxxx) aur ?id=xxxxx dono se ID nikalna
     const urlParams = new URLSearchParams(window.location.search);
@@ -238,15 +243,25 @@
       return url;
     }
 
-    // Logo display helper
+    // Logo display helper (fallback hamesha aapka permanent logo rahega)
     function applyLogo(data) {
       const rawLogo = data.logo || data.logoUrl || data.brandLogo || data.image || data.img || data.icon;
       const finalUrl = formatLogoUrl(rawLogo);
       if (!finalUrl) return;
       const img = document.getElementById('brand-logo');
-      img.onload = function() { img.style.display = 'block'; };
-      img.onerror = function() { img.style.display = 'none'; };
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = DEFAULT_LOGO;
+      };
       img.src = finalUrl;
+    }
+
+    // Theme Colour helper (Admin Panel se aane wale colours apply karta hai)
+    function applyThemeColor(data) {
+      const primary = data.primaryColor || data.themeColor || data.color || data.brandColor || data.mainColor;
+      const accent = data.accentColor || data.secondaryColor || data.btnTextColor;
+      if (primary) document.documentElement.style.setProperty('--primary', String(primary).trim());
+      if (accent) document.documentElement.style.setProperty('--accent', String(accent).trim());
     }
 
     // Admin Panel Show/Hide helper (hidden field ka required bhi hata deta hai)
@@ -283,6 +298,7 @@
         const data = await res.json();
 
         if (data) {
+          applyThemeColor(data);
           applyLogo(data);
           if (data.title || data.brand) {
             document.getElementById('campaign-title').textContent = data.title || data.brand;
