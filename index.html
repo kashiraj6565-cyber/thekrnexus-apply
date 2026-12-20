@@ -405,7 +405,7 @@ body{
       <div class="d-icon">👥</div>
       <div>
         <div class="d-label">Followers</div>
-        <div class="d-val" id="mFollowers">10K+ Creators</div>
+        <div class="d-val" id="mFollowers">10000+ Creators</div>
       </div>
     </div>
 
@@ -463,7 +463,7 @@ body{
 
         <div class="fg" id="g_followers">
           <div class="fg-label-row"><label>📊 Followers Count <span class="req">*</span></label></div>
-          <input type="text" id="followers" required placeholder="e.g. 15K, 50K+"/>
+          <input type="text" id="followers" required placeholder="e.g. 1000, 2000, 10000"/>
         </div>
 
         <div class="fg" id="g_gender">
@@ -497,11 +497,6 @@ body{
           <input type="text" id="city" required placeholder="e.g. Mumbai, New Delhi"/>
         </div>
 
-        <div class="fg" id="g_pincode" style="display:none">
-          <div class="fg-label-row"><label>📮 Pincode</label></div>
-          <input type="text" id="pincode" placeholder="e.g. 400001"/>
-        </div>
-
         <div class="fg" id="g_address">
           <div class="fg-label-row"><label>🏠 Full Address <span class="req">*</span></label></div>
           <textarea id="address" required placeholder="House/Flat No., Area, Pincode for PR Kit delivery"></textarea>
@@ -527,19 +522,39 @@ body{
           <input type="text" id="manager" required placeholder="Manager name (or write Self)"/>
         </div>
 
+        <div class="fg" id="g_email" style="display:none">
+          <div class="fg-label-row"><label>✉️ Email Address</label></div>
+          <input type="email" id="email" placeholder="you@example.com"/>
+        </div>
+
+        <div class="fg" id="g_handle" style="display:none">
+          <div class="fg-label-row"><label>📸 Instagram Handle</label></div>
+          <input type="text" id="handle" placeholder="@yourusername"/>
+        </div>
+
+        <div class="fg" id="g_commercials" style="display:none">
+          <div class="fg-label-row"><label>💰 Commercials / Charges</label></div>
+          <input type="text" id="commercials" placeholder="e.g. 2000"/>
+        </div>
+
         <div class="fg" id="g_views">
           <div class="fg-label-row"><label>👁️ Last Campaign Views <span class="req">*</span></label></div>
-          <input type="text" id="views" required placeholder="e.g. 25000 or 25K"/>
+          <input type="text" id="views" required placeholder="e.g. 25000"/>
         </div>
 
         <div class="fg" id="g_likes">
           <div class="fg-label-row"><label>❤️ Last Campaign Likes <span class="req">*</span></label></div>
-          <input type="text" id="likes" required placeholder="e.g. 1800 or 1.8K"/>
+          <input type="text" id="likes" required placeholder="e.g. 1800"/>
         </div>
 
         <div class="fg" id="g_shares">
           <div class="fg-label-row"><label>🔁 Last Campaign Shares <span class="req">*</span></label></div>
-          <input type="text" id="shares" required placeholder="e.g. 250 or 1.2K"/>
+          <input type="text" id="shares" required placeholder="e.g. 250"/>
+        </div>
+
+        <div class="fg" id="g_avgviews" style="display:none">
+          <div class="fg-label-row"><label>📈 Average Story / Reel Views</label></div>
+          <input type="text" id="avgviews" placeholder="e.g. 5000"/>
         </div>
 
         <button type="submit" class="btn-submit" id="submitBtn">Submit Application →</button>
@@ -548,20 +563,97 @@ body{
       </form>
 
       <div class="security-note">
-        🔒 Your creator data is encrypted and managed securely by TheKRNexus Agency.
+        🔒 Your creator data is encrypted and managed securely by TheKRNexus Marketing Agency.
       </div>
     </div>
 
     <div id="successBox">
       <div class="s-icon">✅</div>
       <h2>Application Submitted!</h2>
-      <p>Thank you for applying with <strong>TheKRNexus</strong>. Our team will review your profile and reach out on WhatsApp if shortlisted.</p>
+      <p>Thank you for applying with <strong>TheKRNexus Marketing Agency</strong>. Our team will review your profile and reach out on WhatsApp if shortlisted.</p>
     </div>
   </section>
 
   <footer class="footer">
     <div class="follow-pill">
       <span>Follow:</span>
-      <a class="social-dot dot-ig" href="https://instagram.com/thekrnexus" target="_blank" title="Instagram">IG</a>
-      <a
-        
+      <a class="social-dot dot-ig" href="https://instagram.com/thekrnexus.co" target="_blank" title="Instagram">IG</a>
+      <a class="social-dot dot-wa" href="https://thekrnexus.com" target="_blank" title="WhatsApp">WA</a>
+      <a class="social-dot dot-web" href="https://thekrnexus.com" target="_blank" title="Website">🌐</a>
+    </div>
+    <div class="foot-copy">Powered by <strong>TheKRNexus Marketing Agency</strong> • An Influencer Marketing Agency</div>
+  </footer>
+</main>
+
+<script>
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyy8SCWOtmxmHeIwtRB0Rsx-O_9uXBDA7Stf1tqyzuGR_0kcaZ1M-hpMciMOerKLEn0/exec";
+const parts=window.location.pathname.split("/").filter(Boolean);
+const campaignId=parts.length>=2&&parts[0]==="apply"?parts[1]:(new URLSearchParams(window.location.search).get("id")||"general");
+
+// Same as Contact toggle
+const sameCb=document.getElementById("sameAsContact");
+const contactInp=document.getElementById("contact");
+const waInp=document.getElementById("whatsapp");
+sameCb.addEventListener("change",()=>{
+  if(sameCb.checked){ waInp.value=contactInp.value; updateProgress(); }
+});
+contactInp.addEventListener("input",()=>{
+  if(sameCb.checked){ waInp.value=contactInp.value; updateProgress(); }
+});
+
+// Live Progress Bar
+function updateProgress(){
+  const fields=Array.from(document.querySelectorAll("#appForm input:not([type=checkbox]), #appForm select, #appForm textarea"))
+    .filter(el=>{
+      const g=el.closest(".fg");
+      return g && g.style.display!=="none" && el.required;
+    });
+  if(!fields.length) return;
+  const filled=fields.filter(el=>el.value.trim().length>0).length;
+  const pct=Math.round((filled/fields.length)*100);
+  document.getElementById("progFill").style.width=pct+"%";
+  document.getElementById("progText").textContent=pct+"% Complete";
+}
+document.getElementById("appForm").addEventListener("input",updateProgress);
+document.getElementById("appForm").addEventListener("change",updateProgress);
+
+// Clear form
+document.getElementById("clearBtn").addEventListener("click",()=>{
+  document.getElementById("appForm").reset();
+  document.getElementById("statusMsg").textContent="";
+  updateProgress();
+});
+
+// Load Dynamic Campaign Data from Admin
+async function loadCampaign(){
+  try{
+    const res=await fetch(`${SCRIPT_URL}?action=getCampaign&id=${encodeURIComponent(campaignId)}`);
+    const data=await res.json();
+    if(data&&data.id){
+      if(data.brand) document.getElementById("cBrand").textContent="📢 CURRENT CAMPAIGN: "+data.brand;
+      if(data.logo) document.getElementById("topLogo").src=data.logo;
+      if(data.primaryColor) document.documentElement.style.setProperty("--primary",data.primaryColor);
+      if(data.accentColor) document.documentElement.style.setProperty("--accent",data.accentColor);
+      if(data.font) document.documentElement.style.setProperty("--font",`'${data.font}',system-ui,sans-serif`);
+      if(data.criteria) document.getElementById("mCriteria").textContent=data.criteria;
+      if(data.followersReq) document.getElementById("mFollowers").textContent=data.followersReq;
+      if(data.location) document.getElementById("mLocation").textContent=data.location;
+      if(data.deliverables) document.getElementById("mDeliverables").textContent=data.deliverables;
+      if(data.payout){
+        document.getElementById("mPayout").textContent=data.payout;
+        document.getElementById("rowPayout").style.display="flex";
+      }
+      if(data.note){
+        document.getElementById("mNote").textContent="📌 "+data.note.replace(/^📌\s*/,"");
+      }
+      if(data.fields){
+        Object.keys(data.fields).forEach(k=>{
+          const g=document.getElementById("g_"+k);
+          if(g){
+            if(data.fields[k]===false){
+              g.style.display="none";
+              const inp=g.querySelector("input,select,textarea");
+              if(inp) inp.required=false;
+            }else if(data.fields[k]===true){
+              g.style.display="block";
+      
