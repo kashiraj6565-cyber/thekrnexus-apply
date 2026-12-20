@@ -8,188 +8,228 @@
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: #f1f5f9; margin: 0; padding: 16px; color: #0a1f44; }
     .container {
-      max-width: 580px; margin: 16px auto; background: #fff; border-radius: 16px;
-      padding: 24px; box-shadow: 0 8px 28px rgba(10,31,68,0.08);
+      max-width: 500px;
+      margin: 16px auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(10,31,68,0.08);
       border-top: 5px solid #f59e0b;
     }
-    .header { text-align: center; margin-bottom: 16px; }
-    .logo { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; box-shadow: 0 3px 10px rgba(0,0,0,0.1); margin-bottom: 8px; }
-    .badge { display: inline-block; background: #0a1f44; color: #f59e0b; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase; }
-    h1 { margin: 8px 0 4px; font-size: 22px; color: #0a1f44; }
+    header { text-align: center; margin-bottom: 16px; }
+    .logo { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: none; margin: 0 auto 8px; }
+    .badge {
+      display: inline-block;
+      background: #0a1f44;
+      color: #f59e0b;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+    }
+    h1 { margin: 10px 0 4px; font-size: 22px; color: #0a1f44; }
     .sub { font-size: 13px; color: #64748b; margin: 0; }
 
-    /* कैंपेन ब्रीफ बॉक्स — अब हमेशा दिखेगा */
-    .details-box {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0a1f44;
-      border-radius: 10px; padding: 14px 16px; margin: 16px 0; font-size: 13.5px; line-height: 1.6;
+    /* Campaign Brief Box */
+    .brief-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0a1f44;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      font-size: 13px;
+      line-height: 1.6;
     }
-    .details-box h3 { margin: 0 0 8px; font-size: 14px; color: #0a1f44; text-transform: uppercase; letter-spacing: 0.4px; }
-    .details-box p { margin: 4px 0; color: #1e293b; }
-    .details-box strong { color: #0a1f44; }
-    .note-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px; margin-top: 8px; color: #92400e; font-size: 13px; }
+    .brief-box h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: #0a1f44; }
+    .brief-box p { margin: 4px 0; color: #334155; }
+    .brief-box strong { color: #0a1f44; }
 
-    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; color: #1e293b; }
+    /* Loading Spinner & Skeleton */
+    .loader-wrap { text-align: center; padding: 14px 8px; }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #e2e8f0;
+      border-top: 3px solid #0a1f44;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .skeleton-line {
+      height: 12px;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      border-radius: 6px;
+      margin: 8px auto;
+      animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Form Fields */
+    label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; color: #0a1f44; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
-      border-radius: 8px; font-size: 14px; outline: none;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: #f59e0b; }
-    .btn {
-      width: 100%; margin-top: 18px; padding: 12px; background: #0a1f44;
-      color: #fff; border: none; border-radius: 8px; font-size: 15px;
-      font-weight: 700; cursor: pointer;
+    input:focus, select:focus, textarea:focus { border-color: #0a1f44; }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 13px;
+      background: #0a1f44;
+      color: #f59e0b;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .success { display: none; text-align: center; padding: 28px 12px; }
-    .success h2 { color: #16a34a; margin: 0 0 8px; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    #status { margin-top: 12px; text-align: center; font-size: 13px; font-weight: 600; }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <div class="badge">THEKRNEXUS COLLABORATION</div>
+      <h1 id="campaign-title">Creator Collaboration</h1>
+      <p class="sub">Fill in your details below to apply</p>
+    </header>
 
-<div class="container" id="mainCard">
-  <div class="header">
-    <img id="siteLogo" src="logo.jpg" alt="TheKRNexus" class="logo" onerror="tryNextLogo(this)">
-    <div><span class="badge" id="brandBadge">TheKRNexus Collaboration</span></div>
-    <h1 id="campaignTitle">Creator Collaboration</h1>
-    <p class="sub">Fill in your details below to apply</p>
+    <div class="brief-box">
+      <!-- Loading State (pehle yeh dikhega) -->
+      <div id="brief-loader" class="loader-wrap">
+        <div class="spinner"></div>
+        <div style="font-weight: 600; color: #0a1f44; font-size: 14px;">Loading campaign details...</div>
+        <div style="font-size: 12px; color: #64748b; margin-bottom: 12px;">Fetching brief, please wait...</div>
+        <div class="skeleton-line" style="width: 80%;"></div>
+        <div class="skeleton-line" style="width: 60%;"></div>
+        <div class="skeleton-line" style="width: 70%;"></div>
+      </div>
+
+      <!-- Asli Campaign Brief (data aane par yeh dikhega) -->
+      <div id="brief-content" style="display: none;">
+        <h3>Campaign Brief</h3>
+        <p><strong>Brand:</strong> <span id="b-brand">Creator Collaboration</span></p>
+        <p><strong>Criteria:</strong> <span id="b-criteria">Genuine active creators</span></p>
+        <p><strong>Deliverables:</strong> <span id="b-deliverables">As shared on WhatsApp</span></p>
+        <p><strong>Payout & Timeline:</strong> <span id="b-payout">Discussed upon selection</span></p>
+        <p style="margin-top:8px; font-size:12px; color:#64748b;"><em>Note:</em> <span id="b-note">Only genuine engagement creators apply.</span></p>
+      </div>
+    </div>
+
+    <form id="applyForm">
+      <label for="fullName">Full Name *</label>
+      <input type="text" id="fullName" required placeholder="Enter your full name">
+
+      <label for="instagram">Instagram Profile Link *</label>
+      <input type="url" id="instagram" required placeholder="https://instagram.com/yourusername">
+
+      <label for="followers">Followers Count *</label>
+      <input type="text" id="followers" required placeholder="e.g. 25000">
+
+      <label for="gender">Gender *</label>
+      <select id="gender" required>
+        <option value="">Select gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="phone">WhatsApp Number *</label>
+      <input type="tel" id="phone" required placeholder="Enter WhatsApp number">
+
+      <button type="submit" id="submitBtn">Submit Application</button>
+      <div id="status"></div>
+    </form>
   </div>
 
-  <!-- कैंपेन डिटेल्स / ब्रीफ -->
-  <div id="campaignDetails" class="details-box">
-    <h3>Campaign Brief</h3>
-    <p id="cBrand"><strong>Brand:</strong> Creator Collaboration</p>
-    <p id="cCriteria"><strong>Criteria:</strong> Genuine active creators</p>
-    <p id="cDeliverables"><strong>Deliverables:</strong> As shared on WhatsApp</p>
-    <p id="cPayout"><strong>Payout & Timeline:</strong> Discussed upon selection</p>
-    <div id="cNote" class="note-box"><strong>Note:</strong> Only genuine engagement creators apply.</div>
-  </div>
+  <script>
+    // Apna Google Apps Script Web App URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy8SCWOtmxmHeIwtRB0Rsx-O_9uXBDA7Stf1tqyzuGR_0kcaZ1M-hpMciMOerKLEn0/exec";
 
-  <form id="applyForm">
-    <label>Full Name *</label>
-    <input type="text" name="name" required placeholder="Enter your full name">
+    // Clean URL (/apply/xxxxx) aur ?id=xxxxx dono se ID nikalna
+    const urlParams = new URLSearchParams(window.location.search);
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    const campaignId = urlParams.get('id') || (pathParts[0] === 'apply' ? pathParts[1] : pathParts[0]) || '';
 
-    <label>Instagram Profile Link *</label>
-    <input type="url" name="profile_link" required placeholder="https://instagram.com/yourusername">
+    async function loadCampaignBrief() {
+      const loader = document.getElementById('brief-loader');
+      const content = document.getElementById('brief-content');
 
-    <label>Followers Count *</label>
-    <input type="number" name="followers" required placeholder="e.g. 15000">
-
-    <label>Gender *</label>
-    <select name="gender" required>
-      <option value="">Select Gender</option>
-      <option value="Male">Male</option>
-      <option value="Female">Female</option>
-      <option value="Other">Other</option>
-    </select>
-
-    <label>Mobile Number *</label>
-    <input type="tel" name="mobile" required placeholder="10-digit mobile number">
-
-    <label>WhatsApp Number *</label>
-    <input type="tel" name="whatsapp" required placeholder="10-digit WhatsApp number">
-
-    <label>State *</label>
-    <input type="text" name="state" required placeholder="Enter your state">
-
-    <label>City *</label>
-    <input type="text" name="city" required placeholder="Enter your city">
-
-    <label>Area Pincode *</label>
-    <input type="text" name="pincode" required placeholder="e.g. 110001">
-
-    <label>Full Address *</label>
-    <textarea name="full_address" rows="2" required placeholder="House no., Street, Area, Landmark"></textarea>
-
-    <label>Manager Name (Optional)</label>
-    <input type="text" name="manager_name" placeholder="If referred by a manager">
-
-    <button type="submit" id="submitBtn" class="btn">Apply for Collaboration</button>
-  </form>
-
-  <div id="successBox" class="success">
-    <h2>Application Submitted!</h2>
-    <p>Thank you for applying with <strong>TheKRNexus</strong>. Our team will review your profile and contact you on WhatsApp soon.</p>
-  </div>
-</div>
-
-<script>
-  const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyy8SCWOtmxmHeIwtRB0Rsx-O_9uXBDA7Stf1tqyzuGR_0kcaZ1M-hpMciMOerKLEn0/exec";
-
-  const logoOptions = ['logo.png', '1000531913.jpg', 'logo.jpeg'];
-  let logoIdx = 0;
-  function tryNextLogo(img) {
-    if (logoIdx < logoOptions.length) { img.src = logoOptions[logoIdx++]; }
-    else { img.style.display = 'none'; }
-  }
-
-  // एडमिन पैनल से सेव की गई थीम / लोगो / कलर / फॉन्ट लागू करें
-  const savedTheme = JSON.parse(localStorage.getItem('krnexus_theme')) || {};
-  if (savedTheme.logo) {
-    document.getElementById('siteLogo').src = savedTheme.logo;
-    document.getElementById('siteLogo').style.display = 'inline-block';
-  }
-  if (savedTheme.brandName) {
-    document.getElementById('brandBadge').innerText = savedTheme.brandName + ' Collaboration';
-  }
-  if (savedTheme.primary) {
-    document.getElementById('submitBtn').style.background = savedTheme.primary;
-    document.getElementById('campaignTitle').style.color = savedTheme.primary;
-    document.getElementById('brandBadge').style.background = savedTheme.primary;
-    document.getElementById('campaignDetails').style.borderLeftColor = savedTheme.primary;
-  }
-  if (savedTheme.accent) {
-    document.getElementById('mainCard').style.borderTopColor = savedTheme.accent;
-    document.getElementById('brandBadge').style.color = savedTheme.accent;
-  }
-  if (savedTheme.fontSize) {
-    document.body.style.fontSize = savedTheme.fontSize + 'px';
-  }
-
-  const params = new URLSearchParams(window.location.search);
-  const campaignId = (params.get('id') || 'default').toLowerCase();
-
-  // Google Sheet से लाइव कैंपेन ब्रीफ लोड करें
-  async function loadCampaign() {
-    try {
-      const res = await fetch(`${SHEET_WEBHOOK_URL}?id=${encodeURIComponent(campaignId)}`);
-      const data = await res.json();
-      if (data && data.brand) {
-        document.getElementById('campaignTitle').innerText = data.brand;
-        document.getElementById('cBrand').innerHTML = `<strong>Brand:</strong> ${data.brand}`;
-        if (data.criteria) document.getElementById('cCriteria').innerHTML = `<strong>Criteria:</strong> ${data.criteria}`;
-        if (data.deliverables) document.getElementById('cDeliverables').innerHTML = `<strong>Deliverables:</strong> ${data.deliverables}`;
-        if (data.payout) document.getElementById('cPayout').innerHTML = `<strong>Payout & Timeline:</strong> ${data.payout}`;
-        if (data.note) document.getElementById('cNote').innerHTML = `<strong>Note:</strong> ${data.note}`;
+      if (!campaignId) {
+        loader.style.display = 'none';
+        content.style.display = 'block';
+        return;
       }
-    } catch (e) {}
-  }
-  loadCampaign();
 
-  // फॉर्म सबमिट करके सीधा Google Sheet में सेव करें
-  document.getElementById('applyForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.innerText = 'Submitting...';
+      try {
+        const res = await fetch(`${SCRIPT_URL}?id=${encodeURIComponent(campaignId)}`);
+        const data = await res.json();
 
-    const formData = new FormData(this);
-    const payload = { campaign: campaignId };
-    formData.forEach((value, key) => payload[key] = value);
-
-    try {
-      await fetch(SHEET_WEBHOOK_URL, {
-        method: 'POST',
-        body: JSON.stringify(payload)
-      });
-      this.style.display = 'none';
-      document.getElementById('campaignDetails').style.display = 'none';
-      document.getElementById('successBox').style.display = 'block';
-    } catch (err) {
-      alert('Submission failed. Please check your internet and try again.');
-      btn.disabled = false;
-      btn.innerText = 'Apply for Collaboration';
+        if (data && (data.brand || data.title)) {
+          document.getElementById('campaign-title').textContent = data.title || data.brand;
+          document.getElementById('b-brand').textContent = data.brand || 'Creator Collaboration';
+          document.getElementById('b-criteria').textContent = data.criteria || 'Genuine active creators';
+          document.getElementById('b-deliverables').textContent = data.deliverables || 'As shared on WhatsApp';
+          document.getElementById('b-payout').textContent = data.payout || 'Discussed upon selection';
+          if (data.note) document.getElementById('b-note').textContent = data.note;
+        }
+      } catch (err) {
+        console.log('Brief load fallback:', err);
+      } finally {
+        loader.style.display = 'none';
+        content.style.display = 'block';
+      }
     }
-  });
-</script>
+
+    loadCampaignBrief();
+
+    document.getElementById('applyForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const status = document.getElementById('status');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      status.textContent = '';
+
+      const payload = {
+        campaignId: campaignId,
+        fullName: document.getElementById('fullName').value.trim(),
+        instagram: document.getElementById('instagram').value.trim(),
+        followers: document.getElementById('followers').value.trim(),
+        gender: document.getElementById('gender').value,
+        phone: document.getElementById('phone').value.trim()
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        status.style.color = '#15803d';
+        status.textContent = 'Application submitted successfully!';
+        document.getElementById('applyForm').reset();
+      } catch (err) {
+        status.style.color = '#b91c1c';
+        status.textContent = 'Submission failed. Please try again.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Application';
+      }
+    });
+  </script>
 </body>
 </html>
