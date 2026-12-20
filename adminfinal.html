@@ -15,18 +15,24 @@
     }
     h2 { margin: 0 0 16px; text-align: center; }
     label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
-    input[type="text"], input[type="url"], textarea {
-      width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;
+    input[type="text"], input[type="url"], textarea, select {
+      width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff;
+    }
+    .id-row { display: flex; gap: 8px; }
+    .id-row input { flex: 1; }
+    .id-row button {
+      width: auto; margin-top: 0; padding: 10px 14px; font-size: 13px;
+      background: #e2e8f0; color: #0a1f44;
     }
     .row { display: flex; gap: 12px; }
     .row > div { flex: 1; }
-    input[type="color"] { width: 100%; height: 42px; border: none; border-radius: 8px; cursor: pointer; }
+    input[type="color"] { width: 100%; height: 42px; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; padding: 2px; }
     .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .toggle-item {
       display: flex; align-items: center; gap: 8px;
       background: #f8fafc; padding: 8px 10px; border-radius: 8px; font-size: 13px;
     }
-    button {
+    button.save-btn {
       width: 100%; margin-top: 20px; padding: 13px;
       background: #0a1f44; color: #f59e0b; border: none;
       border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
@@ -37,8 +43,12 @@
 <body>
   <div class="card">
     <h2>TheKRNexus Admin Panel</h2>
+
     <label>Campaign ID (e.g. kk, mohit)</label>
-    <input type="text" id="cid" placeholder="kk">
+    <div class="id-row">
+      <input type="text" id="cid" placeholder="kk">
+      <button type="button" onclick="loadCampaign()">Load</button>
+    </div>
 
     <label>Brand Name</label>
     <input type="text" id="brand" placeholder="Brand Name">
@@ -57,6 +67,15 @@
 
     <label>Logo URL (blank rakhne par default logo dikhega)</label>
     <input type="url" id="logo" placeholder="/logo%20thekrnexus.jpeg">
+
+    <label>Font Style</label>
+    <select id="font">
+      <option value="Poppins">Poppins (Modern)</option>
+      <option value="Inter">Inter (Clean)</option>
+      <option value="Roboto">Roboto (Classic)</option>
+      <option value="Montserrat">Montserrat (Bold)</option>
+      <option value="Playfair Display">Playfair Display (Luxury)</option>
+    </select>
 
     <div class="row">
       <div>
@@ -84,12 +103,44 @@
       <label class="toggle-item"><input type="checkbox" id="f_manager" checked> Manager Name</label>
     </div>
 
-    <button onclick="saveCampaign()">Save Campaign Settings</button>
+    <button class="save-btn" onclick="saveCampaign()">Save Campaign Settings</button>
     <div id="msg"></div>
   </div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy8SCWOtmxmHeIwtRB0Rsx-O_9uXBDA7Stf1tqyzuGR_0kcaZ1M-hpMciMOerKLEn0/exec";
+
+    async function loadCampaign() {
+      const id = document.getElementById('cid').value.trim();
+      const msg = document.getElementById('msg');
+      if (!id) return;
+      msg.style.color = '#0a1f44';
+      msg.textContent = 'Loading...';
+      try {
+        const res = await fetch(`${SCRIPT_URL}?id=${encodeURIComponent(id)}`);
+        const d = await res.json();
+        document.getElementById('brand').value = d.brand || '';
+        document.getElementById('criteria').value = d.criteria || '';
+        document.getElementById('deliverables').value = d.deliverables || '';
+        document.getElementById('payout').value = d.payout || '';
+        document.getElementById('note').value = d.note || '';
+        document.getElementById('logo').value = d.logo || '';
+        if (d.primaryColor) document.getElementById('primaryColor').value = d.primaryColor;
+        if (d.accentColor) document.getElementById('accentColor').value = d.accentColor;
+        if (d.font) document.getElementById('font').value = d.font;
+        if (d.fields) {
+          Object.keys(d.fields).forEach(k => {
+            const el = document.getElementById('f_' + k);
+            if (el) el.checked = d.fields[k] !== false;
+          });
+        }
+        msg.style.color = '#15803d';
+        msg.textContent = 'Loaded!';
+      } catch (e) {
+        msg.style.color = '#b91c1c';
+        msg.textContent = 'Load failed.';
+      }
+    }
 
     async function saveCampaign() {
       const id = document.getElementById('cid').value.trim();
@@ -108,6 +159,7 @@
         payout: document.getElementById('payout').value.trim(),
         note: document.getElementById('note').value.trim(),
         logo: document.getElementById('logo').value.trim() || "/logo%20thekrnexus.jpeg",
+        font: document.getElementById('font').value,
         primaryColor: document.getElementById('primaryColor').value,
         accentColor: document.getElementById('accentColor').value,
         fields: {
