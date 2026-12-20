@@ -6,274 +6,72 @@
 <title>TheKRNexus - Admin Portal</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter','Segoe UI',system-ui,sans-serif}
-
-/* Login Screen */
-#loginScreen{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:linear-gradient(135deg,#fff9ea 0%,#f8fafc 48%,#eef4ff 100%);
-}
-.login-card{
-  width:100%;
-  max-width:410px;
-  background:#fff;
-  border-radius:24px;
-  padding:36px 28px 30px;
-  box-shadow:0 20px 55px rgba(10,31,68,.09);
-  border:1px solid #eef2f7;
-  text-align:center;
-}
-.login-logo{
-  width:80px;
-  height:80px;
-  border-radius:50%;
-  object-fit:cover;
-  border:3px solid #e5b84b;
-  padding:2px;
-  background:#fff;
-  margin-bottom:14px;
-  box-shadow:0 6px 18px rgba(10,31,68,.08);
-}
-.login-card h1{font-size:25px;font-weight:800;color:#0a1f44;margin-bottom:6px}
-.login-sub{font-size:13.5px;color:#64748b;margin-bottom:26px}
-.l-group{text-align:left;margin-bottom:16px}
-.l-group label{
-  display:block;
-  font-size:11.5px;
-  font-weight:800;
-  letter-spacing:.6px;
-  color:#0a1f44;
-  margin-bottom:7px;
-  text-transform:uppercase;
-}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#fff9ea,#f8fafc 48%,#eef4ff)}
+.login-card{width:100%;max-width:410px;background:#fff;border-radius:24px;padding:34px 26px 28px;box-shadow:0 20px 55px rgba(10,31,68,.09);border:1px solid #eef2f7;text-align:center}
+.login-logo{width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #e5b84b;padding:2px;background:#fff;margin-bottom:12px}
+.login-card h1{font-size:24px;font-weight:800;color:#0a1f44;margin-bottom:6px}
+.login-sub{font-size:13px;color:#64748b;margin-bottom:24px}
+.l-group{text-align:left;margin-bottom:15px}
+.l-group label{display:block;font-size:11px;font-weight:800;letter-spacing:.6px;color:#0a1f44;margin-bottom:6px;text-transform:uppercase}
 .pw-wrap{position:relative}
-.l-group input{
-  width:100%;
-  padding:13px 14px;
-  border:1.5px solid #cbd5e1;
-  border-radius:12px;
-  font-size:14.5px;
-  color:#0f172a;
-  outline:none;
-  transition:border-color .2s,box-shadow .2s;
-}
-.l-group input:focus{
-  border-color:#d97706;
-  box-shadow:0 0 0 3px rgba(245,158,11,.18);
-}
-.pw-toggle{
-  position:absolute;
-  right:14px;
-  top:50%;
-  transform:translateY(-50%);
-  background:none;
-  border:none;
-  color:#0a1f44;
-  font-size:12.5px;
-  font-weight:700;
-  cursor:pointer;
-}
-.login-btn{
-  width:100%;
-  margin-top:8px;
-  padding:14px;
-  border:none;
-  border-radius:12px;
-  background:linear-gradient(90deg,#0a1f44 0%,#16325c 50%,#b45309 100%);
-  color:#fff;
-  font-size:15px;
-  font-weight:800;
-  cursor:pointer;
-  box-shadow:0 10px 24px rgba(10,31,68,.2);
-}
+.l-group input{width:100%;padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:14px;color:#0f172a;outline:none}
+.pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:#0a1f44;font-size:12px;font-weight:700;cursor:pointer}
+.login-btn{width:100%;margin-top:6px;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,#0a1f44,#16325c 50%,#b45309);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
 #loginErr{margin-top:10px;font-size:13px;font-weight:700;color:#dc2626;min-height:18px}
-.back-link{
-  display:inline-block;
-  margin-top:14px;
-  font-size:13px;
-  font-weight:700;
-  color:#b45309;
-  text-decoration:none;
-}
-.login-foot{margin-top:16px;font-size:11.5px;color:#94a3b8}
-
-/* Admin Panel */
+.back-link{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#b45309;text-decoration:none}
+.login-foot{margin-top:14px;font-size:11.5px;color:#94a3b8}
 #adminPanel{display:none;min-height:100vh;background:#0b1120;color:#e2e8f0;padding-bottom:44px}
-.admin-topbar{
-  background:#0f172a;
-  border-bottom:1px solid #1e293b;
-  padding:12px 16px;
-  position:sticky;
-  top:0;
-  z-index:30;
-}
+.admin-topbar{background:#0f172a;border-bottom:1px solid #1e293b;padding:12px 16px;position:sticky;top:0;z-index:30}
 .admin-topbar-inner,.admin-wrap{max-width:560px;margin:0 auto}
 .top-brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.top-brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #f59e0b;background:#fff}
-.top-brand .name{font-size:15.5px;font-weight:800;color:#fff}
+.top-brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #f59e0b;background:#fff}
+.top-brand .name{font-size:15px;font-weight:800;color:#fff}
 .top-brand .sub{font-size:11.5px;color:#94a3b8}
 .top-actions{display:flex;gap:8px;flex-wrap:wrap}
-.top-actions a,.top-actions button{
-  padding:6px 12px;
-  border-radius:8px;
-  font-size:12px;
-  font-weight:700;
-  text-decoration:none;
-  border:1px solid #334155;
-  background:#1e293b;
-  color:#e2e8f0;
-  cursor:pointer;
-}
-.top-actions .logout-btn{
-  background:rgba(220,38,38,.18);
-  border-color:rgba(220,38,38,.45);
-  color:#fca5a5;
-}
-
-.admin-wrap{margin-top:18px;padding:0 14px}
-.a-card{
-  background:#111827;
-  border:1px solid #1f2937;
-  border-radius:16px;
-  padding:20px 18px;
-  margin-bottom:18px;
-}
-.a-card h2{font-size:17px;font-weight:800;color:#fbbf24;margin-bottom:5px}
-.a-desc{font-size:12.5px;color:#94a3b8;margin-bottom:18px;line-height:1.45}
-.a-group{margin-bottom:14px}
-.a-group label{
-  display:block;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.5px;
-  color:#cbd5e1;
-  text-transform:uppercase;
-  margin-bottom:6px;
-}
+.top-actions a,.top-actions button{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;border:1px solid #334155;background:#1e293b;color:#e2e8f0;cursor:pointer}
+.top-actions .logout-btn{background:rgba(220,38,38,.18);border-color:rgba(220,38,38,.45);color:#fca5a5}
+.admin-wrap{margin-top:16px;padding:0 14px}
+.a-card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:18px;margin-bottom:16px}
+.a-card h2{font-size:16.5px;font-weight:800;color:#fbbf24;margin-bottom:5px}
+.a-desc{font-size:12px;color:#94a3b8;margin-bottom:16px;line-height:1.45}
+.a-group{margin-bottom:13px}
+.a-group label{display:block;font-size:11px;font-weight:800;letter-spacing:.5px;color:#cbd5e1;text-transform:uppercase;margin-bottom:6px}
 .a-hint{font-size:11px;color:#64748b;margin-top:4px}
-.a-group input[type=text],.a-group input[type=url],.a-group select,.a-group textarea{
-  width:100%;
-  padding:11px 12px;
-  border-radius:10px;
-  border:1px solid #334155;
-  background:#1e293b;
-  color:#f8fafc;
-  font-size:13.5px;
-  outline:none;
-}
-.a-group input:focus,.a-group select:focus,.a-group textarea:focus{border-color:#f59e0b}
-
-.themes-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.theme-btn{
-  padding:10px 12px;
-  border-radius:10px;
-  border:1.5px solid #334155;
-  background:#1e293b;
-  color:#e2e8f0;
-  font-size:12.5px;
-  font-weight:700;
-  cursor:pointer;
-}
+.a-group input[type=text],.a-group input[type=url],.a-group select,.a-group textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:13.5px;outline:none}
+.themes-grid,.color-pick-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.theme-btn{padding:10px;border-radius:10px;border:1.5px solid #334155;background:#1e293b;color:#e2e8f0;font-size:12.5px;font-weight:700;cursor:pointer}
 .theme-btn.active{border-color:#fbbf24;background:rgba(245,158,11,.14);color:#fbbf24}
-
-/* Custom Color Pickers */
-.color-pick-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.cp-box{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:8px 10px;
-  border-radius:10px;
-  background:#1e293b;
-  border:1px solid #334155;
-}
+.cp-box{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:#1e293b;border:1px solid #334155}
 .cp-box span{font-size:12px;font-weight:600;color:#cbd5e1}
-.cp-box input[type=color]{
-  width:34px;
-  height:28px;
-  border:none;
-  border-radius:6px;
-  background:none;
-  cursor:pointer;
-}
-
+.cp-box input[type=color]{width:34px;height:28px;border:none;background:none;cursor:pointer}
 .toggle-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.t-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:11px 12px;
-  border-radius:10px;
-  background:#1e293b;
-  border:1px solid #334155;
-  font-size:13.5px;
-  font-weight:600;
-  color:#f1f5f9;
-  cursor:pointer;
-}
+.t-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#1e293b;border:1px solid #334155;font-size:13px;font-weight:600;color:#f1f5f9;cursor:pointer}
 .t-row input[type=checkbox]{width:18px;height:18px;accent-color:#f59e0b;cursor:pointer}
-
-.btn-row{display:flex;gap:10px;margin-top:18px}
-.btn-save{
-  flex:2;
-  padding:13px;
-  border:none;
-  border-radius:10px;
-  background:linear-gradient(90deg,#1d4ed8,#d97706);
-  color:#fff;
-  font-size:14px;
-  font-weight:800;
-  cursor:pointer;
-}
-.btn-reset{
-  flex:1;
-  padding:13px;
-  border:1px solid #334155;
-  border-radius:10px;
-  background:#1e293b;
-  color:#cbd5e1;
-  font-size:13px;
-  font-weight:700;
-  cursor:pointer;
-}
+.btn-row{display:flex;gap:10px;margin-top:16px}
+.btn-save{flex:2;padding:13px;border:none;border-radius:10px;background:linear-gradient(90deg,#1d4ed8,#d97706);color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+.btn-reset{flex:1;padding:13px;border:1px solid #334155;border-radius:10px;background:#1e293b;color:#cbd5e1;font-size:13px;font-weight:700;cursor:pointer}
 #saveMsg{margin-top:12px;font-size:13px;font-weight:700;text-align:center}
-
 .saved-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .saved-head h3{font-size:15px;font-weight:800;color:#fbbf24}
-.btn-refresh{
-  padding:5px 10px;
-  border-radius:7px;
-  border:1px solid #334155;
-  background:#1e293b;
-  color:#e2e8f0;
-  font-size:11.5px;
-  font-weight:700;
-  cursor:pointer;
-}
-.saved-item{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:13px;margin-bottom:10px}
+.btn-refresh{padding:5px 10px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:11.5px;font-weight:700;cursor:pointer}
+.saved-item{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:12px;margin-bottom:10px}
 .saved-brand{font-size:13.5px;font-weight:800;color:#fff}
 .saved-slug{font-size:12px;color:#fbbf24;margin:3px 0 4px;word-break:break-all}
 .saved-sheet{font-size:11px;color:#94a3b8;margin-bottom:8px}
 .saved-actions{display:flex;gap:8px}
 .saved-actions button{padding:6px 12px;border-radius:8px;border:none;font-size:12px;font-weight:700;cursor:pointer}
-.btn-copy{background:#3b82f6;color:#fff}
-.btn-wa{background:#16a34a;color:#fff}
-.btn-edit{background:#334155;color:#f8fafc}
+.btn-copy{background:#3b82f6;color:#fff}.btn-wa{background:#16a34a;color:#fff}.btn-edit{background:#334155;color:#f8fafc}
 </style>
 </head>
 <body>
-
-<div id="loginScreen">
-  <div class="login-card">
+  <div id="loginScreen">
+  <form class="login-card" onsubmit="return handleLogin(event)">
     <img class="login-logo" src="https://apply.thekrnexus.com/logo%20thekrnexus.jpeg" alt="TheKRNexus"/>
     <h1>Admin Portal</h1>
     <p class="login-sub">Sign in to manage campaigns &amp; Google Sheet links</p>
     <div class="l-group">
       <label>User ID</label>
-      <input type="text" id="loginUser" placeholder="Enter admin user ID" autocomplete="username"/>
+      <input type="text" id="loginUser" placeholder="Enter admin user ID" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"/>
     </div>
     <div class="l-group">
       <label>Password</label>
@@ -282,11 +80,11 @@
         <button type="button" class="pw-toggle" onclick="togglePw()">Show</button>
       </div>
     </div>
-    <button type="button" class="login-btn" onclick="handleLogin()">Sign In to Admin Builder →</button>
+    <button type="submit" class="login-btn">Sign In to Admin Builder →</button>
     <div id="loginErr"></div>
     <a class="back-link" href="https://thekrnexus.com">← Back to TheKRNexus Website</a>
-    <div class="login-foot">🔒 Protected with Salted SHA-256 Hash Verification</div>
-  </div>
+    <div class="login-foot">🔒 Protected with Admin Verification</div>
+  </form>
 </div>
 
 <div id="adminPanel">
@@ -294,10 +92,7 @@
     <div class="admin-topbar-inner">
       <div class="top-brand">
         <img src="https://apply.thekrnexus.com/logo%20thekrnexus.jpeg" alt="Logo"/>
-        <div>
-          <div class="name">TheKRNexus Admin</div>
-          <div class="sub">Campaign &amp; Form Link Builder</div>
-        </div>
+        <div><div class="name">TheKRNexus Admin</div><div class="sub">Campaign &amp; Form Link Builder</div></div>
       </div>
       <div class="top-actions">
         <a href="https://apply.thekrnexus.com/apply/ffg" target="_blank">Open Form ↗</a>
@@ -306,12 +101,10 @@
       </div>
     </div>
   </div>
-
   <div class="admin-wrap">
     <div class="a-card">
       <h2>⚡ Create Campaign &amp; Short Link</h2>
-      <p class="a-desc">Configure campaign details, pick a font &amp; colour theme, choose a custom Google Sheet URL (or leave blank to use your Master Sheet), and generate a shareable creator link.</p>
-
+      <p class="a-desc">Configure campaign details, pick a font &amp; colour theme, choose a custom Google Sheet URL (blank = Master Sheet), and generate a shareable link.</p>
       <div class="a-group"><label>Short Link Slug (ID) *</label><input type="text" id="cid" placeholder="e.g. nivea-story"/></div>
       <div class="a-group"><label>Campaign / Brand Name *</label><input type="text" id="brand" placeholder="FASHION & LIFESTYLE BRAND"/></div>
       <div class="a-group"><label>Niche</label><input type="text" id="criteria" placeholder="Fashion, Lifestyle & Beauty"/></div>
@@ -320,13 +113,7 @@
       <div class="a-group"><label>Deliverable</label><input type="text" id="deliverables" placeholder="1 Instagram Story Only (Video clip provided by brand)"/></div>
       <div class="a-group"><label>Important Note Banner</label><textarea id="note" rows="2" placeholder="Note: Only 1 Instagram Story is required. No Reel needed."></textarea></div>
       <div class="a-group"><label>Agency WhatsApp (With Country Code)</label><input type="text" id="agencyWa" placeholder="917209400146"/></div>
-      <div class="a-group">
-        <label>Google Sheet Web App URL (Per Campaign)</label>
-        <input type="url" id="sheetUrl" placeholder="Paste Apps Script URL (blank = Master Sheet)"/>
-        <div class="a-hint">Leave empty to save creator applications to your default Master Sheet.</div>
-      </div>
-
-      <!-- Font Style Selector -->
+      <div class="a-group"><label>Google Sheet Web App URL (Per Campaign)</label><input type="url" id="sheetUrl" placeholder="Paste Apps Script URL (blank = Master Sheet)"/><div class="a-hint">Leave empty to use your default Master Sheet.</div></div>
       <div class="a-group">
         <label>Form Font Style</label>
         <select id="fontStyle">
@@ -337,8 +124,6 @@
           <option value="Playfair Display">Playfair Display (Luxury)</option>
         </select>
       </div>
-
-      <!-- Color Theme + Custom Pickers -->
       <div class="a-group">
         <label>Form Color Theme</label>
         <div class="themes-grid">
@@ -348,17 +133,10 @@
           <button type="button" class="theme-btn" onclick="selectTheme('#3b0764','#a855f7',this)">Royal Purple</button>
         </div>
         <div class="color-pick-row">
-          <div class="cp-box">
-            <span>Primary Color</span>
-            <input type="color" id="primaryPicker" value="#0a1f44" oninput="syncCustomColor()"/>
-          </div>
-          <div class="cp-box">
-            <span>Accent Color</span>
-            <input type="color" id="accentPicker" value="#f59e0b" oninput="syncCustomColor()"/>
-          </div>
+          <div class="cp-box"><span>Primary Color</span><input type="color" id="primaryPicker" value="#0a1f44" oninput="syncCustomColor()"/></div>
+          <div class="cp-box"><span>Accent Color</span><input type="color" id="accentPicker" value="#f59e0b" oninput="syncCustomColor()"/></div>
         </div>
       </div>
-
       <div class="a-group">
         <label>Toggle Form Fields</label>
         <div class="toggle-list">
@@ -381,19 +159,14 @@
           <label class="t-row"><span>📈 Average Story / Reel Views</span><input type="checkbox" id="f_avgviews"></label>
         </div>
       </div>
-
       <div class="btn-row">
         <button type="button" class="btn-save" onclick="saveCampaign()">Save &amp; Generate Short Link ✨</button>
         <button type="button" class="btn-reset" onclick="resetForm()">Reset Fields</button>
       </div>
       <div id="saveMsg"></div>
     </div>
-
     <div class="a-card">
-      <div class="saved-head">
-        <h3>📁 Saved Short Links</h3>
-        <button type="button" class="btn-refresh" onclick="renderSavedLinks()">Refresh List</button>
-      </div>
+      <div class="saved-head"><h3>📁 Saved Short Links</h3><button type="button" class="btn-refresh" onclick="renderSavedLinks()">Refresh List</button></div>
       <div id="savedList"></div>
     </div>
   </div>
@@ -402,105 +175,46 @@
 <script>
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyy8SCWOtmxmHeIwtRB0Rsx-O_9uXBDA7Stf1tqyzuGR_0kcaZ1M-hpMciMOerKLEn0/exec";
 let selectedPrimary="#0a1f44",selectedAccent="#f59e0b";
+const $=id=>document.getElementById(id);
 
-function togglePw(){
-  const i=document.getElementById("loginPass"),b=document.querySelector(".pw-toggle");
-  i.type=i.type==="password"?"text":"password";
-  b.textContent=i.type==="password"?"Show":"Hide";
+function togglePw(){const i=$("loginPass"),b=document.querySelector(".pw-toggle");i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Show":"Hide";}
+function showAdmin(){$("loginScreen").style.display="none";$("adminPanel").style.display="block";renderSavedLinks();}
+function handleLogin(ev){
+  if(ev&&ev.preventDefault)ev.preventDefault();
+  const u=($("loginUser").value||"").trim().toLowerCase(),p=($("loginPass").value||"").trim(),e=$("loginErr");
+  if(u==="krnexus"&&(p==="KR@2027"||p.toLowerCase()==="kr@2027")){e.textContent="";try{sessionStorage.setItem("kr_admin_auth","1");}catch(x){}showAdmin();}
+  else{e.textContent="Galat User ID ya Password! (krnexus / KR@2027)";}
+  return false;
 }
-function showAdmin(){
-  document.getElementById("loginScreen").style.display="none";
-  document.getElementById("adminPanel").style.display="block";
-  renderSavedLinks();
-}
-function handleLogin(){
-  const u=(document.getElementById("loginUser").value||"").trim().toLowerCase();
-  const p=(document.getElementById("loginPass").value||"").trim();
-  const e=document.getElementById("loginErr");
-  if(u==="krnexus"&&p==="KR@2027"){
-    e.textContent="";
-    try{sessionStorage.setItem("kr_admin_auth","1");}catch(x){}
-    showAdmin();
-  }else{
-    e.textContent="Galat User ID ya Password! (krnexus / KR@2027)";
-  }
-}
-function handleLogout(){
-  try{sessionStorage.removeItem("kr_admin_auth");}catch(x){}
-  document.getElementById("adminPanel").style.display="none";
-  document.getElementById("loginScreen").style.display="flex";
-}
-document.getElementById("loginPass").addEventListener("keydown",e=>{if(e.key==="Enter")handleLogin();});
+function handleLogout(){try{sessionStorage.removeItem("kr_admin_auth");}catch(x){}$("adminPanel").style.display="none";$("loginScreen").style.display="flex";}
 try{if(sessionStorage.getItem("kr_admin_auth")==="1")showAdmin();}catch(x){}
 
-function selectTheme(p,a,b){
-  selectedPrimary=p;selectedAccent=a;
-  document.getElementById("primaryPicker").value=p;
-  document.getElementById("accentPicker").value=a;
-  document.querySelectorAll(".theme-btn").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
-}
-function syncCustomColor(){
-  selectedPrimary=document.getElementById("primaryPicker").value;
-  selectedAccent=document.getElementById("accentPicker").value;
-  document.querySelectorAll(".theme-btn").forEach(x=>x.classList.remove("active"));
-}
-function resetForm(){
-  ["cid","brand","criteria","followersReq","location","deliverables","note","agencyWa","sheetUrl"].forEach(k=>document.getElementById(k).value="");
-  document.getElementById("fontStyle").value="Inter";
-  document.getElementById("primaryPicker").value="#0a1f44";
-  document.getElementById("accentPicker").value="#f59e0b";
-  selectedPrimary="#0a1f44";selectedAccent="#f59e0b";
-  document.getElementById("saveMsg").textContent="";
-}
+function selectTheme(p,a,b){selectedPrimary=p;selectedAccent=a;$("primaryPicker").value=p;$("accentPicker").value=a;document.querySelectorAll(".theme-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");}
+function syncCustomColor(){selectedPrimary=$("primaryPicker").value;selectedAccent=$("accentPicker").value;document.querySelectorAll(".theme-btn").forEach(x=>x.classList.remove("active"));}
+function resetForm(){["cid","brand","criteria","followersReq","location","deliverables","note","agencyWa","sheetUrl"].forEach(k=>$(k).value="");$("fontStyle").value="Inter";$("primaryPicker").value="#0a1f44";$("accentPicker").value="#f59e0b";selectedPrimary="#0a1f44";selectedAccent="#f59e0b";$("saveMsg").textContent="";}
 
 async function saveCampaign(){
-  const id=document.getElementById("cid").value.trim().toLowerCase().replace(/\s+/g,"-");
-  const m=document.getElementById("saveMsg");
+  const id=$("cid").value.trim().toLowerCase().replace(/\s+/g,"-"),m=$("saveMsg");
   if(!id){m.style.color="#f87171";m.textContent="Please enter Short Link Slug (ID)!";return;}
   m.style.color="#fbbf24";m.textContent="Saving campaign...";
-  const sheetUrl=document.getElementById("sheetUrl").value.trim();
-  const payload={
-    action:"saveCampaign",
-    id,
-    brand:document.getElementById("brand").value.trim(),
-    criteria:document.getElementById("criteria").value.trim(),
-    followersReq:document.getElementById("followersReq").value.trim(),
-    location:document.getElementById("location").value.trim(),
-    deliverables:document.getElementById("deliverables").value.trim(),
-    note:document.getElementById("note").value.trim(),
-    agencyWa:document.getElementById("agencyWa").value.trim(),
-    sheetUrl,
-    font:document.getElementById("fontStyle").value,
-    primaryColor:selectedPrimary,
-    accentColor:selectedAccent,
-    fields:{
-      name:f_name.checked,instagram:f_instagram.checked,followers:f_followers.checked,
-      gender:f_gender.checked,state:f_state.checked,city:f_city.checked,
-      address:f_address.checked,contact:f_contact.checked,whatsapp:f_whatsapp.checked,
-      manager:f_manager.checked,email:f_email.checked,handle:f_handle.checked,
-      commercials:f_commercials.checked,views:f_views.checked,likes:f_likes.checked,
-      shares:f_shares.checked,avgviews:f_avgviews.checked
-    }
-  };
+  const sheetUrl=$("sheetUrl").value.trim(),f={};
+  ["name","instagram","followers","gender","state","city","address","contact","whatsapp","manager","email","handle","commercials","views","likes","shares","avgviews"].forEach(k=>f[k]=$("f_"+k).checked);
+  const payload={action:"saveCampaign",id,brand:$("brand").value.trim(),criteria:$("criteria").value.trim(),followersReq:$("followersReq").value.trim(),location:$("location").value.trim(),deliverables:$("deliverables").value.trim(),note:$("note").value.trim(),agencyWa:$("agencyWa").value.trim(),sheetUrl,font:$("fontStyle").value,primaryColor:selectedPrimary,accentColor:selectedAccent,fields:f};
   try{
     await fetch(sheetUrl||SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-    try{
-      let s=JSON.parse(localStorage.getItem("kr_saved_campaigns")||"[]").filter(x=>x.id!==id);
-      s.unshift({id,brand:payload.brand||id.toUpperCase(),customSheet:!!sheetUrl});
-      localStorage.setItem("kr_saved_campaigns",JSON.stringify(s));
-    }catch(x){}
-    renderSavedLinks();
-    m.style.color="#4ade80";
-    m.textContent=`Saved! Live Link: https://apply.thekrnexus.com/apply/${id}`;
-  }catch(x){
-    m.style.color="#f87171";m.textContent="Save failed. Please try again.";
-  }
+    try{let s=JSON.parse(localStorage.getItem("kr_saved_campaigns")||"[]").filter(x=>x.id!==id);s.unshift({id,brand:payload.brand||id.toUpperCase(),customSheet:!!sheetUrl});localStorage.setItem("kr_saved_campaigns",JSON.stringify(s));}catch(x){}
+    renderSavedLinks();m.style.color="#4ade80";m.textContent="Saved! Live Link: https://apply.thekrnexus.com/apply/"+id;
+  }catch(x){m.style.color="#f87171";m.textContent="Save failed. Please try again.";}
 }
 
 function renderSavedLinks(){
-  const b=document.getElementById("savedList");
-  let s=[];try{s=JSON.parse(localStorage.getItem("kr_saved_campaigns")||"[]");}catch(x){}
+  const b=$("savedList");let s=[];try{s=JSON.parse(localStorage.getItem("kr_saved_campaigns")||"[]");}catch(x){}
   if(!s.length){b.innerHTML='<div style="font-size:12.5px;color:#94a3b8;">No saved campaigns yet.</div>';return;}
   b.innerHTML=s.map(i=>{
-  
+    const u="https://apply.thekrnexus.com/apply/"+i.id,w=encodeURIComponent("Hi! Apply for "+i.brand+" campaign here:\n"+u),sh=i.customSheet?"Custom Google Sheet linked":"Using Master Google Sheet";
+    return `<div class="saved-item"><div class="saved-brand">${i.brand}</div><div class="saved-slug">${u}</div><div class="saved-sheet">📄 ${sh}</div><div class="saved-actions"><button type="button" class="btn-copy" onclick="navigator.clipboard.writeText('${u}');alert('Copied!')">Copy</button><button type="button" class="btn-wa" onclick="window.open('https://wa.me/?text=${w}','_blank')">WhatsApp</button><button type="button" class="btn-edit" onclick="document.getElementById('cid').value='${i.id}';window.scrollTo({top:0,behavior:'smooth'})">Edit</button></div></div>`;
+  }).join("");
+}
+</script>
+</body>
+</html>
