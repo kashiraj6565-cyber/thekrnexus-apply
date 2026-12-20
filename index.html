@@ -586,7 +586,7 @@ body{
 </main>
 
 <script>
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyy8SCWOtmxmHeIwtRB0Rsx-O_9uXBDA7Stf1tqyzuGR_0kcaZ1M-hpMciMOerKLEn0/exec";
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzWvn3_bj72acxPlLJtaoJfRwZkVS9wMhCByUVsOOnRPvL7EMnxapyDvaUFWdb_i1NHBw/exec";
 const parts=window.location.pathname.split("/").filter(Boolean);
 const campaignId=parts.length>=2&&parts[0]==="apply"?parts[1]:(new URLSearchParams(window.location.search).get("id")||"general");
 
@@ -627,7 +627,7 @@ document.getElementById("clearBtn").addEventListener("click",()=>{
 // Load Dynamic Campaign Data from Admin
 async function loadCampaign(){
   try{
-    const res=await fetch(`${SCRIPT_URL}?action=getCampaign&id=${encodeURIComponent(campaignId)}`);
+    const res=await fetch(`${SCRIPT_URL}?action=getCampaign&id=${encodeURIComponent(campaignId)}&t=${Date.now()}`);
     const data=await res.json();
     if(data&&data.id){
       if(data.brand) document.getElementById("cBrand").textContent="📢 CURRENT CAMPAIGN: "+data.brand;
@@ -643,17 +643,18 @@ async function loadCampaign(){
       if(data.location) document.getElementById("mLocation").textContent=data.location;
       if(data.deliverables) document.getElementById("mDeliverables").textContent=data.deliverables;
       if(data.payout){
-        document.getElementById("mPayout").textContent=data.payout;
         document.getElementById("rowPayout").style.display="flex";
+        document.getElementById("mPayout").textContent=data.payout;
       }
-      if(data.note){
-        document.getElementById("mNote").textContent="📌 "+data.note.replace(/^📌\s*/,"");
-      }
+      if(data.note) document.getElementById("mNote").textContent=data.note;
       if(data.fields){
         Object.keys(data.fields).forEach(k=>{
           const g=document.getElementById("g_"+k);
+          const inp=document.getElementById(k);
           if(g){
-            if(data.fields[k]===false){
-              g.style.display="none";
-              const inp=g.querySelector("input,select,textarea");
-              if(inp) i
+            g.style.display=data.fields[k]?"block":"none";
+            if(inp) inp.required=!!data.fields[k];
+          }
+        });
+      }
+   
