@@ -1,8 +1,6 @@
 {
-  "{
   "rewrites": [
     { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/admin.html", "destination": "/admin.html" },
     { "source": "/apply/:id", "destination": "/index.html" },
     { "source": "/apply/:id/", "destination": "/index.html" }
   ]
