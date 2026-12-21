@@ -3,138 +3,309 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Creator Application | The KR Nexus</title>
+  <title>TheKRNexus — Campaign Application Form</title>
+  <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCACgAKADASIAAhEBAxEB/8QAHQAAAgIDAQEBAAAAAAAAAAAAAAgGBwQFCQMBAv/EAFAQAAEDAwIEAgYFBwUMCwAAAAECAwQFBhEABwgSITETQRQiQlFhcRUjMlKBCUNykaGx0hZigpOyJDM0U2Nzg5Kis8HCFxg1NkRGVKPR4fD/xAAbAQABBQEBAAAAAAAAAAAAAAAEAAECAwUGB//EADkRAAEDAgMFBQQJBQEAAAAAAAEAAgMEERIhMQUTQVFhFHGBodEGIpHBIzIzQlKx4fDxFTRicqI1/9oADAMBAAIRAxEAPwB/NGjRpJI0aNGkkjRo1G6/edLoiFNkmTJH5lo/Z/SV2H79CVtfT0MRmqXhrRxPy5noFbDBJO7BE25Uk1qKpc9BooP0nVYsdQ9hS8q/1Rk6rd+p37eZLdKZcjQ1HBU2fBaA+Lh6q/DOsul7NxVLEivVV19w9VNRRyJ/FRyT+zXMj2hrq7/y6Ulv43+63vA1IWv/AEynp/7yax/C3M+gWZUd67Thcwjsz5hHm20EJP4qI/dqH1LiYp8JZDNrOuAebk1CP3JOrOh7b2VC5Si34jqh7cgF4/7ROts3blAaGGqHTGx7kxWx/wANFQ0u3HnFPOxvRrb+ZVb59mtyjicepNvyS+O8X9LjKPpVlvBI7lqooJ/UUDWfTuMjbF5QRV6dXqWSftmOl9A/FCif2avGRattS0FEq3aS+k+y7DbUP2p1Dq9sFs9ciV/SVgUdC1j++w2zFWPjlop1u0sUzPtn4vABZs743fZtt4rPtTePbC9nEs2ze1ImSFdoqnvBf/q14V+zU5yNKPfHAnalTQuTZF21KjSRlSI9RSJjOfIBQ5XE/PKtVi5L4tOGVYdmreuW1WD1U4tVShBA/ndHWPxwPnrZjpI5h9FIMXI5LPdO9h99uXMLoNnRpftnOLKwNz1sUiqH+TNwuYSmHMdBYkK/yL3QKP8ANUAr3Z0wOhpqeSB2GRtiro5WyC7DdGjRo1SrEaNGjSSRo0aNJJGvKRIZixlyJDiWmkDmUtZwEj46+SpTEOI5KlOoaZbSVrcWcBIHmdVPNrNS3DuP6KpPM1TmjzFSuwH+MX8T5J/+9YW29tt2c1sbG45n5NaNSefQDiUfQ0DqolxOFjfrHl+q2dUu2q3DUfom2WXQ2ehcT0WseZJ9hP7db6iWRBitofqoRNldyFDLaT8Ae/zOtzQ6FAoNPEWE31PVx1X2nD7yf+HlradB8NA7P9nXSSCt2q7eTcB91nRo+f8AKuqNoBrdzSDCznxPefkviUhKQlIAAGAAO2vujI9+jXVrKRo0aNJJGjRr5ke8aSS+6+KQlaSlSQQRggjuNYFbrlKtygSq3WprcOnxGy7IkuZ5WkDupWM4A9+q5XxLbFNnCtzaGf0VrV+5OrGQySZsaT3BQdI1uTjZQHeLhCsy9vHr1kIj2xcJysoZRiHKV39dsf3tR++j8UnVe7eb7XzspcaNvN6oU52AwQ23Ldy4/GR2C0r/AD7PyyQO3bl0wTfEjsg8QGtw6YskhIwh3uTgex7zrc7qbT2tu1Zq6JcLBbfQCqHUWUjxojn3knzB80noR8cEbtLXmJnZdoxl0Z0uLFvUH9/JZk9MJXb6keA8a20PQqX0qq02uUaNV6RNYmwZTYdYkMLC0OJPYgjWZpA7Dv8AvXhP3hc283FDsm0pbnih1sFTaUKOBLj+ePvt9+h9oDL6QJ0Op0yPUafJakxJDaXmX2VBSHEKGUqSR3BBBzrNr6HsrxhOJjs2nmPVG01Rvm5izhqFkaNGjQCJRoPbRqKbh3Iu2bHky4ysTXR4Eb4LI+1/RGT+A0PV1UdJC+eU2a0XKtghfPI2JgzJsqx3NuypXTe0fb61/rkpeCJCkno66O6SfuI7n4g+7Vt2lbEK1bdap0b6x04W/II6vL8z8vIDyGoBslZZp1HduupIKp0/IYLnUoZz1V81nr8gPfq3dc/sCidM47Vqh9JJ9X/FnADv1P8AK1tq1DYgKGA+4zX/ACdxPojSrcaO4V52DT7Lcs+5ahRVTHZaZBhrCfFCUtcucg9uY/r01Okm/KGO+HStvevd+f8A2WddvszD2lmIXGf5Lmq2+5dhOa0vDFvFuVeHEZSKFcl61Wp092NKW5GkOBSFFLJKSRjyPXT565h8GUkucXNCbJz/AHFN/wBwddLavV4dEpLlQnOBDSB281HySB5k6t9oZYYZTIbNaG3PAcc1TsiOR0eHMknvXnW6zFolNMmQcqPRtsHqtXu/+Tqq6pfFWacUEVN1DrhzyIOAgfLUau++HpUxUySseKsEMMA+q2n/APd/edS3bGxpEgN3TcLZK1/WRY7o6n3OLH7h+Pu14TWbW2h7TV4p9muLIm8cxlxcbeQ/Veiw7Op9l02/rAC48OvIfMqt95eIKTsrZKWpNTXUL1qrOYFLdUFJgtHp6S+n+yg9yPcDhQIfEjvEtzLu5lyKyc/4Tj/hrpVXNldp7mr8muXDt5btUqUkhT8yZCS664QABlR6nAAGtc7sDsXFYW87tbaDTaElS1qp7aQkAdSTjoB79e2bCdT7Kp2wYS8jUuzJPiuB2lHJWyGS+G/AZAJV9h+IDdWu7mwrYmJqF7QZ/wBXJhvhKlstnop4OEAJSkHqFHlI6dyNU5xE0Dbm3N9KlE22qokU0EqlRmhliFIyedppftIHfA6JPq5OOll7u7xWRbEes2ZsDR6fb9Lmr5avW6cgtrnYGPDZVnKWh16jHNk8oAJKoHspsozuO6u+r/qCLd22pzwTInyF+Cai4FY8BpXuz0Usduw65KetLmxHtbmYLiwaNT1I58uPNc/G0uBp2uxAauPDuKiGytPdvbiYsa20hSoiquy+82PaQyS8rPww2ddeB20n+znDJK2s41plwQQ5Ls5FJflUecTzci3VJb9HWrzWlCl4V7SSD3zpwNc3tSr7TKH3vkt2ipxAzCAqw302dpG8u2D9BleHHq0cKfpVQKesZ/HYnv4auiVD3de4Glt4Qt36xaN8zOH3cPxYkhiQ41SxJV1jvpJLkXP3VdVo+OQPtJ08Okj44drJNNm0rfO1A5FnRXmY9Tej9FIUlQ9Hk5HmlQCCf837tRo5d4w0smh06H9VKZmE71uo17k7nlo1XGxe50fdzZCj3enkTOWj0aoso/NSm+jgx5AnCh8FDVj6Ac0scWu1CJaQ4XCNVTePhXbuDFtxtwlthfhrx5eaz+AGNWbUJrVOpUme9/e47S3lfJIJP7tU3suXq7c9ZuOTlRQOQE/fcJUr9gH69cb7UtdWy02zG6SOu7/VuZHj8lubIG5ZLWcWCw73ZD4K6WGGo0ZthhAQ02kIQkdkgDAGvTRo114AAsFiE31RpHvyi5xR9u/8/P8A7DOnh0tXFdtE/utVrG9PqjVFtWimdOr1ZeUEiJH5Weic91q5VBPkMEntglUjwyUOdoqpm4mEBK/wU21WG9517nS2UxLVoESQ1MqT55UF1xrlS0399fUEgdhjzIBZC+90jW6j6USUREEphxc9T/OV8T5+7tpfLv3oosxiFaFgU/6FsWijwqbT0+quQR3fd8y4o5PXqMnPUnVjbKWQ7d8J/ci+A81adPypKOU5nKSfsIA9gHAJ8z095HBe2YrNsy7hvuQjXhe3PoNf2F0vs+aegbvXe9IdOl+XUq3NpdvJFySkXldDRVCzzxI7g/wgjssj/FjyHn8u7DAADpqlLf3Xck3EqQ+2GKacNJhIx9SgdiPiPP8AV7tWdXrytq2bKkXbXaxFhUaO14y5jivV5fLHmpR7BI6k9ANT9jZ9mvgdT0H1mnO4sTyNuR4clH2hFXvhJVCwIy5Dp381sqnVKfRaRJqtWmsQoMVsvPyZCwhtpAGSpSj0A1zu4juKqZuK9JtGyn34FoIVyPP9UPVTHmod0te5HdXdXuET4ieJiubv1ZdKpofpVnRnMx6eThyWoHo6/jufMI7J+J6689jdiYN1UR/drd6d9AbZ0v61Tjyi2uqFJx4bfn4ZPqlSeqj6qOuSPT6WmjpAJpxd3AfviuMmldUkxx5N4lbTh44dqnvJUE3Xdpepdgw1kuPFXhrqJT9pttXk2MHnc8uoHXJTo91t3Zt83maVTjGg2bRFrh0OkwE+HGaYQShLnL5rUkA5PYHAx5528HFRcd8Q5Nl2Sy3athIbESPTYjSWnnmEjAS6pP2Ukfm04AHQlXXUR2V2cu7em9GqZQ4z0ejNOD6RrKkHwYrfmAeynCPsoHXPU4AJ1q0sxjeauqOY0HL9UFUQh7OzwDLj1XSHhwqM+q8Ldmzakta31Qi2FLOSW0OLQg9f5iU6tPWtoFDp1s2tTrepLAZgU+M3Fjtj2UISEpz7zgdT79bLXIzvEkjngWuSVvRMwMa3kEa0l4WvTL0sOr2nWGw5BqkVyI8MZICxjmHxBwofEDW70eWqwSDcKwi+SQLgzuOqbccRt07J3E4UGUt1CEK7CZFJBKf02uY/HkTp/dc8+KRhzafjqtrc6nI8NqZ6LVXOUYClsr8J8f0mwnP6WuhDDzUiM2+wtK2nEhaFJ7FJGQf1aOrwHlsw+8PPihqfK7OSg+81VFI2UrkgL5VOtJjp+bi0p/cTrR8PMcDaI1Aj1ps11zPwThA/snWq4qJqoOwwUlWA7U4zZ+XrK/5dSPYEI/6uNqrR+cjKdPxKnVnXJGnL9riY/dZYeJW6Jg3Z+6HF1/gFZWjRo1vLLRpMfyhVwVin2NZlCh1B5inVKXJcmR2zhL5aS2Wwr3gFajjtnB8hpztI7+UZz9Dbd4/9RP8A7DOiqIAzNBVM/wBmUuPDpYsHdLfyi2nW5L7NNdDsiR4Jwt1DSCstg+zzYwVdwM4666xQ6PTKdQWaLAgR49OYZEduK2gBtLYGAgD3Y6a5i8E7oPFzQUe6FN/3B11I1btOJjZcLRlZV0bnFlzzS7XvaFp7aVGde14V9MC0GMONxkkmRIdOcRm091E46Y6492CdI/vfvtcG79fSqQj6KtmCrFNojKvq2R2C146LdI8+w7DzJ6h3/YlvbkWBULRuaIJEGY3jmAHOysfZdbPsrSeoP4HoTrkru7tlcW0m5suz7jaKw2fFiTEpw3NYJPK6n9WCPZUCPdkf2Y2Ps/ZxkNOwB7jf+Og5cFbtqvq6wMEzrtAt+/VXTww8K8zdCbGv7cKI9Fs5pfPEgryhyrEftSx71d19h0ydODu9w5Wzu9SIdOqdxV6lQqbH8Km0ymuNtQYzgSUpcLPJ65HQYyMJGBjJ0vvBtxF+AuJtBes76pf1dBnPK+wfKIony/xZ/ofd09A0VXPmZPdx7lVTCN0dmrilfVkV/bfcSpWbdMPwJ8FzkURnkeQeqHWz5oUOoP4dwddAeDTfWnXlYrO2tYTEh3BRWP7mDTaWkzoyenOEpAHiJ6BeO4wrzViU8VHD4xvJt8KrQ2G0XjSG1KgOdE+lt91Rln490k9lfBR1zLt+vXBY97RKzSZEilVqlSfEaWpJStl1BwUqSfxSpJ7jIOj2ubXQ4Tk4fn6Icg08lxou2+jVYbE7yUferauPccINxqmwRHqlPCsmK+Bk48+RX2knzHTuDqz9YLmlhLXahaLXBwuEaNGjUU6Tf8oNQEytuLQuMNjniVJ6CpQHXlea5sfrZ/bphtiq6u5OGyx6w4rmceo0dLivetCA2r9qDqruOOMH+FR10gEx6vDdB92VKR+5WpHwgylSeDm0OYklpMlkfJMl3GtF/vUTTycR80K3KcjmFq+Mxa2uGdUpHZirRFqPuBKk/wDMNSnhjnoqPChZclCub+5Ftn5oecSf3a8OKahuV/hIvSMy0VvR4aZyAO4LDiXT/spVqD8C9fTVeGNdJU5l2kVaRH5fchzleSf/AHFfq0E2mBYZxreyuMxxiM6aq7Zm6e2dOqL8Cobh2rElx3C09HfqrCHGlg4KVJKsgg+R16Nbl7dP0iRVWb8tlyBGcQ0/LRU2S00teSlKl82Ek4OAT1wdJjxv7PbeWda9Ove3rfESu1y4VfSEsyHHPG8RtxxfqqUUpyoA9ANbvik2f292p4NKizYlBFKRU6xTnJeZDj3iKQlwJP1ijjAUrt79ENp2ODLE+8o43XI5Jx6nc9uUWht1msV+l0+mu8vhzZcpDTK+YZThaiAcjqOvXVbbuW5sFuC5SYG69WoDjkJCpMFmXWhDUEOgArAS4kqSoIGCcjp00mG+29ly3vwqUWyqns9cduQYaoSkVyeF+jv+EwpKQnLSR64OR6x6Dz1k76MUZ/i1stuu2HUr3hGzoPPQ6Ytbb8g+E7gpUgFQCThRx5A6sjpCCCTY56dFF0oITb7VbK8PFvXam8dq4lMkVKClbBlwKy5NS14icFKh4ikglPv1bIuS3lXMq3E12mmspb8VVNEpBkBGAeYtZ5sYIOceeqf4W6JadP2wqlStfa6s7eemVFSJFLq77zrzhbQkJdHigEJIUQMDHQ6VXiI3Drm2XHzdlx2wyDV3aA1BjPYyY5dioy8AB1KUpUQO2ep6DVbYXTSFtzcDipFwY0Gyf/8AlxZf0hOgfytoXpVPQtyZH9Pa8SKhH21Op5soCcjJVjHnqB3rRtgN7zTaHc1Vte45Ed0uQmotXQH0qUMKCC04FkHplPY4Bx0GqC2ysey6N+Tevi9aJNRWa7cNAmvVepupy6l0IVzRjnJAQrOc/aJ5j3GFbZO1VW2Jt23rQta4n94nqgEmXE5/Cdy6vkSgc5BVy+GBypBChnPQ5tipQSS1xyNv1UHynIEaroC/wjcOdMirnyLQ9DZjpLy5C6vKbS0E9ecqLo5cYznPTVxU+uW4LRRV4dwQJFGYa/7SM1LrXKj1SpT3MQcY6knvnOoNuAzV43BvcjFwueLVm7QfROXnm53xEIcOfPKubXP7b7ceubfcPlx2NczLgta+aFLk0R7HOhqWhRaUB7gpSOVQ8j4auyjqMUD6lt3PvY2/hM57Yjk3VdM5N9WTDp0SdMvCgR4swKVFfeqLKG3wk4UUKKsKAPQ4zjVN3VtJwo37c9TvOvrteXOfWhU6ZHr/AIKCs+qlSw26EhSuXv0KiD3OlHvMwFbFcOCZ9BkV2ItqeHaXEJS7MR6anLKCkZCldgR1ydMVsrtjtnfm3N90MbKXBt/HqTLMCQmtPvOrfGFOIdaDoGC2vCgR541Y6mbA3GHHU6W5253UWyukdhIH7CtGytrtitmXP5Y2s5Ct9ipMBj01+trMaUg+ukDxXChfYlJHXGcdCdWZBuW3anVXaZTq9TJk5lsOuRY8ptx1CCAQpSAcgEKT1I8x79c2tmKQ/utvlbGyd63fBqtoWXInSIUZJy3Uw25nw2yftJVjIz2bCwO+r82iCG/yoG7qEpSkCmYGBjpmL0+WoTU1i4udcgX88lNkmlhYaJrItwUOdVZdLhVmnyZ0P/CYrMlC3WP00A5T+IGtbTNwLFrddVRaNeVAqFSRkKhxKg066Md/USonppK4VvXHdvEFxP25Zy/Drk2EWY3K54RcPjpKm+fyKkhScn72ojta5s5Zd72Zb+8GzdyWddVNnNqRXVvOhiY+F4Qp9pWMICik/V5AIHXlzpuxtsc7mwy8L80++NxkmV44ZCWeFR5onrIq8NtP4KUv9ydSPhFiGJwd2cFd3W5D/wCCpLpH7NVP+UFuJuHtjaduBweJMqTs1SPPlZaKc/rdGmI2Roarb4c7Joy08rjFGjFxOMYWpsLV+1R1OT3aJjeZJ+Si3Odx5BTCsUuNW7fnUaanmizY7kZ5PvQtJSr9hOkf4MKpKsLiDvTaKsrLbzoWEIV5yIi1JVj9JtRV8k6e49tIXxS0qpbOcWFs720COfR57qH3kp6BUhkBDrZ/zjJH482n2eRIH05+8Mu8ZhRqgWlso4HyKYniU2Rqu+ViUWg0quw6Q5T6mJy3ZTK3UrSG1o5QEkYPrZ1mcQ+0NV3l2NFjUirQqbK9LjyfSJaFqRhsKyMJ65OdWZbtepl02nTrioshMin1CMiVHdHtIWnI/Hrgj3g6+OU6oqeWtFflNpUSQhLLJCR7uqc6znTyR2AF7d3zsi2sa65vqqf3r2Nre6HDLRdsqdXIEGbAXDUuXJQtTS/AZLasBPUZJyNQfcfhp3Rru8tC3CsDcal23UKVQo9JQ+phxbgUhC0LUnoRyqCyOozplvoypn/zFL/qGf4NH0ZUs/8AeKX/AFDP8GosrJW5Bh/54+KkYWHVw8/RQLZWzt2LQpVXY3V3EavGRIebXDdbaLfo6AkhSeqRnJIP4ajathJ0njWqG88+o0qVRpVJNO+inWFKdyWEskkn1cEBX4Kxq4006og9bglH5sM/wa9kw5gTg1Z4/Hwm/wCHUO1SAkhhz/19Ut021sQ8/RLLbHC7eFk0nc2zLcvGmGyLthSGYNPlNul2A8tPK2skdCAklCsdVBKD3GsSpcIdXkcPNiW1Trrp1Ovi0JjsmJX2GXA2UOPqdKMD1+hKFAnsUnyUdNEqDOV2rchPyZa/h1q7kotaqFmy6fT624ia4MoecSlIUB+bVygYSe2R100u0KhrHPbGSQL2yzIGmvHROynjc4NLgAcr55eSw7ltuvXZsTVrTqUyA3W6pRXYD8plK/Rw+4yUFaUn1uTmOcd8dNUlI4TvpbgzpO0VZrMBdw0V56XTqyyysNNOreUspKT6xQpKuVQ+APkNMDSKXV41rwoU2srM1pI8V9ttJz/NHMD0HbPc41lJp9QBya9JPzZZ/h00FbMGNdgIJsbZZHlrw0SfAzERiB4cc/JKpX+E3cGVtvtXR7dv6kUus2MiSRUPAdIU64+HULbGOnLj2h31Ioe0HE2LAuug1re6m1iVWYaIUWQ+w4gQklR8ZaeVAPOpB5AfLJPkNMemJLA61V4/6Nv+HX5MKaT0rD4+TTf8OrTXTEWLD/z381AQM5/n6JVqjwZuUax7Ae20uODQ74th70iTW3mV8k9ajzqKgnrhKxypB9gqSe+t1uNw57jz94kbv7T3/BtO7Z0NEertONqXGdWEJSpTZKVeqeRPqrQeqUnIOmMNPqGelek/1LP8Ovn0fUT2r8r+pZ/h0/b573LD/wA8fFP2dnMefol82/4XK3bO3F8t1fcucu+bzRyTbjgtnmjDmKiEcxClcxUrmV6pwQE8uAdRYcK+8N5XBb8LeHedm4rWoUpMpiIzGV6Q9y46KWpIwSBgqJWQCcdeumtRT56XUqVXZLiQclBZaAV8Oic61t/XjTNv9ta1eVXWExKXEXJUknHiKA9VA+KlFKR89WxVUz3HKxPd3ZWuoPiY0a5BIfxNS17wcfNubY05fix4LsWkucnUJU4vxpKv6KCAf0NdEWm22WENNIShtACUpSMAAdAP1aQbghtCqX3vfdW+VyIU6tlx1ph5Y6LmSDzuqH6DZ5f9INP5oitcAWxD7o81XCMi48UarXffa+Pu5sjVrSw2iocvpVNeX2alIyUHPkFdUH4KOrK0aDY8scHN1Cuc0OFikj4Jd3pFMnT9ibyLkSfEeecpTcn1VIWlR8eIc+0lQUtI/THkNM9d9B3Fqtzqk21c8OmUv6MfhiMoKDhfdQrlkcwSQFNqDXKMHp4me40rvGNsnVaHcbO/23YeizIjrb9XEMYWw4gjw5qce7AC/kFHpzavnh033pW9e3KH3lsxrop6Et1anpOMK7B5seba+4+6cpPYZOqQHjtMYyOvQoeM4foneCkjNtbjJsVqnSrxZfrKZ0h1dQbSWg7HU26lpPLg8pBU0ogdMpOPIa00Wxd2BFH0juR6RJYhzmmnGgtoPvOISmO44kdAUYUo4ChkkgDPS3NGNBbw9Pgr8AVW1m2t2Km1OTDuSHS/SIKg14MtxZYk+B4QSD4Y9Tm+t5++enL56xn7L3cVMcciX82xEXTwwmG4tbim5AZQjxA9yZPMoOkkglJKVDqCDbeBoxpCQjgE2AKoptk7oyX6n6Fd3oDMiBEjxELqL8j0RxDiVPEnkQpwrSFJ58pV18u+tlXLU3Pm0igMUe+24D8anCNU3Ftc5lvczKi4khI5FYbcAVjs4r1c4IsvA92jS3hSwBVJLs/eCU6pQvuGwk1k1FHgeKktxiCPRB0woJwkgq6ElWUnpr6xZm66Z9PVOvZMthmsrmPhqQ5HLkMghEfASclHQk+3nrjA1bWjA0+8PIfBLAFVEixtzmaOItH3CdjyAtSxJluLlf8Aiy4kFKh6yfB5GyMj2sHPXW5tOgX9Sq87KuCuMVRk09tpOZTmC8ltoEeFyBKRzpeUXMlSg4Bgcup9o0xkJyThgCqmmWpu2wujmsXfBqPo0t16Qpl12MFpccbX1SEnxQgeO2lCiE4UhROU41iUqyN4ose3xI3BZ54i8VQOLXJE5JfQsqSVJBQQhKkgdsKUk98i4emjS3h6JsAVc0C0r7iuUByrXY+REcdNVbTMXITUBygoUCptJa+sBUUDoEkpyRpU+NHc+oXxf1I4f7ECp8ky2vpBtg58aWo4Zj9PJGedXuJGfsnV88TnEFT9ldv1RaY8y/d9TaUmmxTg+AnsZLg8kJ8gftK6dgcVVwY7EVCItzfK/mnnq1VQtykol5LqG3MlcpeevO5khPuSSfa6GU43be0P8O9Uv947seKZTZ7ben7T7NUWyIBQ4uGzzSpCRj0iQv1nXPxUTj3AAeWp1o0aBc4uNyiALZI0aNGmTrzfYZlRnI8llDzLiShbbiQpK0kYIIPQgjpjSAbzbL3fw37nN7y7Nreat9DpW9HQCsU7mPrMup9uMrsCfs9ASMJVroHrzkR2JUV2NJZbeZdQW3GnEhSVpIwUkHoQR0IOiKeoMLr6g6jmqpYhILcVU+xu/tqb0WsHIbiKfcMZAM+jOryto9i42fbaJ7KHUdlYPe3NJPvDwmXBaVy/9JHD/JlRJUZZkGixXSh6OruTFV7ST5tH5DI9XW32i40oTzybX3ohKotVZV4Kqu2wpDKlDph9rHMyrPcgFPwTouSiErd7S5jiOI9VQyoLDgmyPPgU4Ojy1h0yq0ytUpmp0ioRZ8J9PM1JiupdbWPeFJJB1mazCLIxGjRo0kkaNGjSSRo0a1dfuSgWrQnqzclYhUqnsjK5Mx5LSB8MnufgOunAJNgkTbVbTVHcQPEna2ylBchNFmrXa+1zRKSlfRvI6OvkfYR54+0ry6ZIpLdvjWnVqo/yJ2EpUudPlq9HRWVRlLccUemIrGCSf56x0+756zdjODubIrydxd+nVVWrPuelIokh3x8uHr4kteT4iv8AJglI9onsDmUzYhvKjLkOJQzpS84Y/iolsFsHde+W4St8t8FPyqdIdEmJClp5TUiPsEo9iKnACU+1j7uSp/EIS2gIQkJSBgADAA0IQhttLbaEpSkABKRgADy1+tDTzOldc6cByVzGBgsjRo0apU0aNGjSSRo0aNJJGM6qzdTh9233bZU/cNJ9Fq4Tyt1inkNSU9OgUcYcHwWD8MatPRqccjo3YmGxUXsa8WcLhIRO4c+I3ZCqvVbZy7JFZp4VzqYgOBl1YB/ORXCW3D+iSfgNZVI43Nx7NnJo+7O2qVSG/VW42hymyPmW3AUqPywNPbge4awKrRaPXYJhVqlQqlGPdmYwl5B/oqBGjjXiX+4YHddChuyln2TreYS70Pjm2VqbaPpQXDRHD9oSoHjIH9JpSv3amMfiu4fJLYWncqnt5GeV6O+2R+Bb17Vzhb2Fr61uS9uKZHcX156epyIR+DagP2ah8nge2JfcKm4NwRx91qqrwP8AWB1E9jd+IfBSG/GtipPL4s+HyG0Vq3HhPEexHiyHSflhvUFr/Hhs5TGV/Q8G5K26Ps+FDTHbPzU6oEfq1tIvA/sPHcCnadXpYHsvVVwA/wCqBqa0Lhj2It51DsDbSiuuI7LnpXMOff8AWqUP2aV6Nv4j8EvpzyCWGpcZ+8m4k1dI2e218BxZ5UutMOVSQn49EhtP4gjXjR+E/fjeKuM3BvhesimME8wYkviZKSD15UNJPhM/r6fd0+kCm06lQUQqZAjQoyOiWIzSWkJ+SUgDWVgYxjSNbgFoGBvXUp+z3N3m6rfa3YvbfaCneFZ9CQmctPK/VZZ8aW/83CPVH81ICfhqyPLRo0E5xccTjcq8AAWCNGjRqKdGjRo0kl//2Q==" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0a1f44;
+      --primary: #142850;
+      --primary-2: #27496d;
       --accent: #f59e0b;
-      --bg: #f4f6fa;
+      --accent-soft: #fffbeb;
+      --accent-border: #fde68a;
+      --hero-bg: linear-gradient(135deg, #eef6ff 0%, #f8fafc 45%, #fff4e6 100%);
+      --btn-grad: linear-gradient(90deg, #102552 0%, #1e3a8a 55%, #b47b18 100%);
+      --progress-grad: linear-gradient(90deg, #102552 0%, #f59e0b 100%);
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --font: 'Inter', system-ui, sans-serif;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --radius: 18px;
+    }
+
+    body[data-theme="sunset"] {
+      --primary: #7c2d12;
+      --primary-2: #c2410c;
+      --accent: #f97316;
+      --accent-soft: #fff7ed;
+      --accent-border: #fed7aa;
+      --hero-bg: linear-gradient(135deg, #fff1f2 0%, #fff7ed 55%, #fef3c7 100%);
+      --btn-grad: linear-gradient(90deg, #9a3412 0%, #ea580c 60%, #f59e0b 100%);
+      --progress-grad: linear-gradient(90deg, #ea580c 0%, #f59e0b 100%);
+    }
+
+    body[data-theme="emerald"] {
+      --primary: #064e3b;
+      --primary-2: #047857;
+      --accent: #10b981;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --hero-bg: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 55%, #eff6ff 100%);
+      --btn-grad: linear-gradient(90deg, #064e3b 0%, #059669 65%, #10b981 100%);
+      --progress-grad: linear-gradient(90deg, #065f46 0%, #10b981 100%);
+    }
+
+    body[data-theme="purple"] {
+      --primary: #3b0764;
+      --primary-2: #6d28d9;
+      --accent: #a855f7;
+      --accent-soft: #faf5ff;
+      --accent-border: #e9d5ff;
+      --hero-bg: linear-gradient(135deg, #faf5ff 0%, #eef2ff 55%, #fdf2f8 100%);
+      --btn-grad: linear-gradient(90deg, #3b0764 0%, #7c3aed 60%, #ec4899 100%);
+      --progress-grad: linear-gradient(90deg, #5b21b6 0%, #ec4899 100%);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: var(--font);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 20px 14px 50px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 680px;
+    /* Top Verified Header */
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 720px;
       margin: 0 auto;
-    }
-
-    .header-card {
-      background: var(--primary);
-      color: #fff;
-      border-radius: 16px;
-      padding: 24px 20px;
-      text-align: center;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(10, 31, 68, 0.14);
-    }
-
-    .logo {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--accent);
-      margin-bottom: 12px;
-      background: #fff;
-    }
-
-    .brand-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #111827;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-
-    .header-card h1 {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .header-card p {
-      font-size: 13px;
-      opacity: 0.85;
-    }
-
-    .brief-card, .form-card, .success-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--bg);
+      padding: 12px 18px;
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-
-    .brief-row {
-      display: flex;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 14px;
     }
-    .brief-row:last-of-type { border-bottom: none; }
-    .brief-label { font-weight: 600; color: var(--muted); flex-shrink: 0; }
-    .brief-val { font-weight: 600; color: var(--text); text-align: right; }
-
-    .note-box {
-      margin-top: 12px;
-      background: #fffbeb;
-      border-left: 4px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      color: #92400e;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 16px;
+      color: #0f172a;
+    }
+    .verified-badge {
+      width: 17px;
+      height: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      margin-bottom: 6px;
+    }
+    .footer-dock-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      margin-right: 2px;
+    }
+    .dock-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      color: #ffffff;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+    .dock-icon:hover { transform: scale(1.12); }
+    .dock-icon svg { width: 12px; height: 12px; }
+    .dock-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+    .dock-wa { background: #22c55e; }
+    .dock-web { background: #1e293b; }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
       font-weight: 500;
     }
 
-    .progress-wrap {
-      margin-bottom: 18px;
+    /* Hero Banner */
+    .hero {
+      background: var(--hero-bg);
+      padding: 28px 18px 66px;
+      text-align: center;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.05);
     }
-    .progress-text {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
+    .hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
-    .progress-bar {
+    .hero-sub {
+      font-size: 15px;
+      color: #334155;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .campaign-pill {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 14px;
+      padding: 10px 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      max-width: 100%;
+    }
+    .campaign-pill-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .campaign-pill-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 720px;
+      margin: -44px auto 10px;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    /* Campaign Details Card */
+    .section-kicker {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0f172a;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .detail-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .detail-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .detail-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .detail-note {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #78350f;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Progress Bar */
+    .form-head {
+      margin-bottom: 18px;
+    }
+    .form-head h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .progress-track {
       width: 100%;
-      height: 7px;
+      height: 8px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -142,425 +313,1301 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--accent);
-      transition: width 0.25s ease;
+      background: var(--progress-grad);
+      border-radius: 999px;
+      transition: width 0.3s ease;
     }
 
-    .form-group {
-      margin-bottom: 15px;
+    /* Form Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
-
-    label {
-      display: block;
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field.full {
+      grid-column: 1 / -1;
+    }
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .field label {
       font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
+      font-weight: 700;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-
-    input, select, textarea {
+    .req { color: #ef4444; }
+    .same-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-2);
+      cursor: pointer;
+      user-select: none;
+    }
+    .same-check input {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .field input,
+    .field select,
+    .field textarea {
       width: 100%;
       padding: 11px 13px;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-family: var(--font);
       font-size: 14px;
-      color: var(--text);
-      background: #fff;
+      font-family: inherit;
+      color: #0f172a;
+      background: #ffffff;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-
-    input:focus, select:focus, textarea:focus {
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(10, 31, 68, 0.08);
+      border-color: var(--primary-2);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
     }
 
-    .submit-btn {
-      width: 100%;
-      padding: 14px;
-      background: var(--primary);
-      color: #fff;
+    /* Buttons */
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .btn {
       border: none;
       border-radius: 12px;
-      font-family: var(--font);
+      padding: 13px 20px;
+      font-family: inherit;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 8px;
-      transition: transform 0.1s, opacity 0.2s;
-    }
-    .submit-btn:hover { opacity: 0.94; }
-    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
-
-    .success-card {
-      display: none;
-      text-align: center;
-      padding: 36px 24px;
-    }
-    .success-icon {
-      width: 64px;
-      height: 64px;
-      background: #dcfce7;
-      color: #16a34a;
-      border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
-      margin-bottom: 14px;
+      gap: 8px;
+      transition: transform 0.15s, opacity 0.15s, box-shadow 0.15s;
+      text-decoration: none;
     }
-    .success-card h2 {
-      font-size: 22px;
-      color: var(--primary);
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-primary {
+      flex: 1;
+      background: var(--btn-grad);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(16, 37, 82, 0.22);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-whatsapp {
+      background: #22c55e;
+      color: #ffffff;
+      width: 100%;
+      box-shadow: 0 8px 18px rgba(34, 197, 94, 0.25);
+    }
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 9px;
+    }
+
+    /* Live Real Engagement Box */
+    .engagement-box {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+      border: 1.5px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .engagement-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .engagement-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .engagement-formula {
+      font-size: 11px;
+      color: #64748b;
+    }
+    .engagement-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .engagement-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .engagement-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .privacy-bar {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* Success Screen */
+    .success-box {
+      text-align: center;
+      padding: 18px 8px;
+    }
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #16a34a;
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .success-box h2 {
+      font-size: 24px;
+      font-weight: 800;
       margin-bottom: 8px;
     }
-    .success-card p {
+    .success-box p {
+      color: #475569;
       font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 20px;
+      max-width: 440px;
+      margin: 0 auto 22px;
     }
-    .wa-btn {
-      display: inline-block;
-      background: #16a34a;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 12px 22px;
-      border-radius: 10px;
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    /* Shimmer Loader */
+    .shimmer-wrap {
+      padding: 24px 0;
+    }
+    .shimmer {
+      height: 18px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
       margin-bottom: 12px;
     }
-    .reset-link {
-      display: block;
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Admin Mode Styles */
+    .admin-card {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25);
+    }
+    .admin-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #fbbf24;
+    }
+    .admin-sub {
       font-size: 13px;
-      color: var(--primary);
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .admin-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .admin-field.full { grid-column: 1 / -1; }
+    .admin-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .admin-field input,
+    .admin-field select {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .admin-field input:focus,
+    .admin-field select:focus {
+      outline: none;
+      border-color: #fbbf24;
+    }
+    .theme-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .theme-pill {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1.5px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .theme-pill.active {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.16);
+      color: #fde68a;
+    }
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      text-decoration: underline;
-      margin-top: 8px;
-      background: none;
-      border: none;
-      margin-left: auto;
-      margin-right: auto;
+    }
+    .toggle-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: #fbbf24;
+      cursor: pointer;
+    }
+    .generated-box {
+      margin-top: 16px;
+      background: #1e293b;
+      border: 1px solid #fbbf24;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .generated-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #fde68a;
+      word-break: break-all;
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 8px 0 12px;
+    }
+    .saved-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .saved-item {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .saved-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .saved-item-slug {
+      font-size: 12px;
+      color: #fbbf24;
+      font-family: ui-monospace, monospace;
+    }
+    .saved-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* PIN Modal */
+    .pin-card {
+      max-width: 420px;
+      margin: 30px auto;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+    }
+    .pin-card input {
+      width: 100%;
+      text-align: center;
+      font-size: 20px;
+      letter-spacing: 6px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid #334155;
+      background: #1e293b;
+      color: #ffffff;
+      margin: 14px 0;
     }
 
     .footer {
       text-align: center;
-      font-size: 12px;
+      padding: 2px 16px 20px;
+      font-size: 11px;
       color: var(--muted);
-      margin-top: 16px;
+      font-weight: 500;
     }
+    .footer strong { color: #334155; }
 
-    .loading-text {
-      text-align: center;
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
       font-size: 13px;
-      color: var(--muted);
-      padding: 8px 0 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s ease;
+      z-index: 99;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .details-grid, .form-grid, .admin-grid, .toggle-grid {
+        grid-template-columns: 1fr;
+      }
+      .theme-pills {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-actions {
+        flex-direction: column;
+      }
+      .card { padding: 18px 16px; }
     }
   </style>
 </head>
-<body>
+<body data-theme="royal">
 
-  <div class="container">
-    <div class="header-card">
-      <img id="topLogo" class="logo" src="https://apply.thekrnexus.com/logo%20thekrnexus.jpeg" alt="The KR Nexus" />
-      <div>
-        <span id="cBrand" class="brand-badge">📢 CURRENT CAMPAIGN: LOADING...</span>
+  <!-- Verified Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" style="text-decoration:none; color:inherit;" title="Visit TheKRNexus Website">
+        <div class="brand-logo"><img src="data:image/jpeg;base64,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" alt="The KR Nexus Logo" /></div>
+        <div>
+          <div class="brand-title">
+            TheKRNexus
+            <span class="verified-badge" title="Verified Agency">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="#1d9bf0">
+                <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
+              </svg>
+            </span>
+          </div>
+          <div class="brand-sub">Campaign Application Form</div>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="heroSection">
+    <div class="hero-inner">
+      <h1 id="heroTitle">TheKRNexus Campaign</h1>
+      <p class="hero-sub" id="heroSubtitle">Official Influencer &amp; Creator Application Form</p>
+      <div class="campaign-pill">
+        <div class="campaign-pill-title" id="pillCampaignName">📢 CURRENT CAMPAIGN: FASHION &amp; LIFESTYLE BRAND</div>
+        <div class="campaign-pill-sub">Campaign details update per project</div>
       </div>
-      <h1>Creator Application Form</h1>
-      <p>Powered by The KR Nexus</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Admin PIN Gate -->
+    <div id="adminPinGate" class="pin-card hidden">
+      <div style="font-size:32px; margin-bottom:8px;">🔐</div>
+      <h2 style="font-size:20px; font-weight:800;">Admin Form Builder</h2>
+      <p style="font-size:13px; color:#94a3b8; margin-top:4px;">Enter your Agency PIN to create &amp; manage short campaign links.</p>
+      <input type="password" id="pinInput" inputmode="numeric" placeholder="••••••••" autocomplete="off" />
+      <button type="button" class="btn btn-primary" style="width:100%;" id="pinUnlockBtn">Unlock Admin Builder</button>
+      <div id="pinError" style="color:#f87171; font-size:13px; margin-top:10px; display:none;">Incorrect PIN. Please try again.</div>
     </div>
 
-    <div id="loadingBanner" class="loading-text">Loading campaign details...</div>
+    <!-- Admin Builder Panel -->
+    <section id="adminPanel" class="admin-card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+        <h2>⚡ Admin Short-Link Form Builder</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="logoutAdminBtn" style="background:#1e293b; color:#cbd5e1; border-color:#334155;">Lock Admin</button>
+      </div>
+      <p class="admin-sub">Your Master Google Sheet is permanently connected. Customize the campaign below to generate a short link like <strong>?id=nivea-story</strong>.</p>
 
-    <!-- Campaign Brief -->
-    <div id="briefCard" class="brief-card">
-      <div class="section-title">📋 Campaign Brief</div>
-      <div class="brief-row">
-        <span class="brief-label">Criteria / Niche</span>
-        <span class="brief-val" id="mCriteria">Fashion, Lifestyle & Beauty</span>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label>Short Link Slug (ID) *</label>
+          <input type="text" id="admSlug" placeholder="e.g. nivea-story" />
+        </div>
+        <div class="admin-field">
+          <label>Campaign / Brand Name *</label>
+          <input type="text" id="admName" value="FASHION & LIFESTYLE BRAND" />
+        </div>
+        <div class="admin-field">
+          <label>Niche</label>
+          <input type="text" id="admNiche" value="Fashion, Lifestyle & Beauty" />
+        </div>
+        <div class="admin-field">
+          <label>Followers Requirement</label>
+          <input type="text" id="admFollowers" value="10K+ Creators" />
+        </div>
+        <div class="admin-field">
+          <label>Location</label>
+          <input type="text" id="admLocation" value="Pan India 🇮🇳" />
+        </div>
+        <div class="admin-field">
+          <label>Deliverable</label>
+          <input type="text" id="admDeliverable" value="1 Instagram Story Only (Video clip provided by brand)" />
+        </div>
+        <div class="admin-field full">
+          <label>Important Note Banner</label>
+          <input type="text" id="admNote" value="📌 Note: Only 1 Instagram Story is required. No Reel needed." />
+        </div>
+        <div class="admin-field full">
+          <label>Agency WhatsApp (With Country Code)</label>
+          <input type="text" id="admWhatsapp" placeholder="e.g. 919876543210" value="" />
+        </div>
+        <div class="admin-field full">
+          <label>Color Theme</label>
+          <div class="theme-pills" id="themePills">
+            <button type="button" class="theme-pill active" data-t="royal">Royal Gold</button>
+            <button type="button" class="theme-pill" data-t="sunset">Sunset Coral</button>
+            <button type="button" class="theme-pill" data-t="emerald">Emerald</button>
+            <button type="button" class="theme-pill" data-t="purple">Royal Purple</button>
+          </div>
+        </div>
       </div>
-      <div class="brief-row">
-        <span class="brief-label">Followers Req.</span>
-        <span class="brief-val" id="mFollowers">10000+ Creators</span>
+
+      <label style="display:block; font-size:12px; font-weight:700; color:#cbd5e1; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">Toggle Form Fields</label>
+      <div class="toggle-grid" id="fieldToggles"></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="saveShortLinkBtn" style="flex:1;">Save &amp; Generate Short Link ✨</button>
+        <button type="button" class="btn btn-secondary" id="previewLiveBtn" style="background:#1e293b; color:#fff; border-color:#475569;">Update Preview Below</button>
       </div>
-      <div class="brief-row">
-        <span class="brief-label">Location</span>
-        <span class="brief-val" id="mLocation">Pan India</span>
+
+      <div id="generatedBox" class="generated-box hidden">
+        <div style="font-size:13px; font-weight:700; color:#4ade80;">✅ Short Campaign Link Ready!</div>
+        <div class="generated-url" id="generatedUrlText"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="copyShortBtn">Copy Short Link</button>
+          <a href="#" target="_blank" class="btn btn-whatsapp btn-sm" id="shareWaBtn" style="width:auto;">Share on WhatsApp</a>
+          <a href="#" target="_blank" class="btn btn-secondary btn-sm" id="openShortBtn" style="background:#0f172a; color:#fff; border-color:#475569;">Open Form</a>
+        </div>
       </div>
-      <div class="brief-row">
-        <span class="brief-label">Deliverables</span>
-        <span class="brief-val" id="mDeliverables">1 Instagram Story Only (Video clip provided by brand)</span>
+
+      <!-- Saved Campaigns History -->
+      <div style="margin-top:24px; border-top:1px solid #334155; padding-top:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div style="font-size:14px; font-weight:800; color:#fbbf24;">📂 Saved Short Links</div>
+          <button type="button" class="btn btn-secondary btn-sm" id="refreshSavedBtn" style="background:#1e293b; color:#cbd5e1; border-color:#334155;">Refresh</button>
+        </div>
+        <div id="savedCampaignsList" class="saved-list">
+          <div style="font-size:13px; color:#94a3b8;">Loading saved campaigns...</div>
+        </div>
       </div>
-      <div class="brief-row" id="rowPayout" style="display:none;">
-        <span class="brief-label">Payout / Budget</span>
-        <span class="brief-val" id="mPayout"></span>
+    </section>
+
+    <!-- Loading Shimmer (when loading ?id=...) -->
+    <div id="loadingCard" class="card hidden">
+      <div class="shimmer-wrap">
+        <div class="shimmer" style="width:45%;"></div>
+        <div class="shimmer" style="width:85%;"></div>
+        <div class="shimmer" style="width:70%;"></div>
+        <div class="shimmer" style="width:100%; height:44px; margin-top:18px;"></div>
       </div>
-      <div class="note-box" id="mNote">Note: Only 1 Instagram Story is required. No Reel needed.</div>
     </div>
 
-    <!-- Form Card -->
-    <div id="formCard" class="form-card">
-      <div class="progress-wrap">
-        <div class="progress-text">
-          <span>Application Progress</span>
-          <span id="progressPct">0%</span>
+    <!-- Campaign Details Card -->
+    <section class="card" id="detailsCard">
+      <div class="section-kicker">✨ CAMPAIGN DETAILS</div>
+      <div class="details-grid">
+        <div class="detail-item">
+          <div class="detail-icon">🎯</div>
+          <div>
+            <div class="detail-label">Niche</div>
+            <div class="detail-value" id="dispNiche">Fashion, Lifestyle &amp; Beauty</div>
+          </div>
         </div>
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="detail-item">
+          <div class="detail-icon">👥</div>
+          <div>
+            <div class="detail-label">Followers</div>
+            <div class="detail-value" id="dispFollowers">10K+ Creators</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-icon">📍</div>
+          <div>
+            <div class="detail-label">Location</div>
+            <div class="detail-value" id="dispLocation">Pan India 🇮🇳</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-icon">🛍️</div>
+          <div>
+            <div class="detail-label">Deliverable</div>
+            <div class="detail-value" id="dispDeliverable">1 Instagram Story Only (Video clip provided by brand)</div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-note" id="dispNote">📌 Note: Only 1 Instagram Story is required. No Reel needed.</div>
+    </section>
+
+    <!-- Application Form Card -->
+    <section class="card" id="formCard">
+      <div class="form-head">
+        <h2>Apply to Join Campaign</h2>
+        <div class="progress-meta">
+          <span>Step 1 of 1 • Details</span>
+          <span id="progressText">0% Complete</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
       </div>
 
-      <form id="applicationForm">
-        <div class="section-title">👤 Creator Details</div>
+      <form id="creatorForm" novalidate>
+        <div class="form-grid" id="dynamicFields"></div>
 
-        <div class="form-group" id="g_name">
-          <label for="name">Full Name *</label>
-          <input type="text" id="name" placeholder="Enter your full name" required />
+        <div id="engagementBox" class="engagement-box hidden">
+          <div class="engagement-left">
+            <div class="engagement-title">📊 Real Campaign Engagement</div>
+            <div class="engagement-formula">(Likes + Shares) ÷ Views × 100</div>
+          </div>
+          <div class="engagement-right">
+            <span class="engagement-value" id="engagementValue">0%</span>
+            <span class="engagement-badge" id="engagementBadge">Calculated</span>
+          </div>
         </div>
 
-        <div class="form-group" id="g_instagram">
-          <label for="instagram">Instagram Profile Link *</label>
-          <input type="text" id="instagram" placeholder="https://instagram.com/username" required />
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Submit Application →</button>
+          <button type="button" class="btn btn-secondary" id="clearBtn">Clear form</button>
         </div>
 
-        <div class="form-group" id="g_handle" style="display:none;">
-          <label for="handle">Instagram Handle (@username)</label>
-          <input type="text" id="handle" placeholder="@yourusername" />
+        <div class="privacy-bar">
+          🔒 Your creator data is encrypted and managed securely by TheKRNexus Agency.
         </div>
-
-        <div class="form-group" id="g_followers">
-          <label for="followers">Followers Count *</label>
-          <input type="text" id="followers" placeholder="e.g. 25K or 25000" required />
-        </div>
-
-        <div class="form-group" id="g_gender">
-          <label for="gender">Gender *</label>
-          <select id="gender" required>
-            <option value="">Select gender</option>
-            <option value="Female">Female</option>
-            <option value="Male">Male</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
-        <div class="form-group" id="g_state">
-          <label for="state">State *</label>
-          <input type="text" id="state" placeholder="Enter your state" required />
-        </div>
-
-        <div class="form-group" id="g_city">
-          <label for="city">City *</label>
-          <input type="text" id="city" placeholder="Enter your city" required />
-        </div>
-
-        <div class="form-group" id="g_address">
-          <label for="address">Full Address *</label>
-          <textarea id="address" rows="2" placeholder="Enter your full address" required></textarea>
-        </div>
-
-        <div class="form-group" id="g_contact">
-          <label for="contact">Calling / Contact Number *</label>
-          <input type="tel" id="contact" placeholder="10-digit mobile number" required />
-        </div>
-
-        <div class="form-group" id="g_whatsapp">
-          <label for="whatsapp">WhatsApp Number *</label>
-          <input type="tel" id="whatsapp" placeholder="10-digit WhatsApp number" required />
-        </div>
-
-        <div class="form-group" id="g_email" style="display:none;">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" placeholder="you@example.com" />
-        </div>
-
-        <div class="form-group" id="g_manager">
-          <label for="manager">Manager / Agency Name *</label>
-          <input type="text" id="manager" placeholder="Self or Manager Name" required />
-        </div>
-
-        <div class="form-group" id="g_commercials" style="display:none;">
-          <label for="commercials">Commercials / Charges (INR)</label>
-          <input type="text" id="commercials" placeholder="e.g. ₹1500" />
-        </div>
-
-        <div class="form-group" id="g_views">
-          <label for="views">Recent Reel / Story Views *</label>
-          <input type="text" id="views" placeholder="e.g. 15K" required />
-        </div>
-
-        <div class="form-group" id="g_likes">
-          <label for="likes">Average Likes *</label>
-          <input type="text" id="likes" placeholder="e.g. 1.2K" required />
-        </div>
-
-        <div class="form-group" id="g_shares">
-          <label for="shares">Average Shares *</label>
-          <input type="text" id="shares" placeholder="e.g. 200" required />
-        </div>
-
-        <div class="form-group" id="g_avgviews" style="display:none;">
-          <label for="avgviews">Average Views (Last 5 Reels)</label>
-          <input type="text" id="avgviews" placeholder="e.g. 20K" />
-        </div>
-
-        <button type="submit" id="submitBtn" class="submit-btn">Submit Application</button>
       </form>
-    </div>
+    </section>
 
     <!-- Success Screen -->
-    <div id="successCard" class="success-card">
-      <div class="success-icon">✓</div>
-      <h2>Application Submitted Successfully!</h2>
-      <p id="successMsg">Thank you for applying. Our team will review your profile and reach out on WhatsApp shortly.</p>
-      <a id="waLink" href="https://wa.me/917209400146" target="_blank" class="wa-btn">💬 Message Team on WhatsApp</a>
-      <button type="button" id="submitAnotherBtn" class="reset-link">Submit another application</button>
-    </div>
+    <section class="card hidden" id="successCard">
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h2>Application Received! 🎉</h2>
+        <p id="successMsg">
+          Thank you for applying to <strong id="successBrand">FASHION &amp; LIFESTYLE BRAND</strong>. Our team will review your profile and reach out on WhatsApp if shortlisted.
+        </p>
+        <div class="success-actions">
+          <a href="#" target="_blank" class="btn btn-whatsapp" id="waTeamBtn">💬 Message Team on WhatsApp</a>
+          <button type="button" class="btn btn-secondary" id="submitAnotherBtn">Submit Another Response</button>
+        </div>
+      </div>
+    </section>
 
-    <div class="footer">© The KR Nexus · Creator Onboarding Portal</div>
-  </div>
+  </main>
+
+  <!-- Creator-Safe Clean Footer (No Admin Link) -->
+  <footer class="footer">
+    <div class="footer-dock">
+      <span class="footer-dock-label">Follow:</span>
+      <a href="https://www.instagram.com/thekrnexus.co?bqrl=dGFxcHVjcjJnMW42" target="_blank" rel="noopener noreferrer" class="dock-icon dock-ig" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+      <a href="https://wa.me/917209400146" target="_blank" rel="noopener noreferrer" class="dock-icon dock-wa" aria-label="WhatsApp" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2z"/>
+        </svg>
+      </a>
+      <a href="index.html" class="dock-icon dock-web" aria-label="Website" title="Visit Website">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+      </a>
+    </div>
+    <div>Powered by <strong>TheKRNexus</strong> • An Influencer Marketing Agency</div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzLrldC1OMlwNU8qjqJaNKSjXGujIP30FM1BaArisYAKdDdZi_t1KlVlAnl2NYvyXEjyQ/exec";
+    // ================= AGENCY CONFIGURATION =================
+    const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbz88cAqjpCfLMM9zdMi4ME77kBCoB9faxVoI37vzsKbpl2pTC4c38rcYAj2d_qhoveC/exec";
 
-    // Extract Campaign ID from clean URL (/apply/slug) or ?id=slug
-    const pathParts = window.location.pathname.split("/").filter(Boolean);
-    const urlParams = new URLSearchParams(window.location.search);
-    let campaignId = "general";
-    if (pathParts[0] === "apply" && pathParts[1]) {
-      campaignId = decodeURIComponent(pathParts[1]).trim().toLowerCase();
-    } else if (urlParams.get("id")) {
-      campaignId = urlParams.get("id").trim().toLowerCase();
+    const INDIAN_STATES = [
+      "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
+      "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka",
+      "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram",
+      "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu",
+      "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
+      "Andaman and Nicobar Islands", "Chandigarh",
+      "Dadra and Nagar Haveli and Daman and Diu", "Delhi",
+      "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"
+    ];
+
+    const FIELD_CATALOG = [
+      { id: "name", label: "Name", icon: "👤", type: "text", placeholder: "Your full name", defaultOn: true, required: true },
+      { id: "profile_link", label: "Profile Link", icon: "🔗", type: "url", placeholder: "Instagram / YouTube profile URL", defaultOn: true, required: true },
+      { id: "followers", label: "Followers Count", icon: "👥", type: "text", placeholder: "e.g. 15K, 50K+", defaultOn: true, required: true },
+      { id: "gender", label: "Gender", icon: "⚧", type: "select", options: ["Male", "Female", "Other"], placeholder: "Select Gender (Male / Female / Other)", defaultOn: true, required: true },
+      { id: "state", label: "State", icon: "🏛️", type: "select", options: INDIAN_STATES, placeholder: "e.g. Maharashtra, Delhi", defaultOn: true, required: true },
+      { id: "city", label: "City", icon: "📍", type: "text", placeholder: "e.g. Mumbai, New Delhi", defaultOn: true, required: true },
+      { id: "address", label: "Full Address", icon: "🏠", type: "textarea", placeholder: "House/Flat No., Area, Pincode for PR Kit delivery", full: true, defaultOn: true, required: true },
+      { id: "contact", label: "Contact Number", icon: "📞", type: "tel", placeholder: "10-digit mobile number", defaultOn: true, required: true },
+      { id: "whatsapp", label: "WhatsApp Number", icon: "💬", type: "tel", placeholder: "WhatsApp number for campaign updates", sameAsContact: true, defaultOn: true, required: true },
+      { id: "manager", label: "Manager Name", icon: "💼", type: "text", placeholder: "Manager name (or write Self)", full: true, defaultOn: true, required: true },
+      { id: "email", label: "Email Address", icon: "✉️", type: "email", placeholder: "creator@example.com", defaultOn: false, required: true },
+      { id: "instagram", label: "Instagram Handle", icon: "📸", type: "text", placeholder: "@yourhandle", defaultOn: false, required: true },
+      { id: "commercials", label: "Commercials / Charges", icon: "💰", type: "text", placeholder: "e.g. ₹1,500 / Barter", defaultOn: false, required: true },
+      { id: "last_campaign_views", label: "Last Campaign Views", icon: "👁️", type: "text", placeholder: "e.g. 25000 or 25K", defaultOn: true, required: true },
+      { id: "last_campaign_likes", label: "Last Campaign Likes", icon: "❤️", type: "text", placeholder: "e.g. 1800 or 1.8K", defaultOn: true, required: true },
+      { id: "last_campaign_shares", label: "Last Campaign Shares", icon: "🔁", type: "text", placeholder: "e.g. 250 or 1.2K", defaultOn: true, required: true },
+      { id: "avg_views", label: "Average Story / Reel Views", icon: "📈", type: "text", placeholder: "e.g. 5K - 10K", defaultOn: false, required: true }
+    ];
+
+    const DEFAULT_CONFIG = {
+      name: "FASHION & LIFESTYLE BRAND",
+      niche: "Fashion, Lifestyle & Beauty",
+      followers: "10K+ Creators",
+      location: "Pan India 🇮🇳",
+      deliverable: "1 Instagram Story Only (Video clip provided by brand)",
+      note: "📌 Note: Only 1 Instagram Story is required. No Reel needed.",
+      theme: "royal",
+      whatsapp: "",
+      fields: FIELD_CATALOG.filter(f => f.defaultOn).map(f => f.id)
+    };
+
+    let currentConfig = { ...DEFAULT_CONFIG };
+    let activeCampaignId = "default";
+
+    // ================= HELPERS =================
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2800);
     }
 
-    let currentAgencyWa = "917209400146";
-    let currentBrand = "THE KR NEXUS CAMPAIGN";
+    function slugify(str) {
+      return String(str || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40);
+    }
+
+    function getBaseFormUrl() {
+      return window.location.origin + window.location.pathname;
+    }
+
+    function parseMetricNumber(val) {
+      if (!val) return NaN;
+      let s = String(val).trim().toLowerCase().replace(/,/g, "").replace(/\s+/g, "");
+      if (!s) return NaN;
+      let mult = 1;
+      if (s.endsWith("k")) { mult = 1000; s = s.slice(0, -1); }
+      else if (s.endsWith("m")) { mult = 1000000; s = s.slice(0, -1); }
+      else if (s.endsWith("b")) { mult = 1000000000; s = s.slice(0, -1); }
+      const num = parseFloat(s);
+      return isNaN(num) || num < 0 ? NaN : num * mult;
+    }
+
+    function computeRealEngagement() {
+      const viewsEl = document.getElementById("f_last_campaign_views");
+      const likesEl = document.getElementById("f_last_campaign_likes");
+      const sharesEl = document.getElementById("f_last_campaign_shares");
+      const box = document.getElementById("engagementBox");
+
+      if (!viewsEl || (!likesEl && !sharesEl)) {
+        if (box) box.classList.add("hidden");
+        return null;
+      }
+
+      const views = parseMetricNumber(viewsEl.value);
+      const likes = likesEl ? parseMetricNumber(likesEl.value) : 0;
+      const shares = sharesEl ? parseMetricNumber(sharesEl.value) : 0;
+
+      const hasLikes = likesEl && !isNaN(likes);
+      const hasShares = sharesEl && !isNaN(shares);
+
+      if (isNaN(views) || views <= 0 || (!hasLikes && !hasShares)) {
+        if (box) box.classList.add("hidden");
+        return null;
+      }
+
+      const totalEng = (hasLikes ? likes : 0) + (hasShares ? shares : 0);
+      const rate = (totalEng / views) * 100;
+      const rateStr = rate.toFixed(2) + "%";
+
+      let tier = "Low";
+      let bg = "#fee2e2";
+      let fg = "#991b1b";
+      if (rate >= 10) { tier = "Viral / Very High"; bg = "#dcfce7"; fg = "#166534"; }
+      else if (rate >= 5) { tier = "Strong"; bg = "#dcfce7"; fg = "#166534"; }
+      else if (rate >= 2) { tier = "Average"; bg = "#fef3c7"; fg = "#92400e"; }
+
+      if (box) {
+        document.getElementById("engagementValue").textContent = rateStr;
+        const badge = document.getElementById("engagementBadge");
+        badge.textContent = tier;
+        badge.style.background = bg;
+        badge.style.color = fg;
+        box.classList.remove("hidden");
+      }
+
+      return { rateStr, tier, totalEng: Math.round(totalEng) };
+    }
+
+    function getActiveSheetUrl() {
+      return (currentConfig.sheetUrl && currentConfig.sheetUrl.trim()) || DEFAULT_SHEET_URL;
+    }
+
+    // ================= RENDER CREATOR FORM =================
+    function applyConfigToUI(cfg) {
+      currentConfig = { ...DEFAULT_CONFIG, ...cfg };
+      if (!Array.isArray(currentConfig.fields) || !currentConfig.fields.length) {
+        currentConfig.fields = [...DEFAULT_CONFIG.fields];
+      }
+
+      document.body.setAttribute("data-theme", currentConfig.theme || "royal");
+      document.getElementById("pillCampaignName").textContent = "📢 CURRENT CAMPAIGN: " + (currentConfig.name || DEFAULT_CONFIG.name);
+      document.getElementById("dispNiche").textContent = currentConfig.niche || DEFAULT_CONFIG.niche;
+      document.getElementById("dispFollowers").textContent = currentConfig.followers || DEFAULT_CONFIG.followers;
+      document.getElementById("dispLocation").textContent = currentConfig.location || DEFAULT_CONFIG.location;
+      document.getElementById("dispDeliverable").textContent = currentConfig.deliverable || DEFAULT_CONFIG.deliverable;
+
+      const noteEl = document.getElementById("dispNote");
+      if (currentConfig.note && currentConfig.note.trim()) {
+        noteEl.textContent = currentConfig.note;
+        noteEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+      }
+
+      document.getElementById("successBrand").textContent = currentConfig.name || DEFAULT_CONFIG.name;
+
+      // Render dynamic fields
+      const grid = document.getElementById("dynamicFields");
+      grid.innerHTML = "";
+
+      const activeSet = new Set(currentConfig.fields);
+      FIELD_CATALOG.forEach(field => {
+        if (!activeSet.has(field.id)) return;
+
+        const wrap = document.createElement("div");
+        wrap.className = "field" + (field.full ? " full" : "");
+
+        const labelRow = document.createElement("div");
+        labelRow.className = "field-label-row";
+
+        const label = document.createElement("label");
+        label.setAttribute("for", "f_" + field.id);
+        label.innerHTML = `<span>${field.icon}</span> ${field.label} ${field.required ? '<span class="req">*</span>' : ''}`;
+        labelRow.appendChild(label);
+
+        if (field.sameAsContact && activeSet.has("contact")) {
+          const sameLbl = document.createElement("label");
+          sameLbl.className = "same-check";
+          sameLbl.innerHTML = `<input type="checkbox" id="sameAsContactChk"> Same as Contact`;
+          labelRow.appendChild(sameLbl);
+        }
+
+        wrap.appendChild(labelRow);
+
+        let inputEl;
+        if (field.type === "select") {
+          inputEl = document.createElement("select");
+          const defOpt = document.createElement("option");
+          defOpt.value = "";
+          defOpt.textContent = field.placeholder;
+          inputEl.appendChild(defOpt);
+          field.options.forEach(opt => {
+            const o = document.createElement("option");
+            o.value = opt;
+            o.textContent = opt;
+            inputEl.appendChild(o);
+          });
+        } else if (field.type === "textarea") {
+          inputEl = document.createElement("textarea");
+          inputEl.placeholder = field.placeholder;
+        } else {
+          inputEl = document.createElement("input");
+          inputEl.type = field.type;
+          inputEl.placeholder = field.placeholder;
+        }
+
+        inputEl.id = "f_" + field.id;
+        inputEl.name = field.id;
+        if (field.required) inputEl.required = true;
+
+        inputEl.addEventListener("input", updateProgress);
+        inputEl.addEventListener("change", updateProgress);
+
+        wrap.appendChild(inputEl);
+        grid.appendChild(wrap);
+      });
+
+      // Bind "Same as Contact" checkbox
+      const sameChk = document.getElementById("sameAsContactChk");
+      const contactInput = document.getElementById("f_contact");
+      const waInput = document.getElementById("f_whatsapp");
+      if (sameChk && contactInput && waInput) {
+        sameChk.addEventListener("change", () => {
+          if (sameChk.checked) {
+            waInput.value = contactInput.value;
+            waInput.readOnly = true;
+            waInput.style.background = "#f8fafc";
+          } else {
+            waInput.readOnly = false;
+            waInput.style.background = "#ffffff";
+          }
+          updateProgress();
+        });
+        contactInput.addEventListener("input", () => {
+          if (sameChk.checked) {
+            waInput.value = contactInput.value;
+            updateProgress();
+          }
+        });
+      }
+
+      updateProgress();
+    }
 
     function updateProgress() {
-      const inputs = Array.from(document.querySelectorAll("#applicationForm input, #applicationForm select, #applicationForm textarea"))
-        .filter(el => el.closest(".form-group") && el.closest(".form-group").style.display !== "none");
-      if (inputs.length === 0) return;
-      const filled = inputs.filter(el => el.value.trim() !== "").length;
+      const inputs = document.querySelectorAll("#dynamicFields input:not([type='checkbox']), #dynamicFields select, #dynamicFields textarea");
+      if (!inputs.length) return;
+      let filled = 0;
+      inputs.forEach(el => {
+        if (el.value && el.value.trim().length > 0) filled++;
+      });
       const pct = Math.round((filled / inputs.length) * 100);
       document.getElementById("progressFill").style.width = pct + "%";
-      document.getElementById("progressPct").textContent = pct + "%";
+      document.getElementById("progressText").textContent = pct + "% Complete";
+      computeRealEngagement();
     }
 
-    document.getElementById("applicationForm").addEventListener("input", updateProgress);
-    document.getElementById("applicationForm").addEventListener("change", updateProgress);
+    // ================= FORM SUBMISSION =================
+    document.getElementById("creatorForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const inputs = form.querySelectorAll("#dynamicFields input:not([type='checkbox']), #dynamicFields select, #dynamicFields textarea");
 
-    // Load live campaign config from Google Apps Script
-    async function loadCampaign() {
-      const banner = document.getElementById("loadingBanner");
-      try {
-        const res = await fetch(`${SCRIPT_URL}?action=getCampaign&id=${encodeURIComponent(campaignId)}&t=${Date.now()}`);
-        const data = await res.json();
-
-        if (data) {
-          currentBrand = data.brand || currentBrand;
-          document.getElementById("cBrand").textContent = "📢 CURRENT CAMPAIGN: " + currentBrand;
-          document.title = currentBrand + " | The KR Nexus";
-
-          if (data.logo) document.getElementById("topLogo").src = data.logo;
-          if (data.primaryColor) document.documentElement.style.setProperty("--primary", data.primaryColor);
-          if (data.accentColor) document.documentElement.style.setProperty("--accent", data.accentColor);
-          if (data.font) document.documentElement.style.setProperty("--font", `'${data.font}', system-ui, sans-serif`);
-
-          if (data.criteria) document.getElementById("mCriteria").textContent = data.criteria;
-          if (data.followersReq) document.getElementById("mFollowers").textContent = data.followersReq;
-          if (data.location) document.getElementById("mLocation").textContent = data.location;
-          if (data.deliverables) document.getElementById("mDeliverables").textContent = data.deliverables;
-          if (data.payout && data.payout.trim() !== "") {
-            document.getElementById("rowPayout").style.display = "flex";
-            document.getElementById("mPayout").textContent = data.payout;
-          } else {
-            document.getElementById("rowPayout").style.display = "none";
-          }
-          if (data.note) document.getElementById("mNote").textContent = data.note;
-          if (data.agencyWa) currentAgencyWa = String(data.agencyWa).replace(/\D/g, "");
-
-          if (data.fields && typeof data.fields === "object") {
-            Object.keys(data.fields).forEach(k => {
-              const group = document.getElementById("g_" + k);
-              const inp = document.getElementById(k);
-              if (group) {
-                const show = !!data.fields[k];
-                group.style.display = show ? "block" : "none";
-                if (inp) inp.required = show;
-              }
-            });
-          }
+      for (const el of inputs) {
+        if (el.required && (!el.value || !el.value.trim())) {
+          el.focus();
+          showToast("Please fill in all required fields.");
+          return;
         }
-      } catch (err) {
-        console.error("Campaign load failed:", err);
-        document.getElementById("cBrand").textContent = "📢 CURRENT CAMPAIGN: FASHION & LIFESTYLE BRAND";
-      } finally {
-        banner.style.display = "none";
-        updateProgress();
       }
-    }
 
-    // Form Submit Handler
-    document.getElementById("applicationForm").addEventListener("submit", async function (e) {
-      e.preventDefault(); // Prevents page reload / auto-clear
-
-      const btn = document.getElementById("submitBtn");
-      btn.disabled = true;
-      btn.textContent = "Submitting Application...";
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting Application...";
 
       const payload = {
-        campaignId: campaignId,
-        name: document.getElementById("name").value.trim(),
-        instagram: document.getElementById("instagram").value.trim(),
-        followers: document.getElementById("followers").value.trim(),
-        gender: document.getElementById("gender").value.trim(),
-        state: document.getElementById("state").value.trim(),
-        city: document.getElementById("city").value.trim(),
-        address: document.getElementById("address").value.trim(),
-        contact: document.getElementById("contact").value.trim(),
-        whatsapp: document.getElementById("whatsapp").value.trim(),
-        manager: document.getElementById("manager").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        handle: document.getElementById("handle").value.trim(),
-        commercials: document.getElementById("commercials").value.trim(),
-        views: document.getElementById("views").value.trim(),
-        likes: document.getElementById("likes").value.trim(),
-        shares: document.getElementById("shares").value.trim(),
-        avgviews: document.getElementById("avgviews").value.trim()
+        campaign_id: activeCampaignId,
+        campaign_name: currentConfig.name || DEFAULT_CONFIG.name
+      };
+
+      inputs.forEach(el => {
+        payload[el.name] = el.value.trim();
+      });
+
+      const engResult = computeRealEngagement();
+      if (engResult) {
+        payload.real_engagement_rate = engResult.rateStr;
+        payload.engagement_tier = engResult.tier;
+      }
+
+      const sheetUrl = getActiveSheetUrl();
+      try {
+        if (sheetUrl) {
+          await fetch(sheetUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (err) {
+        // Fallback no-cors post if network/CORS blocks response reading
+        try {
+          if (sheetUrl) {
+            await fetch(sheetUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            });
+          }
+        } catch (e2) {}
+      }
+
+      // Configure WhatsApp CTA button
+      const waBtn = document.getElementById("waTeamBtn");
+      const waNum = (currentConfig.whatsapp || "").replace(/\D/g, "");
+      const waText = encodeURIComponent(`Hi TheKRNexus Team! I just submitted my application for "${currentConfig.name}". Name: ${payload.name || ""}`);
+      if (waNum) {
+        waBtn.href = `https://wa.me/${waNum}?text=${waText}`;
+        waBtn.classList.remove("hidden");
+      } else {
+        waBtn.href = `https://wa.me/?text=${waText}`;
+        waBtn.classList.remove("hidden");
+      }
+
+      document.getElementById("formCard").classList.add("hidden");
+      document.getElementById("successCard").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Application →";
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      document.getElementById("creatorForm").reset();
+      const waInput = document.getElementById("f_whatsapp");
+      if (waInput) {
+        waInput.readOnly = false;
+        waInput.style.background = "#ffffff";
+      }
+      updateProgress();
+      showToast("Form cleared");
+    });
+
+    document.getElementById("submitAnotherBtn").addEventListener("click", () => {
+      document.getElementById("creatorForm").reset();
+      const waInput = document.getElementById("f_whatsapp");
+      if (waInput) {
+        waInput.readOnly = false;
+        waInput.style.background = "#ffffff";
+      }
+      updateProgress();
+      document.getElementById("successCard").classList.add("hidden");
+      document.getElementById("formCard").classList.remove("hidden");
+    });
+
+    // ================= ADMIN BUILDER LOGIC =================
+    let selectedAdminTheme = "royal";
+
+    function initAdminBuilder() {
+      const toggleContainer = document.getElementById("fieldToggles");
+      toggleContainer.innerHTML = "";
+      FIELD_CATALOG.forEach(f => {
+        const lbl = document.createElement("label");
+        lbl.className = "toggle-item";
+        lbl.innerHTML = `<span>${f.icon} ${f.label}</span><input type="checkbox" value="${f.id}" ${f.defaultOn ? "checked" : ""}>`;
+        toggleContainer.appendChild(lbl);
+      });
+
+      document.querySelectorAll("#themePills .theme-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#themePills .theme-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedAdminTheme = btn.dataset.t;
+          applyConfigToUI(readAdminConfig());
+        });
+      });
+
+      document.getElementById("previewLiveBtn").addEventListener("click", () => {
+        applyConfigToUI(readAdminConfig());
+        showToast("Live preview updated below!");
+      });
+
+      document.getElementById("saveShortLinkBtn").addEventListener("click", saveShortCampaign);
+      document.getElementById("refreshSavedBtn").addEventListener("click", loadSavedCampaigns);
+
+      document.getElementById("logoutAdminBtn").addEventListener("click", () => {
+        sessionStorage.removeItem("krnexus_admin_pin");
+        location.reload();
+      });
+
+      loadSavedCampaigns();
+    }
+
+    function readAdminConfig() {
+      const checkedFields = Array.from(document.querySelectorAll("#fieldToggles input:checked")).map(i => i.value);
+      return {
+        name: document.getElementById("admName").value.trim() || DEFAULT_CONFIG.name,
+        niche: document.getElementById("admNiche").value.trim() || DEFAULT_CONFIG.niche,
+        followers: document.getElementById("admFollowers").value.trim() || DEFAULT_CONFIG.followers,
+        location: document.getElementById("admLocation").value.trim() || DEFAULT_CONFIG.location,
+        deliverable: document.getElementById("admDeliverable").value.trim() || DEFAULT_CONFIG.deliverable,
+        note: document.getElementById("admNote").value.trim(),
+        whatsapp: document.getElementById("admWhatsapp").value.trim(),
+        theme: selectedAdminTheme,
+        fields: checkedFields.length ? checkedFields : [...DEFAULT_CONFIG.fields]
+      };
+    }
+
+    function populateAdminForm(slug, cfg) {
+      document.getElementById("admSlug").value = slug || "";
+      document.getElementById("admName").value = cfg.name || "";
+      document.getElementById("admNiche").value = cfg.niche || "";
+      document.getElementById("admFollowers").value = cfg.followers || "";
+      document.getElementById("admLocation").value = cfg.location || "";
+      document.getElementById("admDeliverable").value = cfg.deliverable || "";
+      document.getElementById("admNote").value = cfg.note || "";
+      document.getElementById("admWhatsapp").value = cfg.whatsapp || "";
+
+      selectedAdminTheme = cfg.theme || "royal";
+      document.querySelectorAll("#themePills .theme-pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.t === selectedAdminTheme);
+      });
+
+      const fieldSet = new Set(cfg.fields || DEFAULT_CONFIG.fields);
+      document.querySelectorAll("#fieldToggles input").forEach(inp => {
+        inp.checked = fieldSet.has(inp.value);
+      });
+
+      applyConfigToUI(cfg);
+    }
+
+    async function saveShortCampaign() {
+      const cfg = readAdminConfig();
+      let slug = slugify(document.getElementById("admSlug").value || cfg.name);
+      if (!slug) slug = "campaign-" + Date.now().toString().slice(-4);
+      document.getElementById("admSlug").value = slug;
+
+      const btn = document.getElementById("saveShortLinkBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving to Google Sheet...";
+
+      const payload = {
+        action: "save_campaign",
+        pin: sessionStorage.getItem("krnexus_admin_pin") || "",
+        id: slug,
+        config: cfg
       };
 
       try {
-        await fetch(SCRIPT_URL, {
+        const res = await fetch(DEFAULT_SHEET_URL, {
           method: "POST",
-          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-
-        const msg = encodeURIComponent(`Hi! I just submitted my application for *${currentBrand}*.\nName: ${payload.name}\nInstagram: ${payload.instagram}`);
-        document.getElementById("waLink").href = `https://wa.me/${currentAgencyWa}?text=${msg}`;
-
-        document.getElementById("formCard").style.display = "none";
-        document.getElementById("briefCard").style.display = "none";
-        document.getElementById("successCard").style.display = "block";
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        const json = await res.json();
+        if (json.status === "unauthorized") {
+          showToast("Session expired or invalid PIN. Please unlock again.");
+          sessionStorage.removeItem("krnexus_admin_pin");
+          btn.disabled = false;
+          btn.textContent = "Save & Generate Short Link ✨";
+          return;
+        }
       } catch (err) {
-        alert("Submission failed. Please check your internet connection and try again.");
-        console.error(err);
-      } finally {
+        showToast("Could not verify save with server. Check Apps Script deployment.");
         btn.disabled = false;
-        btn.textContent = "Submit Application";
+        btn.textContent = "Save & Generate Short Link ✨";
+        return;
       }
-    });
 
-    document.getElementById("submitAnotherBtn").addEventListener("click", function () {
-      document.getElementById("applicationForm").reset();
-      document.getElementById("successCard").style.display = "none";
-      document.getElementById("briefCard").style.display = "block";
-      document.getElementById("formCard").style.display = "block";
-      updateProgress();
-    });
+      const shortUrl = `${getBaseFormUrl()}?id=${encodeURIComponent(slug)}`;
+      document.getElementById("generatedUrlText").textContent = shortUrl;
+      document.getElementById("generatedBox").classList.remove("hidden");
+      document.getElementById("openShortBtn").href = shortUrl;
 
-    loadCampaign();
+      const waShareText = encodeURIComponent(`📢 *${cfg.name} — Creator Campaign*\nApply here: ${shortUrl}`);
+      document.getElementById("shareWaBtn").href = `https://wa.me/?text=${waShareText}`;
+
+      document.getElementById("copyShortBtn").onclick = () => {
+        navigator.clipboard.writeText(shortUrl);
+        showToast("Short link copied!");
+      };
+
+      applyConfigToUI(cfg);
+      showToast("Campaign saved! Short link is live.");
+      btn.disabled = false;
+      btn.textContent = "Save & Generate Short Link ✨";
+
+      setTimeout(loadSavedCampaigns, 1000);
+    }
+
+    async function loadSavedCampaigns() {
+      const listEl = document.getElementById("savedCampaignsList");
+      listEl.innerHTML = `<div style="font-size:13px; color:#94a3b8;">Loading saved campaigns...</div>`;
+
+      try {
+        const res = await fetch(`${DEFAULT_SHEET_URL}?action=list`);
+        const json = await res.json();
+        if (!json.campaigns || !json.campaigns.length) {
+          listEl.innerHTML = `<div style="font-size:13px; color:#94a3b8;">No saved campaigns yet. Create your first short link above!</div>`;
+          return;
+        }
+
+        listEl.innerHTML = "";
+        json.campaigns.forEach(item => {
+          const shortUrl = `${getBaseFormUrl()}?id=${encodeURIComponent(item.id)}`;
+          const row = document.createElement("div");
+          row.className = "saved-item";
+          row.innerHTML = `
+            <div>
+              <div class="saved-item-title">${item.config?.name || item.id}</div>
+              <div class="saved-item-slug">?id=${item.id}</div>
+            </div>
+            <div class="saved-item-actions">
+              <button type="button" class="btn btn-primary btn-sm copy-btn">Copy</button>
+              <a href="https://wa.me/?text=${encodeURIComponent('Apply for ' + (item.config?.name || item.id) + ': ' + shortUrl)}" target="_blank" class="btn btn-whatsapp btn-sm" style="width:auto;">WhatsApp</a>
+              <button type="button" class="btn btn-secondary btn-sm load-btn" style="background:#0f172a; color:#fff; border-color:#475569;">Edit</button>
+            </div>
+          `;
+          row.querySelector(".copy-btn").addEventListener("click", () => {
+            navigator.clipboard.writeText(shortUrl);
+            showToast("Copied: " + shortUrl);
+          });
+          row.querySelector(".load-btn").addEventListener("click", () => {
+            populateAdminForm(item.id, item.config || {});
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast("Loaded campaign for editing");
+          });
+          listEl.appendChild(row);
+        });
+      } catch (err) {
+        listEl.innerHTML = `<div style="font-size:13px; color:#fca5a5;">Could not load saved list yet. Make sure your updated Apps Script (with doGet) is deployed as a New Version.</div>`;
+      }
+    }
+
+    // ================= BOOTSTRAP =================
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const isAdmin = params.get("mode") === "admin";
+      const campaignId = params.get("id");
+      const legacyConfig = params.get("c");
+
+      if (isAdmin) {
+        window.location.replace("login.html");
+        return;
+      }
+
+      // Load campaign by short ID (?id=...)
+      if (campaignId) {
+        activeCampaignId = campaignId;
+        document.getElementById("detailsCard").classList.add("hidden");
+        document.getElementById("formCard").classList.add("hidden");
+        document.getElementById("loadingCard").classList.remove("hidden");
+
+        try {
+          const res = await fetch(`${DEFAULT_SHEET_URL}?id=${encodeURIComponent(campaignId)}`);
+          const json = await res.json();
+          if (json.status === "success" && json.config) {
+            applyConfigToUI(json.config);
+          } else {
+            applyConfigToUI(DEFAULT_CONFIG);
+          }
+        } catch (err) {
+          applyConfigToUI(DEFAULT_CONFIG);
+        }
+
+        document.getElementById("loadingCard").classList.add("hidden");
+        document.getElementById("detailsCard").classList.remove("hidden");
+        document.getElementById("formCard").classList.remove("hidden");
+      } else if (legacyConfig) {
+        try {
+          const parsed = JSON.parse(decodeURIComponent(escape(atob(legacyConfig))));
+          applyConfigToUI(parsed);
+        } catch (e) {
+          applyConfigToUI(DEFAULT_CONFIG);
+        }
+      } else {
+        applyConfigToUI(DEFAULT_CONFIG);
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
