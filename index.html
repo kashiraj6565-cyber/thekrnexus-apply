@@ -1,660 +1,566 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>TheKRNexus Campaign - Application Form</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --primary:#0a1f44;
-  --accent:#d97706;
-  --accent-light:#f59e0b;
-  --font:'Inter',system-ui,-apple-system,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font)}
-body{
-  min-height:100vh;
-  background:linear-gradient(160deg,#f5f8fc 0%,#fff9f0 45%,#f4f7fb 100%);
-  color:#0f172a;
-  padding-bottom:36px;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Application | The KR Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0a1f44;
+      --accent: #f59e0b;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --font: 'Inter', system-ui, sans-serif;
+    }
 
-/* Sticky Top Header */
-.topbar{
-  background:rgba(255,255,255,0.92);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid #eef2f7;
-  padding:12px 18px;
-  position:sticky;
-  top:0;
-  z-index:20;
-}
-.topbar-inner{
-  max-width:540px;
-  margin:0 auto;
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.top-logo{
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  object-fit:cover;
-  border:2px solid var(--primary);
-  background:#fff;
-  padding:1px;
-}
-.top-title{
-  display:flex;
-  align-items:center;
-  gap:5px;
-  font-size:16px;
-  font-weight:800;
-  color:#0f172a;
-}
-.verified{
-  width:17px;
-  height:17px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-}
-.top-sub{
-  font-size:12px;
-  color:#64748b;
-  font-weight:500;
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 50px;
+    }
 
-.wrap{
-  max-width:540px;
-  margin:0 auto;
-  padding:22px 16px 0;
-}
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
 
-/* Hero Section */
-.hero{
-  text-align:center;
-  margin-bottom:18px;
-}
-.hero h1{
-  font-size:28px;
-  font-weight:800;
-  color:var(--primary);
-  letter-spacing:-0.3px;
-  margin-bottom:6px;
-}
-.hero p{
-  font-size:14.5px;
-  color:#475569;
-  font-weight:500;
-}
+    .header-card {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(10, 31, 68, 0.14);
+    }
 
-/* Current Campaign Pill Card */
-.campaign-pill{
-  background:#fff;
-  border-radius:16px;
-  padding:15px 18px;
-  text-align:center;
-  box-shadow:0 8px 28px rgba(10,31,68,0.06);
-  border:1px solid #eef2f7;
-  margin-bottom:18px;
-}
-.campaign-pill .pill-main{
-  font-size:13.5px;
-  font-weight:800;
-  color:#0f172a;
-  letter-spacing:0.3px;
-  text-transform:uppercase;
-  line-height:1.45;
-}
-.campaign-pill .pill-sub{
-  font-size:12px;
-  color:#64748b;
-  margin-top:4px;
-}
+    .logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      margin-bottom: 12px;
+      background: #fff;
+    }
 
-/* Cards */
-.card{
-  background:#fff;
-  border-radius:20px;
-  padding:22px 20px;
-  box-shadow:0 12px 36px rgba(10,31,68,0.06);
-  border:1px solid #eef2f7;
-  margin-bottom:18px;
-}
+    .brand-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #111827;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
 
-/* Campaign Details Card */
-.details-heading{
-  font-size:12.5px;
-  font-weight:800;
-  color:#0f172a;
-  letter-spacing:0.8px;
-  text-transform:uppercase;
-  margin-bottom:16px;
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-.d-row{
-  display:flex;
-  align-items:flex-start;
-  gap:14px;
-  margin-bottom:14px;
-}
-.d-icon{
-  width:38px;
-  height:38px;
-  border-radius:11px;
-  background:#f1f5f9;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:18px;
-  flex-shrink:0;
-}
-.d-label{
-  font-size:12px;
-  color:#64748b;
-  font-weight:500;
-  margin-bottom:2px;
-}
-.d-val{
-  font-size:14.5px;
-  font-weight:700;
-  color:#0f172a;
-  line-height:1.35;
-}
-.note-banner{
-  margin-top:16px;
-  background:#fffbeb;
-  border:1px solid #fde68a;
-  border-radius:12px;
-  padding:12px 14px;
-  text-align:center;
-  font-size:13px;
-  font-weight:600;
-  color:#92400e;
-  line-height:1.45;
-}
+    .header-card h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
 
-/* Form Card Header & Progress */
-.form-title{
-  font-size:21px;
-  font-weight:800;
-  color:#0f172a;
-  margin-bottom:6px;
-}
-.prog-meta{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font-size:12.5px;
-  color:#64748b;
-  font-weight:600;
-  margin-bottom:8px;
-}
-.prog-track{
-  width:100%;
-  height:6px;
-  background:#e2e8f0;
-  border-radius:99px;
-  overflow:hidden;
-  margin-bottom:20px;
-}
-.prog-fill{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,var(--primary),var(--accent));
-  border-radius:99px;
-  transition:width 0.3s ease;
-}
+    .header-card p {
+      font-size: 13px;
+      opacity: 0.85;
+    }
 
-/* Inputs */
-.fg{margin-bottom:15px}
-.fg-label-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:6px;
-}
-.fg label{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  font-size:13px;
-  font-weight:700;
-  color:#0f172a;
-}
-.req{color:#dc2626}
-.same-wrap{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  font-size:12px;
-  font-weight:600;
-  color:#475569;
-  cursor:pointer;
-}
-.same-wrap input{
-  width:15px;
-  height:15px;
-  accent-color:var(--primary);
-  cursor:pointer;
-}
-.fg input,.fg select,.fg textarea{
-  width:100%;
-  padding:12px 14px;
-  border:1.5px solid #e2e8f0;
-  border-radius:12px;
-  font-size:14px;
-  color:#0f172a;
-  background:#fff;
-  outline:none;
-  transition:border-color 0.2s,box-shadow 0.2s;
-}
-.fg input::placeholder,.fg textarea::placeholder{color:#94a3b8}
-.fg input:focus,.fg select:focus,.fg textarea:focus{
-  border-color:var(--accent);
-  box-shadow:0 0 0 3px rgba(217,119,6,0.14);
-}
-.fg textarea{resize:vertical;min-height:76px}
+    .brief-card, .form-card, .success-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
 
-/* Buttons */
-.btn-submit{
-  width:100%;
-  margin-top:8px;
-  padding:14px;
-  border:none;
-  border-radius:12px;
-  background:linear-gradient(90deg,var(--primary) 0%,var(--accent) 100%);
-  color:#fff;
-  font-size:15px;
-  font-weight:800;
-  cursor:pointer;
-  box-shadow:0 10px 24px rgba(10,31,68,0.18);
-  transition:opacity 0.2s;
-}
-.btn-submit:disabled{opacity:0.7;cursor:not-allowed}
-.btn-clear{
-  width:100%;
-  margin-top:10px;
-  padding:12px;
-  border:1.5px solid #e2e8f0;
-  border-radius:12px;
-  background:#fff;
-  color:#334155;
-  font-size:14px;
-  font-weight:700;
-  cursor:pointer;
-}
-.btn-clear:hover{background:#f8fafc}
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--bg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-#statusMsg{
-  margin-top:12px;
-  text-align:center;
-  font-size:13px;
-  font-weight:700;
-}
+    .brief-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+    .brief-row:last-of-type { border-bottom: none; }
+    .brief-label { font-weight: 600; color: var(--muted); flex-shrink: 0; }
+    .brief-val { font-weight: 600; color: var(--text); text-align: right; }
 
-.security-note{
-  margin-top:16px;
-  background:#f8fafc;
-  border:1px solid #eef2f7;
-  border-radius:12px;
-  padding:11px 14px;
-  text-align:center;
-  font-size:12px;
-  color:#475569;
-  line-height:1.45;
-}
+    .note-box {
+      margin-top: 12px;
+      background: #fffbeb;
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #92400e;
+      font-weight: 500;
+    }
 
-/* Success State */
-#successBox{
-  display:none;
-  text-align:center;
-  padding:32px 16px;
-}
-#successBox .s-icon{font-size:48px;margin-bottom:12px}
-#successBox h2{font-size:22px;font-weight:800;color:#16a34a;margin-bottom:8px}
-#successBox p{font-size:14px;color:#475569;line-height:1.55}
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
 
-/* Footer */
-.footer{
-  text-align:center;
-  margin-top:20px;
-}
-.follow-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  background:#fff;
-  border:1px solid #eef2f7;
-  border-radius:99px;
-  padding:7px 16px;
-  box-shadow:0 4px 14px rgba(10,31,68,0.05);
-  font-size:12px;
-  font-weight:600;
-  color:#475569;
-  margin-bottom:12px;
-}
-.social-dot{
-  width:24px;
-  height:24px;
-  border-radius:50%;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  color:#fff;
-  text-decoration:none;
-  font-size:12px;
-  font-weight:700;
-}
-.dot-ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
-.dot-wa{background:#16a34a}
-.dot-web{background:#0f172a}
-.foot-copy{
-  font-size:12px;
-  color:#64748b;
-}
-.foot-copy strong{color:#0f172a}
-</style>
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(10, 31, 68, 0.08);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .submit-btn:hover { opacity: 0.94; }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .success-card {
+      display: none;
+      text-align: center;
+      padding: 36px 24px;
+    }
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: #dcfce7;
+      color: #16a34a;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 14px;
+    }
+    .success-card h2 {
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .success-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .wa-btn {
+      display: inline-block;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .reset-link {
+      display: block;
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-top: 8px;
+      background: none;
+      border: none;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .loading-text {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 0 12px;
+    }
+  </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <img id="topLogo" class="top-logo" src="https://apply.thekrnexus.com/logo%20thekrnexus.jpeg" alt="TheKRNexus"/>
-    <div>
-      <div class="top-title">
-        TheKRNexus
-        <span class="verified" title="Verified">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="#2563eb"><path d="M12 2l2.4 2.1 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23.4 12l-2.1 2.4.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23.4l-2.4-2.1-3.1.3-1.2-2.9-2.9-1.2.3-3.1L.6 12l2.1-2.4-.3-3.1 2.9-1.2 1.2-2.9 3.1.3L12 2zm-1.1 13.6l5.6-5.6-1.4-1.4-4.2 4.2-2.1-2.1-1.4 1.4 3.5 3.5z"/></svg>
-        </span>
-      </div>
-      <div class="top-sub">Campaign Application Form</div>
-    </div>
-  </div>
-</header>
-
-<main class="wrap">
-  <div class="hero">
-    <h1>TheKRNexus Campaign</h1>
-    <p>Official Influencer &amp; Creator Application Form</p>
-  </div>
-
-  <div class="campaign-pill">
-    <div class="pill-main" id="cBrand">📢 CURRENT CAMPAIGN: FASHION &amp; LIFESTYLE BRAND</div>
-    <div class="pill-sub">Campaign details update per project</div>
-  </div>
-
-  <!-- Campaign Details Card -->
-  <section class="card">
-    <div class="details-heading">✨ CAMPAIGN DETAILS</div>
-
-    <div class="d-row" id="rowCriteria">
-      <div class="d-icon">🎯</div>
+  <div class="container">
+    <div class="header-card">
+      <img id="topLogo" class="logo" src="https://apply.thekrnexus.com/logo%20thekrnexus.jpeg" alt="The KR Nexus" />
       <div>
-        <div class="d-label">Niche</div>
-        <div class="d-val" id="mCriteria">Fashion, Lifestyle &amp; Beauty</div>
+        <span id="cBrand" class="brand-badge">📢 CURRENT CAMPAIGN: LOADING...</span>
       </div>
+      <h1>Creator Application Form</h1>
+      <p>Powered by The KR Nexus</p>
     </div>
 
-    <div class="d-row" id="rowFollowers">
-      <div class="d-icon">👥</div>
-      <div>
-        <div class="d-label">Followers</div>
-        <div class="d-val" id="mFollowers">10000+ Creators</div>
+    <div id="loadingBanner" class="loading-text">Loading campaign details...</div>
+
+    <!-- Campaign Brief -->
+    <div id="briefCard" class="brief-card">
+      <div class="section-title">📋 Campaign Brief</div>
+      <div class="brief-row">
+        <span class="brief-label">Criteria / Niche</span>
+        <span class="brief-val" id="mCriteria">Fashion, Lifestyle & Beauty</span>
       </div>
+      <div class="brief-row">
+        <span class="brief-label">Followers Req.</span>
+        <span class="brief-val" id="mFollowers">10000+ Creators</span>
+      </div>
+      <div class="brief-row">
+        <span class="brief-label">Location</span>
+        <span class="brief-val" id="mLocation">Pan India</span>
+      </div>
+      <div class="brief-row">
+        <span class="brief-label">Deliverables</span>
+        <span class="brief-val" id="mDeliverables">1 Instagram Story Only (Video clip provided by brand)</span>
+      </div>
+      <div class="brief-row" id="rowPayout" style="display:none;">
+        <span class="brief-label">Payout / Budget</span>
+        <span class="brief-val" id="mPayout"></span>
+      </div>
+      <div class="note-box" id="mNote">Note: Only 1 Instagram Story is required. No Reel needed.</div>
     </div>
 
-    <div class="d-row" id="rowLocation">
-      <div class="d-icon">📍</div>
-      <div>
-        <div class="d-label">Location</div>
-        <div class="d-val" id="mLocation">Pan India 🇮🇳</div>
-      </div>
-    </div>
-
-    <div class="d-row" id="rowDeliverables">
-      <div class="d-icon">🛍️</div>
-      <div>
-        <div class="d-label">Deliverable</div>
-        <div class="d-val" id="mDeliverables">1 Instagram Story Only (Video clip provided by brand)</div>
-      </div>
-    </div>
-
-    <div class="d-row" id="rowPayout" style="display:none">
-      <div class="d-icon">💰</div>
-      <div>
-        <div class="d-label">Payout</div>
-        <div class="d-val" id="mPayout"></div>
-      </div>
-    </div>
-
-    <div class="note-banner" id="mNote">
-      📌 Note: Only 1 Instagram Story is required. No Reel needed.
-    </div>
-  </section>
-
-  <!-- Application Form Card -->
-  <section class="card">
-    <div id="formWrap">
-      <h2 class="form-title">Apply to Join Campaign</h2>
-      <div class="prog-meta">
-        <span>Step 1 of 1 • Details</span>
-        <span id="progText">0% Complete</span>
-      </div>
-      <div class="prog-track">
-        <div class="prog-fill" id="progFill"></div>
+    <!-- Form Card -->
+    <div id="formCard" class="form-card">
+      <div class="progress-wrap">
+        <div class="progress-text">
+          <span>Application Progress</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
       </div>
 
-      <form id="appForm">
-        <div class="fg" id="g_name">
-          <div class="fg-label-row"><label>👤 Name <span class="req">*</span></label></div>
-          <input type="text" id="name" required placeholder="Your full name"/>
+      <form id="applicationForm">
+        <div class="section-title">👤 Creator Details</div>
+
+        <div class="form-group" id="g_name">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" placeholder="Enter your full name" required />
         </div>
 
-        <div class="fg" id="g_instagram">
-          <div class="fg-label-row"><label>🔗 Profile Link <span class="req">*</span></label></div>
-          <input type="url" id="instagram" required placeholder="Instagram / YouTube profile URL"/>
+        <div class="form-group" id="g_instagram">
+          <label for="instagram">Instagram Profile Link *</label>
+          <input type="text" id="instagram" placeholder="https://instagram.com/username" required />
         </div>
 
-        <div class="fg" id="g_followers">
-          <div class="fg-label-row"><label>📊 Followers Count <span class="req">*</span></label></div>
-          <input type="text" id="followers" required placeholder="e.g. 1000, 2000, 10000"/>
+        <div class="form-group" id="g_handle" style="display:none;">
+          <label for="handle">Instagram Handle (@username)</label>
+          <input type="text" id="handle" placeholder="@yourusername" />
         </div>
 
-        <div class="fg" id="g_gender">
-          <div class="fg-label-row"><label>⚧️ Gender <span class="req">*</span></label></div>
+        <div class="form-group" id="g_followers">
+          <label for="followers">Followers Count *</label>
+          <input type="text" id="followers" placeholder="e.g. 25K or 25000" required />
+        </div>
+
+        <div class="form-group" id="g_gender">
+          <label for="gender">Gender *</label>
           <select id="gender" required>
-            <option value="">Select Gender (Male / Female / Other)</option>
-            <option value="Male">Male</option>
+            <option value="">Select gender</option>
             <option value="Female">Female</option>
+            <option value="Male">Male</option>
             <option value="Other">Other</option>
           </select>
         </div>
 
-        <div class="fg" id="g_state">
-          <div class="fg-label-row"><label>🏛️ State <span class="req">*</span></label></div>
-          <select id="state" required>
-            <option value="">e.g. Maharashtra, Delhi</option>
-            <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option>
-            <option>Bihar</option><option>Chhattisgarh</option><option>Delhi</option><option>Goa</option>
-            <option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option>
-            <option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
-            <option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option>
-            <option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option>
-            <option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option>
-            <option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option>
-            <option>Uttarakhand</option><option>West Bengal</option><option>Other</option>
-          </select>
+        <div class="form-group" id="g_state">
+          <label for="state">State *</label>
+          <input type="text" id="state" placeholder="Enter your state" required />
         </div>
 
-        <div class="fg" id="g_city">
-          <div class="fg-label-row"><label>📍 City <span class="req">*</span></label></div>
-          <input type="text" id="city" required placeholder="e.g. Mumbai, New Delhi"/>
+        <div class="form-group" id="g_city">
+          <label for="city">City *</label>
+          <input type="text" id="city" placeholder="Enter your city" required />
         </div>
 
-        <div class="fg" id="g_address">
-          <div class="fg-label-row"><label>🏠 Full Address <span class="req">*</span></label></div>
-          <textarea id="address" required placeholder="House/Flat No., Area, Pincode for PR Kit delivery"></textarea>
+        <div class="form-group" id="g_address">
+          <label for="address">Full Address *</label>
+          <textarea id="address" rows="2" placeholder="Enter your full address" required></textarea>
         </div>
 
-        <div class="fg" id="g_contact">
-          <div class="fg-label-row"><label>📞 Contact Number <span class="req">*</span></label></div>
-          <input type="tel" id="contact" required placeholder="10-digit mobile number"/>
+        <div class="form-group" id="g_contact">
+          <label for="contact">Calling / Contact Number *</label>
+          <input type="tel" id="contact" placeholder="10-digit mobile number" required />
         </div>
 
-        <div class="fg" id="g_whatsapp">
-          <div class="fg-label-row">
-            <label>💬 WhatsApp Number <span class="req">*</span></label>
-            <label class="same-wrap">
-              <input type="checkbox" id="sameAsContact"/> Same as Contact
-            </label>
-          </div>
-          <input type="tel" id="whatsapp" required placeholder="WhatsApp number for campaign updates"/>
+        <div class="form-group" id="g_whatsapp">
+          <label for="whatsapp">WhatsApp Number *</label>
+          <input type="tel" id="whatsapp" placeholder="10-digit WhatsApp number" required />
         </div>
 
-        <div class="fg" id="g_manager">
-          <div class="fg-label-row"><label>💼 Manager Name <span class="req">*</span></label></div>
-          <input type="text" id="manager" required placeholder="Manager name (or write Self)"/>
+        <div class="form-group" id="g_email" style="display:none;">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" />
         </div>
 
-        <div class="fg" id="g_email" style="display:none">
-          <div class="fg-label-row"><label>✉️ Email Address</label></div>
-          <input type="email" id="email" placeholder="you@example.com"/>
+        <div class="form-group" id="g_manager">
+          <label for="manager">Manager / Agency Name *</label>
+          <input type="text" id="manager" placeholder="Self or Manager Name" required />
         </div>
 
-        <div class="fg" id="g_handle" style="display:none">
-          <div class="fg-label-row"><label>📸 Instagram Handle</label></div>
-          <input type="text" id="handle" placeholder="@yourusername"/>
+        <div class="form-group" id="g_commercials" style="display:none;">
+          <label for="commercials">Commercials / Charges (INR)</label>
+          <input type="text" id="commercials" placeholder="e.g. ₹1500" />
         </div>
 
-        <div class="fg" id="g_commercials" style="display:none">
-          <div class="fg-label-row"><label>💰 Commercials / Charges</label></div>
-          <input type="text" id="commercials" placeholder="e.g. 2000"/>
+        <div class="form-group" id="g_views">
+          <label for="views">Recent Reel / Story Views *</label>
+          <input type="text" id="views" placeholder="e.g. 15K" required />
         </div>
 
-        <div class="fg" id="g_views">
-          <div class="fg-label-row"><label>👁️ Last Campaign Views <span class="req">*</span></label></div>
-          <input type="text" id="views" required placeholder="e.g. 25000"/>
+        <div class="form-group" id="g_likes">
+          <label for="likes">Average Likes *</label>
+          <input type="text" id="likes" placeholder="e.g. 1.2K" required />
         </div>
 
-        <div class="fg" id="g_likes">
-          <div class="fg-label-row"><label>❤️ Last Campaign Likes <span class="req">*</span></label></div>
-          <input type="text" id="likes" required placeholder="e.g. 1800"/>
+        <div class="form-group" id="g_shares">
+          <label for="shares">Average Shares *</label>
+          <input type="text" id="shares" placeholder="e.g. 200" required />
         </div>
 
-        <div class="fg" id="g_shares">
-          <div class="fg-label-row"><label>🔁 Last Campaign Shares <span class="req">*</span></label></div>
-          <input type="text" id="shares" required placeholder="e.g. 250"/>
+        <div class="form-group" id="g_avgviews" style="display:none;">
+          <label for="avgviews">Average Views (Last 5 Reels)</label>
+          <input type="text" id="avgviews" placeholder="e.g. 20K" />
         </div>
 
-        <div class="fg" id="g_avgviews" style="display:none">
-          <div class="fg-label-row"><label>📈 Average Story / Reel Views</label></div>
-          <input type="text" id="avgviews" placeholder="e.g. 5000"/>
-        </div>
-
-        <button type="submit" class="btn-submit" id="submitBtn">Submit Application →</button>
-        <button type="button" class="btn-clear" id="clearBtn">Clear form</button>
-        <div id="statusMsg"></div>
+        <button type="submit" id="submitBtn" class="submit-btn">Submit Application</button>
       </form>
-
-      <div class="security-note">
-        🔒 Your creator data is encrypted and managed securely by TheKRNexus Marketing Agency.
-      </div>
     </div>
 
-    <div id="successBox">
-      <div class="s-icon">✅</div>
-      <h2>Application Submitted!</h2>
-      <p>Thank you for applying with <strong>TheKRNexus Marketing Agency</strong>. Our team will review your profile and reach out on WhatsApp if shortlisted.</p>
+    <!-- Success Screen -->
+    <div id="successCard" class="success-card">
+      <div class="success-icon">✓</div>
+      <h2>Application Submitted Successfully!</h2>
+      <p id="successMsg">Thank you for applying. Our team will review your profile and reach out on WhatsApp shortly.</p>
+      <a id="waLink" href="https://wa.me/917209400146" target="_blank" class="wa-btn">💬 Message Team on WhatsApp</a>
+      <button type="button" id="submitAnotherBtn" class="reset-link">Submit another application</button>
     </div>
-  </section>
 
-  <footer class="footer">
-    <div class="follow-pill">
-      <span>Follow:</span>
-      <a class="social-dot dot-ig" href="https://instagram.com/thekrnexus.co" target="_blank" title="Instagram">IG</a>
-      <a class="social-dot dot-wa" href="https://wa.me/917209400146" target="_blank" title="WhatsApp">WA</a>
-      <a class="social-dot dot-web" href="https://thekrnexus.com" target="_blank" title="Website">🌐</a>
-    </div>
-    <div class="foot-copy">Powered by <strong>TheKRNexus Marketing Agency</strong> • An Influencer Marketing Agency</div>
-  </footer>
-</main>
+    <div class="footer">© The KR Nexus · Creator Onboarding Portal</div>
+  </div>
 
-<script>
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzWvn3_bj72acxPlLJtaoJfRwZkVS9wMhCByUVsOOnRPvL7EMnxapyDvaUFWdb_i1NHBw/exec";
-const parts=window.location.pathname.split("/").filter(Boolean);
-const campaignId=parts.length>=2&&parts[0]==="apply"?parts[1]:(new URLSearchParams(window.location.search).get("id")||"general");
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzLrldC1OMlwNU8qjqJaNKSjXGujIP30FM1BaArisYAKdDdZi_t1KlVlAnl2NYvyXEjyQ/exec";
 
-// Same as Contact toggle
-const sameCb=document.getElementById("sameAsContact");
-const contactInp=document.getElementById("contact");
-const waInp=document.getElementById("whatsapp");
-sameCb.addEventListener("change",()=>{
-  if(sameCb.checked){ waInp.value=contactInp.value; updateProgress(); }
-});
-contactInp.addEventListener("input",()=>{
-  if(sameCb.checked){ waInp.value=contactInp.value; updateProgress(); }
-});
+    // Extract Campaign ID from clean URL (/apply/slug) or ?id=slug
+    const pathParts = window.location.pathname.split("/").filter(Boolean);
+    const urlParams = new URLSearchParams(window.location.search);
+    let campaignId = "general";
+    if (pathParts[0] === "apply" && pathParts[1]) {
+      campaignId = decodeURIComponent(pathParts[1]).trim().toLowerCase();
+    } else if (urlParams.get("id")) {
+      campaignId = urlParams.get("id").trim().toLowerCase();
+    }
 
-// Live Progress Bar
-function updateProgress(){
-  const fields=Array.from(document.querySelectorAll("#appForm input:not([type=checkbox]), #appForm select, #appForm textarea"))
-    .filter(el=>{
-      const g=el.closest(".fg");
-      return g && g.style.display!=="none" && el.required;
-    });
-  if(!fields.length) return;
-  const filled=fields.filter(el=>el.value.trim().length>0).length;
-  const pct=Math.round((filled/fields.length)*100);
-  document.getElementById("progFill").style.width=pct+"%";
-  document.getElementById("progText").textContent=pct+"% Complete";
-}
-document.getElementById("appForm").addEventListener("input",updateProgress);
-document.getElementById("appForm").addEventListener("change",updateProgress);
+    let currentAgencyWa = "917209400146";
+    let currentBrand = "THE KR NEXUS CAMPAIGN";
 
-// Clear form
-document.getElementById("clearBtn").addEventListener("click",()=>{
-  document.getElementById("appForm").reset();
-  document.getElementById("statusMsg").textContent="";
-  updateProgress();
-});
+    function updateProgress() {
+      const inputs = Array.from(document.querySelectorAll("#applicationForm input, #applicationForm select, #applicationForm textarea"))
+        .filter(el => el.closest(".form-group") && el.closest(".form-group").style.display !== "none");
+      if (inputs.length === 0) return;
+      const filled = inputs.filter(el => el.value.trim() !== "").length;
+      const pct = Math.round((filled / inputs.length) * 100);
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressPct").textContent = pct + "%";
+    }
 
-// Load Dynamic Campaign Data from Admin
-async function loadCampaign(){
-  try{
-    const res=await fetch(`${SCRIPT_URL}?action=getCampaign&id=${encodeURIComponent(campaignId)}&t=${Date.now()}`);
-    const data=await res.json();
-    if(data&&data.id){
-      if(data.brand) document.getElementById("cBrand").textContent="📢 CURRENT CAMPAIGN: "+data.brand;
-      if(data.logo) document.getElementById("topLogo").src=data.logo;
-      if(data.primaryColor) document.documentElement.style.setProperty("--primary",data.primaryColor);
-      if(data.accentColor){
-        document.documentElement.style.setProperty("--accent",data.accentColor);
-        document.documentElement.style.setProperty("--accent-light",data.accentColor);
-      }
-      if(data.font) document.documentElement.style.setProperty("--font",`'${data.font}',system-ui,sans-serif`);
-      if(data.criteria) document.getElementById("mCriteria").textContent=data.criteria;
-      if(data.followersReq) document.getElementById("mFollowers").textContent=data.followersReq;
-      if(data.location) document.getElementById("mLocation").textContent=data.location;
-      if(data.deliverables) document.getElementById("mDeliverables").textContent=data.deliverables;
-      if(data.payout){
-        document.getElementById("rowPayout").style.display="flex";
-        document.getElementById("mPayout").textContent=data.payout;
-      }
-      if(data.note) document.getElementById("mNote").textContent=data.note;
-      if(data.fields){
-        Object.keys(data.fields).forEach(k=>{
-          const g=document.getElementById("g_"+k);
-          const inp=document.getElementById(k);
-          if(g){
-            g.style.display=data.fields[k]?"block":"none";
-            if(inp) inp.required=!!data.fields[k];
+    document.getElementById("applicationForm").addEventListener("input", updateProgress);
+    document.getElementById("applicationForm").addEventListener("change", updateProgress);
+
+    // Load live campaign config from Google Apps Script
+    async function loadCampaign() {
+      const banner = document.getElementById("loadingBanner");
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=getCampaign&id=${encodeURIComponent(campaignId)}&t=${Date.now()}`);
+        const data = await res.json();
+
+        if (data) {
+          currentBrand = data.brand || currentBrand;
+          document.getElementById("cBrand").textContent = "📢 CURRENT CAMPAIGN: " + currentBrand;
+          document.title = currentBrand + " | The KR Nexus";
+
+          if (data.logo) document.getElementById("topLogo").src = data.logo;
+          if (data.primaryColor) document.documentElement.style.setProperty("--primary", data.primaryColor);
+          if (data.accentColor) document.documentElement.style.setProperty("--accent", data.accentColor);
+          if (data.font) document.documentElement.style.setProperty("--font", `'${data.font}', system-ui, sans-serif`);
+
+          if (data.criteria) document.getElementById("mCriteria").textContent = data.criteria;
+          if (data.followersReq) document.getElementById("mFollowers").textContent = data.followersReq;
+          if (data.location) document.getElementById("mLocation").textContent = data.location;
+          if (data.deliverables) document.getElementById("mDeliverables").textContent = data.deliverables;
+          if (data.payout && data.payout.trim() !== "") {
+            document.getElementById("rowPayout").style.display = "flex";
+            document.getElementById("mPayout").textContent = data.payout;
+          } else {
+            document.getElementById("rowPayout").style.display = "none";
           }
-        });
+          if (data.note) document.getElementById("mNote").textContent = data.note;
+          if (data.agencyWa) currentAgencyWa = String(data.agencyWa).replace(/\D/g, "");
+
+          if (data.fields && typeof data.fields === "object") {
+            Object.keys(data.fields).forEach(k => {
+              const group = document.getElementById("g_" + k);
+              const inp = document.getElementById(k);
+              if (group) {
+                const show = !!data.fields[k];
+                group.style.display = show ? "block" : "none";
+                if (inp) inp.required = show;
+              }
+            });
+          }
+        }
+      } catch (err) {
+        console.error("Campaign load failed:", err);
+        document.getElementById("cBrand").textContent = "📢 CURRENT CAMPAIGN: FASHION & LIFESTYLE BRAND";
+      } finally {
+        banner.style.display = "none";
+        updateProgress();
       }
-   
+    }
+
+    // Form Submit Handler
+    document.getElementById("applicationForm").addEventListener("submit", async function (e) {
+      e.preventDefault(); // Prevents page reload / auto-clear
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting Application...";
+
+      const payload = {
+        campaignId: campaignId,
+        name: document.getElementById("name").value.trim(),
+        instagram: document.getElementById("instagram").value.trim(),
+        followers: document.getElementById("followers").value.trim(),
+        gender: document.getElementById("gender").value.trim(),
+        state: document.getElementById("state").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        contact: document.getElementById("contact").value.trim(),
+        whatsapp: document.getElementById("whatsapp").value.trim(),
+        manager: document.getElementById("manager").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        handle: document.getElementById("handle").value.trim(),
+        commercials: document.getElementById("commercials").value.trim(),
+        views: document.getElementById("views").value.trim(),
+        likes: document.getElementById("likes").value.trim(),
+        shares: document.getElementById("shares").value.trim(),
+        avgviews: document.getElementById("avgviews").value.trim()
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const msg = encodeURIComponent(`Hi! I just submitted my application for *${currentBrand}*.\nName: ${payload.name}\nInstagram: ${payload.instagram}`);
+        document.getElementById("waLink").href = `https://wa.me/${currentAgencyWa}?text=${msg}`;
+
+        document.getElementById("formCard").style.display = "none";
+        document.getElementById("briefCard").style.display = "none";
+        document.getElementById("successCard").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        alert("Submission failed. Please check your internet connection and try again.");
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Application";
+      }
+    });
+
+    document.getElementById("submitAnotherBtn").addEventListener("click", function () {
+      document.getElementById("applicationForm").reset();
+      document.getElementById("successCard").style.display = "none";
+      document.getElementById("briefCard").style.display = "block";
+      document.getElementById("formCard").style.display = "block";
+      updateProgress();
+    });
+
+    loadCampaign();
+  </script>
+</body>
+</html>
