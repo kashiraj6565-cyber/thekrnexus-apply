@@ -182,6 +182,112 @@
       accent-color: #fbbf24;
       cursor: pointer;
     }
+
+    .dyn-section {
+      margin-top: 20px;
+      margin-bottom: 18px;
+      padding: 16px;
+      background: #131c31;
+      border: 1px solid #334155;
+      border-radius: 14px;
+    }
+    .dyn-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .dyn-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+    .dyn-add-btn {
+      background: transparent;
+      color: #fbbf24;
+      border: 1.5px solid #fbbf24;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .dyn-add-btn:hover {
+      background: rgba(251, 191, 36, 0.14);
+    }
+    .dyn-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .dyn-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .dyn-q-badge {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+    .dyn-remove-btn {
+      background: rgba(220, 38, 38, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .dyn-card label.dyn-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      margin-top: 8px;
+    }
+    .dyn-card input[type="text"],
+    .dyn-card select {
+      width: 100%;
+      background: #0f172a;
+      border: 1.5px solid #334155;
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .dyn-card input[type="text"]:focus,
+    .dyn-card select:focus {
+      outline: none;
+      border-color: #fbbf24;
+    }
+    .dyn-req-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .dyn-req-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: #3b82f6;
+      cursor: pointer;
+    }
+
     .btn {
       border: none;
       border-radius: 11px;
@@ -345,6 +451,10 @@
           <span class="hint">Leave empty to save creator applications to your default Master Sheet.</span>
         </div>
         <div class="admin-field full">
+          <label>Custom 3rd Upload Name (Flexible)</label>
+          <input type="text" id="admExtraShotLabel" placeholder="e.g. User Photo, ID Proof, Payment SS" value="" />
+        </div>
+        <div class="admin-field full">
           <label>Form Color Theme</label>
           <div class="theme-pills" id="themePills">
             <button type="button" class="theme-pill active" data-t="royal">Royal Gold</button>
@@ -357,6 +467,15 @@
 
       <label style="display:block; font-size:12px; font-weight:700; color:#cbd5e1; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">Toggle Form Fields</label>
       <div class="toggle-grid" id="fieldToggles"></div>
+
+      <!-- 3. Dynamic Questions Builder -->
+      <div class="dyn-section">
+        <div class="dyn-header">
+          <div class="dyn-title">3. Dynamic Questions</div>
+          <button type="button" class="dyn-add-btn" id="addDynamicQBtn">+ Add Question</button>
+        </div>
+        <div id="dynamicQuestionsList"></div>
+      </div>
 
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button type="button" class="btn btn-primary" id="saveShortLinkBtn" style="flex:1;">Save &amp; Generate Short Link ✨</button>
@@ -399,6 +518,7 @@
       { id: "state", label: "State", icon: "🏛️", defaultOn: true },
       { id: "city", label: "City", icon: "📍", defaultOn: true },
       { id: "address", label: "Full Address", icon: "🏠", defaultOn: true },
+      { id: "pincode", label: "Pincode", icon: "📮", defaultOn: true },
       { id: "contact", label: "Contact Number", icon: "📞", defaultOn: true },
       { id: "whatsapp", label: "WhatsApp Number", icon: "💬", defaultOn: true },
       { id: "manager", label: "Manager Name", icon: "💼", defaultOn: true },
@@ -408,10 +528,113 @@
       { id: "last_campaign_views", label: "Last Campaign Views", icon: "👁️", defaultOn: true },
       { id: "last_campaign_likes", label: "Last Campaign Likes", icon: "❤️", defaultOn: true },
       { id: "last_campaign_shares", label: "Last Campaign Shares", icon: "🔁", defaultOn: true },
-      { id: "avg_views", label: "Average Story / Reel Views", icon: "📈", defaultOn: false }
+      { id: "avg_views", label: "Average Story / Reel Views", icon: "📈", defaultOn: false },
+      { id: "screenshot_order", label: "Order Screenshot", icon: "🧾", defaultOn: true },
+      { id: "screenshot_insights", label: "Insights Screenshot", icon: "📊", defaultOn: true },
+      { id: "screenshot_extra", label: "Extra Screenshot", icon: "🖼️", defaultOn: true }
     ];
 
     let selectedTheme = "royal";
+
+    let dynamicQuestions = [];
+
+    function makeQuestionId(label, idx) {
+      const base = slugify(label).replace(/-/g, "_").slice(0, 32);
+      return base ? "q_" + base : "q_custom_" + (idx + 1);
+    }
+
+    function renderDynamicQuestions() {
+      const list = document.getElementById("dynamicQuestionsList");
+      if (!list) return;
+      if (!dynamicQuestions.length) {
+        list.innerHTML = `<div style="font-size:12px; color:#94a3b8; padding:6px 0;">No custom questions added yet. Click <strong>+ Add Question</strong> to ask things like "Blinkit available? (Yes/No)".</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      dynamicQuestions.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "dyn-card";
+        const isDropdown = q.type === "dropdown";
+        card.innerHTML = `
+          <div class="dyn-card-top">
+            <span class="dyn-q-badge">Question ${idx + 1}</span>
+            <button type="button" class="dyn-remove-btn" data-idx="${idx}">Remove</button>
+          </div>
+          <label class="dyn-lbl">Question Text</label>
+          <input type="text" class="dyn-q-text" data-idx="${idx}" placeholder="e.g. Is Blinkit available in your area?" value="${(q.label || "").replace(/"/g, '&quot;')}" />
+          <label class="dyn-lbl">Answer Type</label>
+          <select class="dyn-q-type" data-idx="${idx}">
+            <option value="text" ${q.type === "text" ? "selected" : ""}>Short Text</option>
+            <option value="textarea" ${q.type === "textarea" ? "selected" : ""}>Long Text</option>
+            <option value="dropdown" ${q.type === "dropdown" ? "selected" : ""}>Dropdown (Options)</option>
+            <option value="number" ${q.type === "number" ? "selected" : ""}>Number</option>
+          </select>
+          <div class="dyn-opts-wrap" style="display:${isDropdown ? "block" : "none"};">
+            <label class="dyn-lbl">Options (comma separated, for Dropdown)</label>
+            <input type="text" class="dyn-q-opts" data-idx="${idx}" placeholder="Yes, No" value="${(Array.isArray(q.options) ? q.options.join(", ") : (q.options || "Yes, No")).replace(/"/g, '&quot;')}" />
+          </div>
+          <label class="dyn-req-row">
+            <input type="checkbox" class="dyn-q-req" data-idx="${idx}" ${q.required !== false ? "checked" : ""} />
+            Required field
+          </label>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll(".dyn-remove-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = parseInt(btn.dataset.idx, 10);
+          dynamicQuestions.splice(i, 1);
+          renderDynamicQuestions();
+        });
+      });
+      list.querySelectorAll(".dyn-q-text").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const i = parseInt(inp.dataset.idx, 10);
+          dynamicQuestions[i].label = inp.value;
+        });
+      });
+      list.querySelectorAll(".dyn-q-type").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const i = parseInt(sel.dataset.idx, 10);
+          dynamicQuestions[i].type = sel.value;
+          renderDynamicQuestions();
+        });
+      });
+      list.querySelectorAll(".dyn-q-opts").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const i = parseInt(inp.dataset.idx, 10);
+          dynamicQuestions[i].options = inp.value;
+        });
+      });
+      list.querySelectorAll(".dyn-q-req").forEach(chk => {
+        chk.addEventListener("change", () => {
+          const i = parseInt(chk.dataset.idx, 10);
+          dynamicQuestions[i].required = chk.checked;
+        });
+      });
+    }
+
+    function readDynamicQuestions() {
+      return dynamicQuestions
+        .map((q, idx) => {
+          const label = (q.label || "").trim();
+          if (!label) return null;
+          const optsRaw = Array.isArray(q.options) ? q.options.join(",") : String(q.options || "");
+          const options = q.type === "dropdown"
+            ? optsRaw.split(",").map(s => s.trim()).filter(Boolean)
+            : [];
+          return {
+            id: q.id || makeQuestionId(label, idx),
+            label,
+            type: q.type || "text",
+            options,
+            required: q.required !== false
+          };
+        })
+        .filter(Boolean);
+    }
+
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -435,13 +658,25 @@
       return window.location.origin + dir + "apply";
     }
 
+    function getExtraShotLabel() {
+      const el = document.getElementById("admExtraShotLabel");
+      const val = el ? el.value.trim() : "";
+      return val || "Custom Upload (Optional)";
+    }
+
     function renderToggles() {
       const wrap = document.getElementById("fieldToggles");
+      const checkedSet = new Set(
+        Array.from(document.querySelectorAll("#fieldToggles input:checked")).map(i => i.value)
+      );
+      const hasRendered = wrap.children.length > 0;
       wrap.innerHTML = "";
       FIELD_CATALOG.forEach(f => {
+        const isChecked = hasRendered ? checkedSet.has(f.id) : f.defaultOn;
+        const displayName = f.id === "screenshot_extra" ? getExtraShotLabel() : f.label;
         const lbl = document.createElement("label");
         lbl.className = "toggle-item";
-        lbl.innerHTML = `<span>${f.icon} ${f.label}</span><input type="checkbox" value="${f.id}" ${f.defaultOn ? "checked" : ""}>`;
+        lbl.innerHTML = `<span id="toggle_lbl_${f.id}">${f.icon} ${displayName}</span><input type="checkbox" value="${f.id}" ${isChecked ? "checked" : ""}>`;
         wrap.appendChild(lbl);
       });
     }
@@ -457,8 +692,10 @@
         note: document.getElementById("admNote").value.trim(),
         whatsapp: document.getElementById("admWhatsapp").value.trim(),
         sheetUrl: document.getElementById("admSheetUrl").value.trim(),
+        extraScreenshotLabel: document.getElementById("admExtraShotLabel").value.trim() || "",
         theme: selectedTheme,
-        fields: checked.length ? checked : FIELD_CATALOG.filter(f => f.defaultOn).map(f => f.id)
+        fields: checked.length ? checked : FIELD_CATALOG.filter(f => f.defaultOn).map(f => f.id),
+        customQuestions: readDynamicQuestions()
       };
     }
 
@@ -472,6 +709,8 @@
       document.getElementById("admNote").value = cfg.note || "";
       document.getElementById("admWhatsapp").value = cfg.whatsapp || "";
       document.getElementById("admSheetUrl").value = cfg.sheetUrl || "";
+      document.getElementById("admExtraShotLabel").value = cfg.extraScreenshotLabel || "";
+      renderToggles();
 
       selectedTheme = cfg.theme || "royal";
       document.querySelectorAll("#themePills .theme-pill").forEach(b => {
@@ -482,6 +721,16 @@
       document.querySelectorAll("#fieldToggles input").forEach(inp => {
         inp.checked = set.has(inp.value);
       });
+      dynamicQuestions = Array.isArray(cfg.customQuestions)
+        ? cfg.customQuestions.map(q => ({
+            id: q.id || "",
+            label: q.label || "",
+            type: q.type || "dropdown",
+            options: Array.isArray(q.options) ? q.options.join(", ") : (q.options || "Yes, No"),
+            required: q.required !== false
+          }))
+        : [];
+      renderDynamicQuestions();
     }
 
     async function saveCampaign() {
@@ -613,6 +862,18 @@
     });
 
     renderToggles();
+    renderDynamicQuestions();
+    document.getElementById("admExtraShotLabel").addEventListener("input", renderToggles);
+    document.getElementById("addDynamicQBtn").addEventListener("click", () => {
+      dynamicQuestions.push({
+        id: "",
+        label: "",
+        type: "dropdown",
+        options: "Yes, No",
+        required: true
+      });
+      renderDynamicQuestions();
+    });
     loadSavedCampaigns();
   </script>
 </body>
